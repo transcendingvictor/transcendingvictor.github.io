@@ -312,3 +312,4 @@
 .vg-vv .vg-calc p,.vg-vv .vg-calc span{text-align:left}
 .vg-vv .vg-calc a{color:#7a4fb5}
 .vg-revisado-top{margin:0 0 .6rem;font-size:.8rem;color:#6d6577}
+.vg-viven{grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))}
