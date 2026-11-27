@@ -20,7 +20,7 @@
     
         <!-- Stylesheet-->
         <link href="./resources/css/style.css?v=20261109a" type="text/css" rel="stylesheet">
-        <link href="./resources/css/recursos.css?v=20261125a" type="text/css" rel="stylesheet">
+        <link href="./resources/css/recursos.css?v=20261127a" type="text/css" rel="stylesheet">
         <link href="./resources/css/spectator.css?v=20261109f" type="text/css" rel="stylesheet">
         <link href="./resources/css/veganismo.css?v=20261119a" type="text/css" rel="stylesheet">
     </head>
@@ -101,6 +101,7 @@
             <button type="button" role="tab" data-tab="butifarra" aria-selected="false"><span data-l="es">La butifarra</span><span data-l="en">Butifarra</span></button>
             <button type="button" role="tab" data-tab="veganismo" aria-selected="false"><span data-l="es">Veganismo</span><span data-l="en">Veganism</span></button>
             <button type="button" role="tab" data-tab="recomendaciones" aria-selected="false"><span data-l="es">Recomendaciones</span><span data-l="en">Recommendations</span></button>
+            <button type="button" role="tab" data-tab="musica" aria-selected="false"><span data-l="es">Música</span><span data-l="en">Music</span></button>
             <button type="button" role="tab" data-tab="mios" aria-selected="false"><span data-l="es">Mis recursos</span><span data-l="en">My own resources</span></button>
         </div>
 
@@ -788,6 +789,21 @@
             <p class="rc-pend"><span data-l="es">Pendiente. Aquí irá la lista histórica: qué me recomendaron, cuándo, dónde lo apunté y en qué quedó. Primero tengo que filtrarla.</span><span data-l="en">Coming soon. This will be the running list: what was recommended to me, when, where I noted it down and how it turned out. I need to go through it first.</span></p>
         </section>
         </section>
+        <section class="rs-panel-x" id="musica" role="tabpanel" hidden>
+        <!-- Música: las dos listas se pintan desde resources/data/recursos-musica.json (campos t, a, al, y, s, c = "fondo" o "base", g = mood o estilo). -->
+        <div class="rs-tabs rs-sub" role="tablist">
+            <button type="button" role="tab" data-tab="fondo" aria-selected="true"><span data-l="es">Música de fondo que me gusta</span><span data-l="en">Background music I like</span></button>
+            <button type="button" role="tab" data-tab="bases" aria-selected="false"><span data-l="es">Bases de rap que me molan</span><span data-l="en">Rap beats I dig</span></button>
+        </div>
+        <section id="fondo" role="tabpanel">
+            <p class="bt-sub"><span data-l="es">Por moods: para concentrarme, relajarme, dormir, meditar…</span><span data-l="en">By mood: to focus, relax, sleep, meditate…</span></p>
+            <div class="rm-groups" data-c="fondo"></div>
+        </section>
+        <section id="bases" role="tabpanel" hidden>
+            <p class="bt-sub"><span data-l="es">Por estilo.</span><span data-l="en">By style.</span></p>
+            <div class="rm-groups" data-c="base"></div>
+        </section>
+        </section>
     </div>
 
     <script>
@@ -956,6 +972,44 @@
             document.querySelectorAll('[data-tab="butifarra"]').forEach(function (t) { t.addEventListener('click', function () { setTimeout(mark, 0); }); });
             mark();
         });
+    })();
+    </script>
+    <script>
+    (function () {
+        // Música: background music by mood and rap beats by style, from one JSON. One YouTube Music link per track.
+        var ORDER = { fondo: ['concentrarse', 'relajarse', 'dormir', 'meditar', 'naturaleza'], base: [] };
+        var EN = { concentrarse: 'focus', relajarse: 'relax', dormir: 'sleep', meditar: 'meditate', naturaleza: 'nature', otros: 'other' };
+        function esc(x) { return String(x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+        function cap(x) { return x.charAt(0).toUpperCase() + x.slice(1); }
+        function ytm(r) {
+            return r.y ? 'https://music.youtube.com/watch?v=' + r.y
+                : 'https://music.youtube.com/search?q=' + encodeURIComponent(r.t + ' ' + r.a);
+        }
+        fetch('resources/data/recursos-musica.json').then(function (res) { return res.json(); }).then(function (d) {
+            document.querySelectorAll('.rm-groups').forEach(function (box) {
+                var c = box.dataset.c, groups = {};
+                d.filter(function (r) { return r.c === c; }).forEach(function (r) {
+                    var g = (r.g || 'otros').trim().toLowerCase();
+                    (groups[g] = groups[g] || []).push(r);
+                });
+                var order = ORDER[c] || [];
+                var keys = Object.keys(groups).sort(function (x, y) {
+                    var i = order.indexOf(x), j = order.indexOf(y);
+                    if (x === 'otros') return 1; if (y === 'otros') return -1;
+                    if (i < 0 && j < 0) return x.localeCompare(y, 'es');
+                    if (i < 0) return 1; if (j < 0) return -1;
+                    return i - j;
+                });
+                box.innerHTML = keys.map(function (g) {
+                    var items = groups[g].map(function (r) {
+                        var al = r.al && r.al !== r.t ? ' · ' + esc(r.al) : '';
+                        return '<li><div><b>' + esc(r.t) + '</b><small>' + esc(r.a) + al + '</small></div>'
+                            + '<a class="rm-ytm" href="' + ytm(r) + '" target="_blank" rel="noopener"><span class="rm-dot"></span>YouTube Music</a></li>';
+                    }).join('');
+                    return '<section class="rm-group"><h2><span data-l="es">' + esc(cap(g)) + '</span><span data-l="en">' + esc(cap(EN[g] || g)) + '</span> <small>' + groups[g].length + '</small></h2><ol class="rm-list">' + items + '</ol></section>';
+                }).join('') || '<p class="rc-pend"><span data-l="es">Pronto.</span><span data-l="en">Coming soon.</span></p>';
+            });
+        }).catch(function () {});
     })();
     </script>
 </body>
