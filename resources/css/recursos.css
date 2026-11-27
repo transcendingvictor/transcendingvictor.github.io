@@ -239,3 +239,6 @@
 .fx-format .rm-list{margin-top:.5rem}
 .fx-num{width:3.2rem;font:inherit;font-weight:700;text-align:center;border:none;border-bottom:.1rem dashed #7b5ea7;background:transparent;padding:0;-moz-appearance:textfield}
 .fx-num::-webkit-inner-spin-button,.fx-num::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.fx-words-beats{margin-top:.9rem}
+.fx-part{margin:2rem 0 0;font-size:1.25rem}
+.fx-part + .rm-formats .fx-format:first-child h3{margin-top:.9rem}

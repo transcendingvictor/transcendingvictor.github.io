@@ -803,8 +803,8 @@
             <div class="rm-groups" data-c="base"></div>
         </section>
         <section id="entreno" role="tabpanel" hidden>
-            <!-- Texto de explicación: BORRADOR pendiente del ok de Víctor -->
-            <p class="fx-intro"><span data-l="es">Improvisa sobre una base y deja que te lleguen estímulos. Empieza fácil, con una palabra cada 10 segundos, y ve bajando el tiempo. Primero que la palabra entre, luego que rime y luego que remate. Grábate, escúchate y rapea con gente.</span><span data-l="en">Improvise over a beat and let prompts come at you. Start easy, one word every 10 seconds, and bring the time down. First get the word in, then make it rhyme, then make it land. Record yourself, listen back and rap with people.</span></p>
+            <!-- Texto de Víctor (27-nov) -->
+            <p class="fx-intro"><span data-l="es">Ponte cualquier base, o sin base, y usa las palabras como estímulo.</span><span data-l="en">Put on any beat, or none, and use the words as prompts.</span></p>
             <div class="fx-gen" id="fx-gen">
                 <div class="fx-modes" role="group">
                     <button type="button" class="fx-mode" data-mode="easy" aria-pressed="true">Easy mode</button>
@@ -818,6 +818,8 @@
                         <input type="range" id="fx-range" min="0" max="100" step="1" value="50" aria-label="Segundos / Seconds"></label>
                 </div>
             </div>
+            <ul class="rm-list fx-words-beats" data-c="entreno" data-f="palabras"></ul>
+            <h3 class="fx-part"><span data-l="es">Practicar distintos formatos</span><span data-l="en">Practise different formats</span></h3>
             <div class="rm-formats" data-c="entreno"></div>
         </section>
         </section>
@@ -1015,10 +1017,13 @@
                 var items = d.filter(function (r) { return r.c === box.dataset.c; }).map(chip).join('');
                 box.innerHTML = items ? '<ul class="rm-list">' + items + '</ul>' : '<p class="rc-pend"><span data-l="es">Pronto.</span><span data-l="en">Coming soon.</span></p>';
             });
+            document.querySelectorAll('.fx-words-beats').forEach(function (ul) {
+                ul.innerHTML = d.filter(function (r) { return r.c === ul.dataset.c && r.f === ul.dataset.f; }).map(chip).join('');
+            });
             document.querySelectorAll('.rm-formats').forEach(function (box) {
                 var by = {};
                 d.filter(function (r) { return r.c === box.dataset.c; }).forEach(function (r) { (by[r.f] = by[r.f] || []).push(r); });
-                box.innerHTML = Object.keys(FORM).filter(function (f) { return by[f]; }).map(function (f) {
+                box.innerHTML = Object.keys(FORM).filter(function (f) { return by[f] && f !== 'palabras'; }).map(function (f) {
                     var F = FORM[f];
                     return '<section class="fx-format"><h3><span data-l="es">' + F[0] + '</span><span data-l="en">' + F[1] + '</span></h3>'
                         + '<p><span data-l="es">' + F[2] + '</span><span data-l="en">' + F[3] + '</span></p><ul class="rm-list">' + by[f].map(chip).join('') + '</ul></section>';
