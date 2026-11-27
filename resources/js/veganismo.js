@@ -65,98 +65,156 @@
         requestAnimationFrame(tic);
     }
 
-    // 1b. Factory farms by place and animal. Each row: [animal, % or null, aprox?, what es, what en, source url, source es, source en].
+    // 1b. How many live on factory farms: one big figure, filtered by animal and place. Opens on the world, fish included.
+    // Every cell has a number; approximations carry «aprox.» and a dropdown explaining the calculation and sources.
     var LNK = '" target="_blank" rel="noopener">';
+    var a = function (u, x) { return '<a href="' + u + LNK + x + '</a>'; };
     var SRC = {
         si: 'https://www.sentienceinstitute.org/global-animal-farming-estimates',
         siUS: 'https://www.sentienceinstitute.org/us-factory-farming-estimates',
         owid: 'https://ourworldindata.org/how-many-animals-are-factory-farmed',
-        fao: 'https://humaneworld.org/sites/default/files/uploads/assets/pdfs/hsi-fa-white-papers/the_industrialization_of.pdf',
+        jrc: 'https://wad.jrc.ec.europa.eu/livestockdistribution',
+        jrc2: 'https://wad.jrc.ec.europa.eu/impactlivestock',
         mapaH: 'https://mapa.gob.es/en/ganaderia/estadisticas/indicadoresaviculturadepuesta2023_tcm38-628661.pdf',
         mercasa: 'https://www.mercasa.es/wp-content/uploads/2026/01/porcino.pdf',
         ciwfEU: 'https://www.compassioninfoodbusiness.com/media/7455892/info-sheet-1-broiler-production-eu-and-uk.pdf',
+        ciwfJaulas: 'https://ciwf.com/media/7459392/eu-rabbit-investigation-report-2024_us-version_compressed.pdf',
+        ciwfLeche: 'https://www.ciwf.org.uk/media/7425976/compassion-and-eurogroup-2015-report-on-welfare-of-eu-dairy-cows.pdf',
+        galicia: 'https://sjar.revistas.csic.es/index.php/sjar/article/download/19920/6276',
+        cebo: 'https://mapa.gob.es/ministerio/pags/Biblioteca/Revistas/pdf%5FMG%2FMG%5F2012%5F245%5F40%5F46%2Epdf',
         efsaC: 'https://www.efsa.europa.eu/en/news/rabbit-cages-efsa-identifies-welfare-issues',
         defraH: 'https://www.gov.uk/government/statistics/historical-statistic-notices-on-uk-egg-production-and-prices-2024/united-kingdom-egg-statistics-quarter-4-2024',
         rspca: 'https://www.rspca.org.uk/documents/1494939/7712578/FAD-Meat-Chickens-Information-Sheet-2022.pdf',
         ukCerdas: 'https://parallelparliament.co.uk/question/58480/pigs-animal-housing',
+        kingshay: 'https://www.farmersjournal.ie/amp/more/northern-ireland/high-input-dairy-with-highest-margins-report-kingshay-877363',
         ciwfUK: 'https://ciwf.org.uk/our-campaigns/factory-farming-map',
-        wapUK: 'https://www.worldanimalprotection.org.uk/blogs/myth-uk-farming'
+        wapUK: 'https://www.worldanimalprotection.org.uk/blogs/myth-uk-farming',
+        fao: 'https://ourworldindata.org/grapher/animals-slaughtered-for-meat'
     };
     var ANI = {
         total: ['Todos', 'All animals'], pollo: ['Pollos de carne', 'Broiler chickens'], gallina: ['Gallinas ponedoras', 'Laying hens'],
-        aves: ['Pollos y gallinas', 'Chickens and hens'], cerdo: ['Cerdos', 'Pigs'], vacaC: ['Vacas de carne', 'Beef cattle'], vacaL: ['Vacas de leche', 'Dairy cows'],
-        vacas: ['Vacas (carne y leche)', 'Cattle (beef and dairy)'], pavo: ['Pavos', 'Turkeys'], conejo: ['Conejos', 'Rabbits'], pez: ['Peces de piscifactoría', 'Farmed fish']
+        cerdo: ['Cerdos', 'Pigs'], vacaL: ['Vacas de leche', 'Dairy cows'], vacaC: ['Vacuno de carne', 'Beef cattle'],
+        pavo: ['Pavos', 'Turkeys'], conejo: ['Conejos', 'Rabbits'], pez: ['Peces de piscifactoría', 'Farmed fish']
     };
-    var SIN = ['Sin dato fiable.', 'No reliable figure.'];
-    var PEZ = ['pez', 100, true, 'prácticamente todos.', 'practically all of them.', SRC.si, 'Sentience Institute, 2019', 'Sentience Institute, 2019'];
+    // [animal, %, aprox?, what es, what en, source url, source es, source en, detail es, detail en]
+    var PEZ = ['pez', 100, true, 'prácticamente todos.', 'practically all of them.', SRC.si, 'Sentience Institute, 2019', 'Sentience Institute, 2019',
+        'El Sentience Institute considera que prácticamente todos los peces de piscifactoría viven en condiciones de granja industrial: tanques o jaulas en el mar con muchísimos peces. No hay un censo por país del tipo de granja, así que es la misma cifra en todas partes.',
+        'Sentience Institute considers practically all farmed fish to live in factory-farm conditions: tanks or sea cages packed with fish. There is no country census of farm types, so the figure is the same everywhere.'];
+    var CONEJO_UE = 'La única cifra europea es de CIWF: el 94 % de los conejos de granja de la UE vive en jaula (' + a(SRC.ciwfJaulas, 'CIWF, 2024') + '). La EFSA dice que en jaula convencional es donde peor están y que no hay ninguna ley europea específica que los proteja (' + a(SRC.efsaC, 'EFSA, 2020') + ').';
+    var CONEJO_UE_EN = 'The only European figure is from CIWF: 94% of farmed rabbits in the EU live in cages (' + a(SRC.ciwfJaulas, 'CIWF, 2024') + '). EFSA says conventional cages are where they fare worst and that no specific EU law protects them (' + a(SRC.efsaC, 'EFSA, 2020') + ').';
     var FF = {
         es: [
-            ['total', 90, true, 'No hay cifra oficial: es mi cálculo con las de abajo, contando animales (casi todos son pollos y gallinas).', 'There is no official figure: this is my own estimate from the figures below, counting animals (nearly all are chickens and hens).'],
-            ['pollo', 90, true, 'en naves intensivas. Es el dato de la UE: el de España no existe, pero aquí el pollo campero y el ecológico son poca cosa.', 'in intensive indoor units. That is the EU figure: there is none for Spain, where free-range and organic chicken is a small niche.', SRC.ciwfEU, 'CIWF, UE, c. 2020', 'CIWF, EU, c. 2020'],
-            ['gallina', 64, false, 'en jaula. Sumando las de suelo, unas 9 de cada 10 nunca salen fuera (aprox.).', 'in cages. Adding barn hens, about 9 in 10 never go outside (approx.).', SRC.mapaH, 'MAPA, 2024', 'MAPA, 2024'],
-            ['cerdo', 89, true, 'son cerdo blanco, criado en naves. El ibérico es el otro 11 %, y no todo es de campo.', 'are white pigs, raised indoors. Iberian pigs are the other 11%, and not all of them roam outdoors.', SRC.mercasa, 'Mercasa con datos del MAPA, 2024', 'Mercasa, MAPA data, 2024'],
-            ['vacaL', null, false, 'Sin cifra oficial. El modelo más común es la vaca estabulada, que no pasta.', 'No official figure. The most common model is the housed cow that never grazes.'],
-            ['vacaC', null, false, SIN[0], SIN[1]],
-            ['pavo', null, false, SIN[0], SIN[1]],
-            ['conejo', null, false, 'Sin cifra. En la UE no hay ninguna ley específica que los proteja, y la EFSA dice que la jaula convencional es donde peor están.', 'No figure. There is no specific EU law protecting them, and EFSA says conventional cages are where they fare worst.', SRC.efsaC, 'EFSA, 2020', 'EFSA, 2020'],
+            ['total', 88, true, 'de los animales de granja terrestres, contándolos uno a uno. Es un cálculo mío: unos 9 de cada 10.', 'of farmed land animals, counted one by one. My own calculation: about 9 in 10.', SRC.fao, 'cálculo con FAO y MAPA, 2024', 'calculation from FAO and MAPA, 2024',
+                'No hay cifra oficial, así que la saco ponderando por número de animales (los matados en 2024 según la ' + a(SRC.fao, 'FAO') + ', más las 47,9 millones de gallinas del ' + a(SRC.mapaH, 'MAPA') + '). Pollos: 772 millones (85 % del total) × 90 %. Gallinas: 48 millones (5 %) × 64 %. Cerdos: 54 millones (6 %) × 89 %. Pavos: 25 millones (3 %) × 95 %. Ovejas, cabras, vacas y patos: 13 millones (1,4 %), con un 50-90 % según la especie. Total: 88 %. Si cuento como industriales también las gallinas en suelo, sube al 90 %; con cada porcentaje 10 puntos más bajo, baja al 79 %. Rango: 79-94 %. Sin peces ni conejos, de los que no hay cuenta de animales.',
+                'There is no official figure, so I weight by number of animals (those killed in 2024 according to the ' + a(SRC.fao, 'FAO') + ', plus the 47.9 million hens from ' + a(SRC.mapaH, 'MAPA') + '). Chickens: 772 million (85% of the total) × 90%. Hens: 48 million (5%) × 64%. Pigs: 54 million (6%) × 89%. Turkeys: 25 million (3%) × 95%. Sheep, goats, cattle and ducks: 13 million (1.4%), at 50-90% depending on the species. Total: 88%. Counting barn hens as industrial too, it rises to 90%; with every percentage 10 points lower, it falls to 79%. Range: 79-94%. No fish or rabbits, for which there is no animal count.'],
+            ['pollo', 90, true, 'en naves intensivas.', 'in intensive indoor units.', SRC.ciwfEU, 'CIWF, UE, c. 2020', 'CIWF, EU, c. 2020',
+                'No hay dato de España. En la UE, alrededor del 90 % de los pollos de carne se cría en naves intensivas, un 5 % en naves menos intensivas, un 5 % en campero y un 1 % en ecológico (' + a(SRC.ciwfEU, 'CIWF') + '). En España el pollo campero y el ecológico son poca cosa, así que el 90 % es, si acaso, por lo bajo.',
+                'There is no figure for Spain. In the EU, about 90% of broiler chickens are raised in intensive indoor units, 5% in less intensive indoor systems, 5% free-range and 1% organic (' + a(SRC.ciwfEU, 'CIWF') + '). Free-range and organic chicken is a small niche in Spain, so 90% is, if anything, on the low side.'],
+            ['gallina', 64, false, 'viven en jaula.', 'live in cages.', SRC.mapaH, 'MAPA, 2024', 'MAPA, 2024',
+                'Dato oficial: el 36 % de las 47,9 millones de gallinas vive en sistemas alternativos, así que el 64 % está en jaula (' + a(SRC.mapaH, 'MAPA, 2024') + '). Si sumo las gallinas en suelo (naves sin jaula, pero sin salir), leyendo el gráfico del MAPA salen unas 9 de cada 10 que nunca salen fuera.',
+                'Official figure: 36% of the 47.9 million hens are in alternative systems, so 64% are caged (' + a(SRC.mapaH, 'MAPA, 2024') + '). Adding barn hens (no cages, but never outside), reading MAPA\'s chart gives about 9 in 10 that never go outdoors.'],
+            ['cerdo', 89, true, 'son cerdo blanco, criado en naves.', 'are white pigs, raised indoors.', SRC.mercasa, 'Mercasa con datos del MAPA, 2024', 'Mercasa, MAPA data, 2024',
+                'En 2024 había 34,6 millones de cerdos, de los que 3,7 millones eran ibéricos (' + a(SRC.mercasa, 'Mercasa, con datos del MAPA') + '). El otro 89 % es cerdo blanco, que en España se cría en naves. Y no todo el ibérico es de campo: parte se ceba también en naves, así que el porcentaje real es algo mayor.',
+                'In 2024 there were 34.6 million pigs, 3.7 million of them Iberian (' + a(SRC.mercasa, 'Mercasa, MAPA data') + '). The other 89% are white pigs, which in Spain are raised indoors. And not all Iberian pigs roam outside: some are also finished indoors, so the real share is somewhat higher.'],
+            ['vacaL', 90, true, 'viven estabuladas, sin pastar.', 'are housed and never graze.', SRC.galicia, 'estimación con datos de Galicia', 'estimate from Galician data',
+                'No hay censo por sistema. Galicia da el 40 % de la leche de España y allí la leche de pasto es menos del 10 % (' + a(SRC.galicia, 'Spanish Journal of Agricultural Research') + '); el resto de España es más intensivo todavía. En las granjas españolas que visitó CIWF las vacas no pastaban (' + a(SRC.ciwfLeche, 'CIWF y Eurogroup, 2015') + '). Rango: 80-95 %.',
+                'There is no census by system. Galicia produces 40% of Spain\'s milk and pasture-based milk there is under 10% (' + a(SRC.galicia, 'Spanish Journal of Agricultural Research') + '); the rest of Spain is even more intensive. On the Spanish farms CIWF visited, cows did not graze (' + a(SRC.ciwfLeche, 'CIWF and Eurogroup, 2015') + '). Range: 80-95%.'],
+            ['vacaC', 80, true, 'terminan en cebaderos con pienso.', 'are finished in feedlots on compound feed.', SRC.cebo, 'estimación con datos del MAPA', 'estimate from MAPA data',
+                'Las vacas madre suelen vivir en extensivo, en la dehesa, pero los terneros se destetan y la mayoría acaba en cebaderos intensivos con pienso (' + a(SRC.cebo, 'Mundo Ganadero, MAPA, 2012') + '). Como los terneros son la mayoría de los animales que se matan, estimo un 80 %. Rango: 70-90 %.',
+                'Mother cows usually live extensively, on the dehesa, but calves are weaned and most end up in intensive feedlots on compound feed (' + a(SRC.cebo, 'Mundo Ganadero, MAPA, 2012') + '). Since calves are most of the animals killed, I estimate 80%. Range: 70-90%.'],
+            ['pavo', 95, true, 'en naves intensivas.', 'in intensive indoor units.', SRC.ciwfEU, 'estimación, como los pollos', 'estimate, as for chickens',
+                'No hay dato de pavos en España. Se crían como los pollos de carne, en naves, y el pavo campero es todavía más raro que el pollo campero. En EE. UU., donde sí se mide, es el 99,8 % (' + a(SRC.siUS, 'Sentience Institute') + '). Rango: 90-99 %.',
+                'There is no figure for turkeys in Spain. They are raised like broilers, indoors, and free-range turkey is even rarer than free-range chicken. In the US, where it is measured, it is 99.8% (' + a(SRC.siUS, 'Sentience Institute') + '). Range: 90-99%.'],
+            ['conejo', 94, true, 'viven en jaula.', 'live in cages.', SRC.ciwfJaulas, 'CIWF, UE, 2024', 'CIWF, EU, 2024',
+                CONEJO_UE + ' España es uno de los cinco países donde se concentra la cría de conejos de la UE.',
+                CONEJO_UE_EN + ' Spain is one of the five countries where EU rabbit farming is concentrated.'],
             PEZ
         ],
         uk: [
-            ['total', 78, true, 'de los animales de granja. Las ONG dan entre el 70 y el 85 %, según cómo cuenten; aquí, el punto medio.', 'of farmed animals. NGOs put it at 70 to 85%, depending on how they count; this is the midpoint.', SRC.ciwfUK, 'CIWF (85 %) y World Animal Protection (70 %)', 'CIWF (85%) and World Animal Protection (70%)'],
-            ['pollo', 95, true, 'en naves intensivas: solo un 3,5 % es campero y menos de un 1 %, ecológico.', 'in intensive indoor units: only 3.5% are free-range and under 1% organic.', SRC.rspca, 'RSPCA, 2022', 'RSPCA, 2022'],
-            ['gallina', 20, false, 'de los huevos son de jaula; el 69 %, de gallinas camperas.', 'of eggs come from caged hens; 69% from free-range hens.', SRC.defraH, 'Defra, finales de 2024', 'Defra, late 2024'],
-            ['cerdo', 60, true, 'de las cerdas viven dentro, según la estimación de siempre; el sector dice que ya son la mitad.', 'of sows are kept indoors, by the long-standing estimate; the industry says it is now half.', SRC.ukCerdas, 'Defra en el Parlamento', 'Defra in Parliament'],
-            ['vacaL', null, false, SIN[0], SIN[1]],
-            ['vacaC', null, false, SIN[0], SIN[1]],
-            ['pavo', null, false, SIN[0], SIN[1]],
+            ['total', 92, true, 'de los animales de granja terrestres, contándolos uno a uno.', 'of farmed land animals, counted one by one.', SRC.fao, 'cálculo con FAO y Defra, 2024', 'calculation from FAO and Defra, 2024',
+                'Mismo cálculo que en España, ponderando por número de animales (' + a(SRC.fao, 'FAO, 2024') + '): pollos 1.178 millones (93 %) × 95 %; gallinas unos 38 millones (3 %) × 30 % (jaula y suelo); ovejas, cerdos, patos, pavos y vacas, el 4 % restante con su porcentaje. Sale un 92 %. Las ONG dan entre el 70 % (' + a(SRC.wapUK, 'World Animal Protection') + ') y el 85 % (' + a(SRC.ciwfUK, 'CIWF') + ') porque cuentan los animales vivos en un momento dado y pesan más las ovejas y las vacas. Rango: 70-92 %.',
+                'Same calculation as for Spain, weighting by number of animals (' + a(SRC.fao, 'FAO, 2024') + '): chickens 1,178 million (93%) × 95%; hens about 38 million (3%) × 30% (cages and barns); sheep, pigs, ducks, turkeys and cattle, the other 4% at their own share. It comes out at 92%. NGOs give 70% (' + a(SRC.wapUK, 'World Animal Protection') + ') to 85% (' + a(SRC.ciwfUK, 'CIWF') + ') because they count animals alive at a given moment, which gives more weight to sheep and cattle. Range: 70-92%.'],
+            ['pollo', 95, true, 'en naves intensivas.', 'in intensive indoor units.', SRC.rspca, 'RSPCA, 2022', 'RSPCA, 2022',
+                'La RSPCA calcula que un 3,5 % de los pollos de carne es campero y menos de un 1 %, ecológico (' + a(SRC.rspca, 'RSPCA, 2022') + '). El resto, en torno al 95 %, se cría en naves.',
+                'The RSPCA estimates that 3.5% of broiler chickens are free-range and under 1% organic (' + a(SRC.rspca, 'RSPCA, 2022') + '). The rest, around 95%, are raised indoors.'],
+            ['gallina', 20, false, 'de los huevos son de gallinas en jaula.', 'of eggs come from caged hens.', SRC.defraH, 'Defra, finales de 2024', 'Defra, late 2024',
+                'Dato oficial de finales de 2024: el 20 % de los huevos sale de jaulas y el 69 %, de gallinas camperas (' + a(SRC.defraH, 'Defra') + '). Sumando las de suelo, unas 3 de cada 10 nunca salen fuera. Mide huevos, no gallinas, pero es muy parecido.',
+                'Official figure for late 2024: 20% of eggs come from cages and 69% from free-range hens (' + a(SRC.defraH, 'Defra') + '). Adding barn hens, about 3 in 10 never go outside. It measures eggs, not hens, but it is very close.'],
+            ['cerdo', 60, true, 'de las cerdas viven dentro.', 'of sows are kept indoors.', SRC.ukCerdas, 'Defra en el Parlamento', 'Defra in Parliament',
+                'Defra no tiene dato oficial; la estimación de siempre es que el 60 % de las cerdas vive dentro y el 40 % fuera, y el sector dice que ya es la mitad (' + a(SRC.ukCerdas, 'respuesta parlamentaria') + '). Los cerdos de engorde nacidos fuera suelen acabar en naves, así que para los cerdos en general es más. Rango: 50-90 %.',
+                'Defra has no official figure; the long-standing estimate is 60% of sows indoors and 40% outdoors, and the industry says it is now half (' + a(SRC.ukCerdas, 'parliamentary answer') + '). Pigs born outdoors are usually finished indoors, so for pigs overall it is higher. Range: 50-90%.'],
+            ['vacaL', 45, true, 'pasan el año estabuladas.', 'are housed all year round.', SRC.kingshay, 'Kingshay, 2025', 'Kingshay, 2025',
+                'Según Kingshay, el 42 % de los ganaderos tiene las vacas dentro casi todo el año, y como son las granjas más grandes, el porcentaje de vacas es mayor (' + a(SRC.kingshay, 'Farmers Journal') + '). En una encuesta a gente del sector, solo el 19 % lo decía. Rango: 20-50 %.',
+                'According to Kingshay, 42% of farmers keep their cows indoors almost all year, and since those are the biggest farms, the share of cows is higher (' + a(SRC.kingshay, 'Farmers Journal') + '). In a survey of people in the sector, only 19% said so. Range: 20-50%.'],
+            ['vacaC', 20, true, 'se ceban de forma intensiva.', 'are finished intensively.', SRC.ciwfUK, 'estimación gruesa', 'rough estimate',
+                'No hay dato. La mayor parte del vacuno de carne británico pasa buena parte de su vida en el pasto; los cebos intensivos con cereal y los cebaderos son minoría. Estimación gruesa: 20 %, con un rango de 10-30 %.',
+                'There is no figure. Most British beef cattle spend much of their lives on pasture; intensive cereal finishing and feedlots are a minority. Rough estimate: 20%, with a range of 10-30%.'],
+            ['pavo', 90, true, 'en naves intensivas.', 'in intensive indoor units.', SRC.siUS, 'estimación, como los pollos', 'estimate, as for chickens',
+                'No hay dato. Los pavos se crían en naves como los pollos; los camperos de Navidad son una parte pequeña. Rango: 80-95 %.',
+                'There is no figure. Turkeys are raised indoors like broilers; free-range Christmas turkeys are a small share. Range: 80-95%.'],
+            ['conejo', 94, true, 'viven en jaula (como en la UE).', 'live in cages (as in the EU).', SRC.ciwfJaulas, 'CIWF, UE, 2024', 'CIWF, EU, 2024',
+                'En el Reino Unido apenas hay granjas de conejos; las que hay usan jaulas como en la UE, así que tomo el dato europeo. ' + CONEJO_UE,
+                'There are hardly any rabbit farms in the UK; those that exist use cages as in the EU, so I take the European figure. ' + CONEJO_UE_EN],
             PEZ
         ],
         us: [
-            ['total', 99, false, 'de los animales de granja.', 'of farmed animals.', SRC.siUS, 'Sentience Institute, censo USDA 2022', 'Sentience Institute, USDA 2022 census'],
-            ['pollo', 99.9, false, 'o más.', 'or more.', SRC.siUS, 'Sentience Institute, 2022', 'Sentience Institute, 2022'],
-            ['gallina', 98.3, false, '', '', SRC.siUS, 'Sentience Institute, 2022', 'Sentience Institute, 2022'],
-            ['pavo', 99.8, false, '', '', SRC.siUS, 'Sentience Institute, 2022', 'Sentience Institute, 2022'],
-            ['cerdo', 98.6, false, '', '', SRC.siUS, 'Sentience Institute, 2022', 'Sentience Institute, 2022'],
-            ['vacas', 74.9, false, 'Carne y leche juntas.', 'Beef and dairy together.', SRC.siUS, 'Sentience Institute, 2022', 'Sentience Institute, 2022'],
+            ['total', 99, false, 'de los animales de granja.', 'of farmed animals.', SRC.siUS, 'Sentience Institute, censo USDA 2022', 'Sentience Institute, USDA 2022 census',
+                'El Sentience Institute cuenta los animales en granjas que la EPA define como industriales (CAFO) con el censo agrario del USDA (' + a(SRC.siUS, 'actualizado en 2024') + ').',
+                'Sentience Institute counts animals on farms the EPA defines as industrial (CAFOs) using the USDA agricultural census (' + a(SRC.siUS, 'updated 2024') + ').'],
+            ['pollo', 99.9, false, 'o más.', 'or more.', SRC.siUS, 'Sentience Institute, 2022', 'Sentience Institute, 2022', 'Con el censo agrario del USDA de 2022.', 'From the 2022 USDA agricultural census.'],
+            ['gallina', 98.3, false, '', '', SRC.siUS, 'Sentience Institute, 2022', 'Sentience Institute, 2022', 'Con el censo agrario del USDA de 2022.', 'From the 2022 USDA agricultural census.'],
+            ['cerdo', 98.6, false, '', '', SRC.siUS, 'Sentience Institute, 2022', 'Sentience Institute, 2022', 'Con el censo agrario del USDA de 2022.', 'From the 2022 USDA agricultural census.'],
+            ['vacaL', 75, true, 'en granjas industriales.', 'on factory farms.', SRC.siUS, 'Sentience Institute, 2022', 'Sentience Institute, 2022',
+                'El Sentience Institute da un 74,9 % para todo el vacuno junto (leche y carne); no lo separa. Uso la misma cifra para las dos.',
+                'Sentience Institute gives 74.9% for all cattle together (dairy and beef); it does not split them. I use the same figure for both.'],
+            ['vacaC', 75, true, 'en granjas industriales.', 'on factory farms.', SRC.siUS, 'Sentience Institute, 2022', 'Sentience Institute, 2022',
+                'El Sentience Institute da un 74,9 % para todo el vacuno junto (leche y carne); no lo separa. Uso la misma cifra para las dos.',
+                'Sentience Institute gives 74.9% for all cattle together (dairy and beef); it does not split them. I use the same figure for both.'],
+            ['pavo', 99.8, false, '', '', SRC.siUS, 'Sentience Institute, 2022', 'Sentience Institute, 2022', 'Con el censo agrario del USDA de 2022.', 'From the 2022 USDA agricultural census.'],
+            ['conejo', 90, true, 'viven en jaula.', 'live in cages.', SRC.ciwfJaulas, 'estimación, como en la UE', 'estimate, as in the EU',
+                'La carne de conejo es un sector pequeño en EE. UU. y no hay dato. Las granjas comerciales usan jaulas de alambre, como en Europa, así que tomo algo por debajo del dato europeo. ' + CONEJO_UE + ' Rango: 80-95 %.',
+                'Rabbit meat is a small sector in the US and there is no figure. Commercial farms use wire cages, as in Europe, so I take slightly less than the European figure. ' + CONEJO_UE_EN + ' Range: 80-95%.'],
             PEZ
         ],
         mundo: [
-            ['total', 74, true, 'de los animales de granja terrestres. Con los peces, el 94 %.', 'of farmed land animals. Counting fish, 94%.', SRC.owid, 'Sentience Institute, 2019, vía OWID', 'Sentience Institute, 2019, via OWID'],
-            ['aves', 67, true, 'de la carne de pollo y de los huevos sale de granjas industriales.', 'of chicken meat and eggs comes from industrial farms.', SRC.fao, 'FAO, 2007 (vía HSI)', 'FAO, 2007 (via HSI)'],
-            ['cerdo', 50, true, 'o más de la carne de cerdo.', 'or more of pork.', SRC.fao, 'FAO, 2007 (vía HSI)', 'FAO, 2007 (via HSI)'],
-            ['vacas', null, false, SIN[0], SIN[1]],
+            ['total', 94, true, 'peces incluidos. Sin contar peces, el 74 %.', 'fish included. Without fish, 74%.', SRC.owid, 'Sentience Institute, 2019, vía OWID', 'Sentience Institute, 2019, via OWID',
+                'Estimación del ' + a(SRC.si, 'Sentience Institute') + ' (2019), recogida por ' + a(SRC.owid, 'Our World in Data') + ': el 74 % de los animales de granja terrestres y casi todos los peces de piscifactoría. Como los peces son la mayoría de los animales de granja, el total sube al 94 %. Tiene mucho margen: los datos de base son antiguos.',
+                'Estimate by ' + a(SRC.si, 'Sentience Institute') + ' (2019), reported by ' + a(SRC.owid, 'Our World in Data') + ': 74% of farmed land animals and nearly all farmed fish. As fish are most farmed animals, the total rises to 94%. It has a wide margin: the underlying data is old.'],
+            ['pollo', 72, true, 'de la carne de pollo sale de granjas sin tierra.', 'of chicken meat comes from landless farms.', SRC.jrc, 'JRC con datos de 2001-2003', 'JRC, 2001-2003 data',
+                'Según el Centro Común de Investigación de la UE, el 72 % de la carne de aves del mundo sale de sistemas «sin tierra», es decir, naves (' + a(SRC.jrc, 'JRC, a partir de Thornton 2010') + '). Los datos son de 2001-2003; casi todo el crecimiento desde entonces ha sido industrial, así que hoy es más.',
+                'According to the EU Joint Research Centre, 72% of the world\'s poultry meat comes from “landless” systems, that is, indoor units (' + a(SRC.jrc, 'JRC, from Thornton 2010') + '). The data is from 2001-2003; nearly all growth since has been industrial, so today it is higher.'],
+            ['gallina', 66, true, 'de los huevos salen de granjas sin tierra.', 'of eggs come from landless farms.', SRC.jrc, 'JRC con datos de 2001-2003', 'JRC, 2001-2003 data',
+                'Más de dos tercios de los huevos del mundo salen de sistemas sin tierra (' + a(SRC.jrc, 'JRC, a partir de Thornton 2010') + '). Datos de 2001-2003; hoy es más.',
+                'Over two thirds of the world\'s eggs come from landless systems (' + a(SRC.jrc, 'JRC, from Thornton 2010') + '). Data from 2001-2003; today it is higher.'],
+            ['cerdo', 55, true, 'de la carne de cerdo sale de granjas sin tierra.', 'of pork comes from landless farms.', SRC.jrc, 'JRC con datos de 2001-2003', 'JRC, 2001-2003 data',
+                'El 55 % de la carne de cerdo del mundo sale de sistemas sin tierra (' + a(SRC.jrc, 'JRC, a partir de Thornton 2010') + '). Datos de 2001-2003; desde entonces China ha industrializado mucho su porcino, así que hoy es más.',
+                '55% of the world\'s pork comes from landless systems (' + a(SRC.jrc, 'JRC, from Thornton 2010') + '). Data from 2001-2003; China has industrialised its pig farming a lot since, so today it is higher.'],
+            ['vacaL', 30, true, 'viven estabuladas (estimación gruesa).', 'are housed (rough estimate).', SRC.jrc2, 'estimación gruesa', 'rough estimate',
+                'No hay dato mundial. India, el mayor productor de leche, la saca sobre todo de granjas pequeñas; en la UE, EE. UU. y China dominan las vacas estabuladas. Estimación gruesa: 30 %, con un rango de 15-45 %. El JRC prevé que para 2030 casi todas las regiones en desarrollo críen más de la mitad de su vacuno en establos y cebaderos (' + a(SRC.jrc2, 'JRC') + ').',
+                'There is no world figure. India, the largest milk producer, gets it mostly from small farms; in the EU, the US and China housed cows dominate. Rough estimate: 30%, with a range of 15-45%. The JRC expects that by 2030 almost every developing region will raise more than half its cattle in stalls and feedlots (' + a(SRC.jrc2, 'JRC') + ').'],
+            ['vacaC', 25, true, 'se ceban de forma intensiva (estimación gruesa).', 'are finished intensively (rough estimate).', SRC.jrc2, 'estimación gruesa', 'rough estimate',
+                'No hay dato mundial. La mayor parte del vacuno de carne del mundo pasta o vive en sistemas mixtos; los cebaderos pesan mucho en EE. UU. (75 %) y cada vez más en China y Brasil. Estimación gruesa: 25 %, con un rango de 10-40 %.',
+                'There is no world figure. Most of the world\'s beef cattle graze or live in mixed systems; feedlots weigh heavily in the US (75%) and increasingly in China and Brazil. Rough estimate: 25%, with a range of 10-40%.'],
+            ['pavo', 90, true, 'en naves intensivas.', 'in intensive indoor units.', SRC.fao, 'cálculo con FAO y Sentience Institute', 'calculation from FAO and Sentience Institute',
+                'EE. UU. mata el 39 % de los pavos del mundo (196 de 504 millones en 2024, ' + a(SRC.fao, 'FAO') + ') y allí el 99,8 % es industrial (' + a(SRC.siUS, 'Sentience Institute') + '). Casi todo el resto viene de la UE y Brasil, también en naves. Rango: 85-95 %.',
+                'The US kills 39% of the world\'s turkeys (196 of 504 million in 2024, ' + a(SRC.fao, 'FAO') + ') and 99.8% of them are industrial (' + a(SRC.siUS, 'Sentience Institute') + '). Most of the rest come from the EU and Brazil, also indoors. Range: 85-95%.'],
+            ['conejo', 80, true, 'viven en jaula (estimación gruesa).', 'live in cages (rough estimate).', SRC.ciwfJaulas, 'estimación gruesa', 'rough estimate',
+                'China es el mayor productor y cría sobre todo en jaulas; en la UE, el 94 % (' + a(SRC.ciwfJaulas, 'CIWF') + '). Queda la cría casera en países pobres. Estimación gruesa: 80 %, con un rango de 60-95 %.',
+                'China is the largest producer and mostly uses cages; in the EU, 94% (' + a(SRC.ciwfJaulas, 'CIWF') + '). Backyard rabbits in poorer countries remain. Rough estimate: 80%, with a range of 60-95%.'],
             PEZ
         ]
     };
-    // The big figure: share on factory farms, filtered by animal and place. Opens on the world, fish included.
     var ffBox = document.querySelector('[data-vg-granjas]');
     if (ffBox) {
-        var ALT = { pollo: ['pollo', 'aves'], gallina: ['gallina', 'aves'], vacas: ['vacas', 'vacaL', 'vacaC'] };
-        var MUNDO_TODOS = ['total', 94, true, 'peces incluidos. Sin contar peces, el 74 %.', 'fish included. Without fish, 74%.', SRC.owid, 'Sentience Institute, 2019, vía OWID', 'Sentience Institute, 2019, via OWID'];
-        var busca = function (lugar, ani) {
-            if (lugar === 'mundo' && ani === 'total') return MUNDO_TODOS;
-            var keys = ALT[ani] || [ani], rows = FF[lugar], vacio = null, i, j;
-            for (i = 0; i < keys.length; i++) for (j = 0; j < rows.length; j++) {
-                if (rows[j][0] !== keys[i]) continue;
-                if (rows[j][1] !== null) return rows[j];
-                vacio = vacio || rows[j];
-            }
-            return vacio;
-        };
         var pcf = function (x, lang) { return (lang === 'en' ? String(x) + '%' : String(x).replace('.', ',') + ' %'); };
         var est = { lugar: 'mundo', ani: 'total' };
         var numEl = ffBox.querySelector('.vg-gran-n'), txtEl = ffBox.querySelector('.vg-gran-t'), srcEl = ffBox.querySelector('.vg-gran-s');
         var ffPinta = function () {
-            var r = busca(est.lugar, est.ani);
-            var quien = t(ANI[est.ani === 'vacas' ? 'vacas' : est.ani][0] + ' ' + LUGAR[est.lugar][0], ANI[est.ani === 'vacas' ? 'vacas' : est.ani][1] + ' ' + LUGAR[est.lugar][1]);
-            if (!r || r[1] === null) {
-                numEl.innerHTML = '<span class="vg-gran-nd">' + t('sin dato', 'no data') + '</span>';
-                txtEl.innerHTML = '<b>' + quien + '.</b> ' + (r ? t(r[3], r[4]) : t(SIN[0], SIN[1]));
-            } else {
-                numEl.innerHTML = t(pcf(r[1], 'es'), pcf(r[1], 'en')) + (r[2] ? '<span class="vg-aprox">' + t('aprox.', 'approx.') + '</span>' : '');
-                txtEl.innerHTML = '<b>' + quien + ':</b> ' + t(r[3], r[4]);
-            }
-            srcEl.innerHTML = r && r[5] ? t('Fuente: ', 'Source: ') + '<a href="' + r[5] + LNK + t(r[6], r[7]) + '</a>' : '';
+            var r = FF[est.lugar].filter(function (x) { return x[0] === est.ani; })[0];
+            numEl.innerHTML = t(pcf(r[1], 'es'), pcf(r[1], 'en'));
+            txtEl.innerHTML = '<b>' + t(ANI[est.ani][0] + ' ' + LUGAR[est.lugar][0], ANI[est.ani][1] + ' ' + LUGAR[est.lugar][1]) + ':</b> ' + (r[3] ? t(r[3], r[4]) : '');
+            srcEl.innerHTML = '<details class="vg-calc"><summary>' + (r[2] ? '<span class="vg-aprox">' + t('aprox.', 'approx.') + '</span> ' + t('Cómo lo calculo', 'How I worked it out') : t('Dato oficial', 'Official figure'))
+                + ' · ' + t(r[6], r[7]) + '</summary><p>' + t(r[8], r[9]) + '</p></details>';
             ffBox.querySelectorAll('[data-granja]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.granja === est.lugar)); });
             ffBox.querySelectorAll('[data-gani]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.gani === est.ani)); });
         };

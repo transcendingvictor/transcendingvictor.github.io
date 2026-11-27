@@ -263,3 +263,37 @@
 @media only screen and (max-width: 640px) {
   .vg-seg-gani button { font-size: 0.82rem; padding: 0.35rem 0.6rem; }
 }
+
+/* ===== 27-nov-2026 (4): «aprox.» desplegable y ¿a quién le sirve? ===== */
+.vg-calc { display: inline-block; max-width: 34rem; margin: 0 auto; font-size: 0.82rem; color: #5d5470; text-align: left; }
+.vg-calc summary { cursor: pointer; list-style: none; text-align: center; }
+.vg-calc summary::-webkit-details-marker { display: none; }
+.vg-calc summary::after { content: " \25BE"; color: #7a4fb5; }
+.vg-calc[open] summary::after { content: " \25B4"; }
+.vg-calc[open] { background: #fff; border: 1px solid #e3dccf; border-radius: 12px; padding: 0.5rem 0.8rem; }
+.vg-calc p { margin: 0.4rem 0 0; line-height: 1.5; text-align: left; }
+.vg-calc p span, .vg-calc p a { text-align: left; }
+.vg-calc a { color: #7a4fb5; }
+.vg-calc .vg-aprox { vertical-align: 0.05rem; }
+.vg-gran-s { margin: 0.2rem 0 0.9rem; }
+
+.vg-quienes { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; max-width: 60rem; }
+.vg-q { border-radius: 16px; padding: 0.8rem 1rem; text-align: left; line-height: 1.45; }
+.vg-q h3 { margin: 0 0 0.35rem; font-family: "Aleo", serif; font-size: 1.15rem; text-align: left; }
+.vg-q p { margin: 0.2rem 0; text-align: left; }
+.vg-q span { text-align: left; }
+.vg-q-ind { background: #f3eefa; border: 1px solid #d9cdee; }
+.vg-q-ind h3 span { color: #5a3f8a; }
+.vg-q-ani { background: #fbeaea; border: 1px solid #efc6c6; }
+.vg-q-ani h3 span { color: #b23a3a; }
+.vg-q-con { grid-column: 1 / -1; background: #fff; border: 1px solid #e3dccf; }
+.vg-q-pro { padding: 0.4rem 0.7rem; background: #e3f2e7; border-radius: 10px; }
+.vg-q-pro > b, .vg-q-contra > b { display: inline-block; font-size: 0.75rem; letter-spacing: 0.05em; text-transform: uppercase; margin-right: 0.3rem; }
+.vg-q-pro > b span { color: #1f5e2a; }
+.vg-q-contra { margin-top: 0.5rem; padding: 0.5rem 0.7rem; background: #fff8f2; border-radius: 10px; }
+.vg-q-contra > b span { color: #8c2323; }
+.vg-q-contra ul { margin: 0.3rem 0 0; padding-left: 1.1rem; }
+.vg-q-contra li { margin: 0.35rem 0; text-align: left; font-size: 0.93rem; }
+.vg-q-contra li, .vg-q-contra li * { text-align: left; }
+.vg-fuente-i a { color: #7a4fb5; }
+@media only screen and (max-width: 640px) { .vg-quienes { grid-template-columns: 1fr; } }
