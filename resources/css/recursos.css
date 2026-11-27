@@ -219,3 +219,21 @@
 .rm-list a:hover{background:#e5d8f7}
 .rm-list small{color:#6b6b66;font-weight:400}
 .rm-dot{width:.5rem;height:.5rem;border-radius:50%;background:#e1251b;flex:none}
+
+/* Entrenar freestyle: generador de palabras y bases por formato */
+.fx-intro{max-width:42rem;margin:.9rem 0 1.1rem}
+.fx-gen{max-width:34rem;border:.12rem solid #1c1c1c;border-radius:1rem;background:#faf6ff;padding:1rem 1.1rem;display:grid;gap:.8rem}
+.fx-modes{display:flex;gap:.4rem}
+.fx-mode{font:inherit;font-weight:700;font-size:.85rem;padding:.3rem .8rem;border:.1rem solid #1c1c1c;border-radius:2rem;background:#fff;cursor:pointer}
+.fx-mode[aria-pressed="true"]{background:#1c1c1c;color:#fff}
+.fx-word{font-size:clamp(2rem,7vw,3.2rem);font-weight:800;text-align:center;min-height:1.3em;line-height:1.2;overflow-wrap:anywhere}
+.fx-bar{height:.35rem;background:#e5d8f7;border-radius:1rem;overflow:hidden}
+.fx-bar span{display:block;height:100%;width:0;background:#7b5ea7}
+.fx-ctrl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem}
+.fx-play{font:inherit;font-weight:700;padding:.45rem 1.2rem;border:.1rem solid #1c1c1c;border-radius:2rem;background:#e1251b;color:#fff;cursor:pointer}
+.fx-gen.is-on .fx-play{background:#1c1c1c}
+.fx-speed{display:flex;align-items:center;gap:.4rem;font-size:.9rem}
+.fx-speed input{width:10rem;accent-color:#7b5ea7}
+.fx-format h3{margin:1.4rem 0 .2rem}
+.fx-format p{margin:0;color:#4a4a46;font-size:.92rem}
+.fx-format .rm-list{margin-top:.5rem}

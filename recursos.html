@@ -794,12 +794,31 @@
         <div class="rs-tabs rs-sub" role="tablist">
             <button type="button" role="tab" data-tab="fondo" aria-selected="true"><span data-l="es">Música de fondo</span><span data-l="en">Background music</span></button>
             <button type="button" role="tab" data-tab="bases" aria-selected="false"><span data-l="es">Bases de rap</span><span data-l="en">Rap beats</span></button>
+            <button type="button" role="tab" data-tab="entreno" aria-selected="false"><span data-l="es">Entrenar freestyle</span><span data-l="en">Freestyle training</span></button>
         </div>
         <section id="fondo" role="tabpanel">
             <div class="rm-groups" data-c="fondo"></div>
         </section>
         <section id="bases" role="tabpanel" hidden>
             <div class="rm-groups" data-c="base"></div>
+        </section>
+        <section id="entreno" role="tabpanel" hidden>
+            <!-- Texto de explicación: BORRADOR pendiente del ok de Víctor -->
+            <p class="fx-intro"><span data-l="es">Improvisa sobre una base y deja que te lleguen estímulos. Empieza fácil, con una palabra cada 10 segundos, y ve bajando el tiempo. Primero que la palabra entre, luego que rime y luego que remate. Grábate, escúchate y rapea con gente.</span><span data-l="en">Improvise over a beat and let prompts come at you. Start easy, one word every 10 seconds, and bring the time down. First get the word in, then make it rhyme, then make it land. Record yourself, listen back and rap with people.</span></p>
+            <div class="fx-gen" id="fx-gen">
+                <div class="fx-modes" role="group">
+                    <button type="button" class="fx-mode" data-mode="easy" aria-pressed="true">Easy mode</button>
+                    <button type="button" class="fx-mode" data-mode="hard" aria-pressed="false">Hard mode</button>
+                </div>
+                <div class="fx-word" id="fx-word" aria-live="polite">—</div>
+                <div class="fx-bar"><span id="fx-prog"></span></div>
+                <div class="fx-ctrl">
+                    <button type="button" id="fx-play" class="fx-play"><span data-l="es">Empezar</span><span data-l="en">Start</span></button>
+                    <label class="fx-speed"><span data-l="es">Cada</span><span data-l="en">Every</span> <b id="fx-s">10</b> s
+                        <input type="range" id="fx-range" min="2" max="30" step="1" value="10"></label>
+                </div>
+            </div>
+            <div class="rm-formats" data-c="entreno"></div>
         </section>
         </section>
     </div>
@@ -976,16 +995,38 @@
     (function () {
         // Musicales: one compact line per track (his short name + length), linking to YouTube Music. No original titles, no section headings.
         function esc(x) { return String(x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+        var FORM = {
+            palabras: ['Palabras', 'Words', 'Salen palabras sobre la base y hay que meterlas en lo que rapeas.', 'Words pop up over the beat and you have to work them into your bars.'],
+            easy: ['Easy mode', 'Easy mode', 'Una palabra cada 10 segundos.', 'One word every 10 seconds.'],
+            hard: ['Hard mode', 'Hard mode', 'Una palabra cada 5 segundos.', 'One word every 5 seconds.'],
+            incremental: ['Incremental', 'Incremental', 'Las palabras salen cada vez más rápido.', 'Words come faster and faster.'],
+            tematicas: ['Temáticas', 'Themes', 'Te dan un tema y lo desarrollas.', 'You get a theme and run with it.'],
+            personajes: ['Personajes contrapuestos', 'Opposing characters', 'Dos personajes opuestos: defiendes uno frente al otro.', 'Two opposite characters: you stand up for one against the other.'],
+            imagenes: ['Imágenes', 'Images', 'En vez de palabras salen imágenes.', 'Images instead of words.'],
+            terminaciones: ['Terminaciones', 'Endings', 'Te dan una terminación y tienes que rimar con ella.', 'You get an ending and have to rhyme with it.'],
+            fms: ['Formato FMS entero', 'Full FMS format', 'Una jornada seguida, ronda tras ronda, como en la FMS.', 'A whole FMS night in one go, round after round.']
+        };
+        function chip(r) {
+            return '<li><a href="https://music.youtube.com/watch?v=' + encodeURIComponent(r.y) + '" target="_blank" rel="noopener"><span class="rm-dot"></span>'
+                + '<span data-l="es">' + esc(r.n) + '</span><span data-l="en">' + esc(r.ne) + '</span> <small>' + esc(r.d) + '</small></a></li>';
+        }
         fetch('resources/data/recursos-musica.json').then(function (res) { return res.json(); }).then(function (d) {
             document.querySelectorAll('.rm-groups').forEach(function (box) {
-                var items = d.filter(function (r) { return r.c === box.dataset.c; }).map(function (r) {
-                    return '<li><a href="https://music.youtube.com/watch?v=' + encodeURIComponent(r.y) + '" target="_blank" rel="noopener"><span class="rm-dot"></span>'
-                        + '<span data-l="es">' + esc(r.n) + '</span><span data-l="en">' + esc(r.ne) + '</span> <small>' + esc(r.d) + '</small></a></li>';
-                }).join('');
+                var items = d.filter(function (r) { return r.c === box.dataset.c; }).map(chip).join('');
                 box.innerHTML = items ? '<ul class="rm-list">' + items + '</ul>' : '<p class="rc-pend"><span data-l="es">Pronto.</span><span data-l="en">Coming soon.</span></p>';
+            });
+            document.querySelectorAll('.rm-formats').forEach(function (box) {
+                var by = {};
+                d.filter(function (r) { return r.c === box.dataset.c; }).forEach(function (r) { (by[r.f] = by[r.f] || []).push(r); });
+                box.innerHTML = Object.keys(FORM).filter(function (f) { return by[f]; }).map(function (f) {
+                    var F = FORM[f];
+                    return '<section class="fx-format"><h3><span data-l="es">' + F[0] + '</span><span data-l="en">' + F[1] + '</span></h3>'
+                        + '<p><span data-l="es">' + F[2] + '</span><span data-l="en">' + F[3] + '</span></p><ul class="rm-list">' + by[f].map(chip).join('') + '</ul></section>';
+                }).join('');
             });
         }).catch(function () {});
     })();
     </script>
+    <script src="resources/js/freestyle.js"></script>
 </body>
 </html>
