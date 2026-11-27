@@ -314,3 +314,15 @@
 .vg-revisado-top{margin:0 0 .6rem;font-size:.8rem;color:#6d6577}
 .vg-viven{grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))}
 .vg-h-nota{font-size:.62em;font-weight:500;color:#6d6577;white-space:nowrap}
+/* ¿A quién le sirve?: más visual (27-nov) */
+.vg-q-vis{display:flex;align-items:center;justify-content:center;gap:.5rem;margin:.2rem 0 .5rem;font-size:2.1rem;line-height:1;font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif}
+.vg-q-flujo i{font-style:normal;font-size:1.2rem;color:#7a5fae;font-family:system-ui,sans-serif}
+.vg-q-caras{gap:.35rem}
+.vg-q-cara{position:relative;display:inline-block;filter:saturate(.55) brightness(.97)}
+.vg-q-cara b{position:absolute;right:18%;top:52%;width:.26em;height:.36em;background:#5aa9e6;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;transform:rotate(0deg);box-shadow:0 0 0 1px #fff}
+.vg-q-quien{font-family:"Aleo",serif;font-weight:800;padding:.05rem .45rem;border-radius:999px;white-space:nowrap}
+.vg-q-quien-ind{background:#5a3f8a;color:#fff}
+.vg-q-quien-ani{background:#b23a3a;color:#fff}
+.vg-q-pro-nota{display:flex;gap:.35rem;align-items:flex-start;margin:.25rem 0 0 .7rem;font-size:.85rem;color:#1f5e2a;text-align:left}
+.vg-q-pro-nota span{text-align:left}
+.vg-q-flecha{font-weight:800;font-size:1rem;line-height:1}
