@@ -92,3 +92,119 @@
 .vg-hierro h3{margin:.6rem 0 0;font-size:1.05rem;text-align:left}
 .vg-planta{flex:none;width:96px;height:auto;margin-top:1.4rem}
 @media only screen and (max-width:750px){.vg-planta{width:64px}.vg-hierro{gap:.4rem}}
+
+/* ===== 27-nov-2026: subpestañas Bivalvegano, Dulce, Picoteo, Platos, Preguntas frecuentes, El porqué ===== */
+/* Bivalvegano: the No foods stay visible; the cross on top is subtle */
+.bv-no .bv-ic { opacity: 1; filter: none; animation: none; width: 2.5rem; height: 2.5rem; }
+.bv-no .bv-disc { background: #fff; }
+.bv-no .bv-disc::after { height: 2.5px; opacity: 0.45; }
+.bv-no .bv-mark { opacity: 0.85; width: 1.35rem; height: 1.35rem; font-size: 0.75rem; }
+.bv-aka { display: block; margin-top: 0.35rem; font-size: 0.8rem; color: var(--bv-muted); }
+.bv-aka a { color: var(--bv-mine); font-weight: 700; }
+#bivalvegano .bv { margin-top: 0.4rem; }
+
+/* Why callout (Dulce, Picoteo) and the restaurant one (Platos) */
+.vg-why, .vg-arte { max-width: 46rem; margin: 0.2rem 0 1.4rem; padding: 1rem 1.2rem; border-radius: 18px; background: linear-gradient(135deg, #fff7ec, #fdeee9); border: 2px solid #f0c9a8; box-shadow: 0 3px 12px rgba(120, 70, 30, .08); }
+.vg-why-t { font-family: "Aleo", serif; font-size: clamp(1.25rem, 3.6vw, 1.6rem); margin: 0 0 0.6rem; text-align: left; line-height: 1.15; }
+.vg-why-l { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; }
+.vg-why-l li { display: flex; gap: 0.7rem; align-items: center; text-align: left; line-height: 1.4; }
+.vg-why-ic { flex: none; width: 2.4rem; height: 2.4rem; padding: 0.3rem; border-radius: 50%; background: #fff; border: 2px solid #f0c9a8; }
+.vg-why-pie { margin: 0.8rem 0 0; font-weight: 700; color: #2f7d3b; text-align: left; }
+.vg-arte { background: linear-gradient(135deg, #f4effb, #eef6ff); border-color: #cdbdea; }
+.vg-arte p { text-align: left; line-height: 1.5; margin: 0.3rem 0; }
+.vg-frase { font-family: "Aleo", serif; font-style: italic; font-size: 1.1rem; color: #5a3f8a; background: #fff; border-radius: 10px; padding: 0.5rem 0.8rem; display: inline-block; }
+.vg-list-2 { columns: 2 16rem; column-gap: 1.6rem; }
+.vg-list-2 li { break-inside: avoid; }
+
+/* No / Si columns */
+.vg-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: start; max-width: 60rem; }
+.vg-col { background: #fff; border: 1px solid #e3dccf; border-radius: 14px; padding: 0.7rem 1rem 0.9rem; }
+.vg-col-no { border-top: 0.35rem solid #e07a7a; background: #fffafa; }
+.vg-col-si { border-top: 0.35rem solid #6cbf7a; }
+.vg-col-h { font-family: "Aleo", serif; font-size: 1.5rem; margin: 0.1rem 0 0.4rem; text-align: left; }
+.vg-col-no .vg-col-h span { color: #b23a3a; }
+.vg-col-si .vg-col-h span { color: #2f7d3b; }
+.vg-items { list-style: none; margin: 0; padding: 0; }
+.vg-items > li { text-align: left; line-height: 1.4; padding: 0.42rem 0; border-bottom: 1px dotted #e1dbe8; }
+.vg-items > li:last-child { border-bottom: 0; }
+.vg-col-no .vg-items > li { padding-left: 1.3rem; position: relative; }
+.vg-col-no .vg-items > li::before { content: "\2717"; position: absolute; left: 0; color: #b23a3a; font-weight: 800; }
+.vg-por { display: block; font-size: 0.9rem; color: #5d5470; }
+.vg-por a { color: #7a4fb5; }
+.vg-it { display: flex; gap: 0.7rem; align-items: center; }
+.vg-it > div { min-width: 0; }
+.vg-th { flex: none; width: 3.4rem; height: 3.4rem; border-radius: 10px; object-fit: cover; border: 1px solid #e3dccf; background: #fff; }
+.vg-th-prod { object-fit: contain; padding: 0.2rem; box-sizing: border-box; }
+.vg-th-x { display: grid; place-items: center; width: 2rem; height: 2rem; margin: 0 0.7rem; border: 0; border-radius: 50%; background: #e3f2e7; color: #2f7d3b; font-weight: 800; }
+.vg-it .vg-badge, .vg-it .vg-prov { margin-left: 0.3rem; vertical-align: 0.1rem; font-size: 0.72rem; }
+.vg-sub-h { margin: 1rem 0 0.2rem; font-size: 1.05rem; text-align: left; color: #2f7d3b; }
+@media only screen and (max-width: 750px) { .vg-cols { grid-template-columns: 1fr; } }
+/* The site justifies spans; these blocks read better ragged */
+.vg-why span, .vg-arte span, .vg-items span, .vg-cond span, .vg-stat span, .vg-cont span, .vg-vida span, .vg-flip-b span, .vg-aviso span, .vg-fuentes span, .vg-revisado span, .vg-lead span { text-align: left; }
+.vg-flip-f span { text-align: center; }
+
+/* El porque */
+.vg-cont, .vg-vida { max-width: 46rem; background: #fff; border: 1px solid #e3dccf; border-radius: 16px; padding: 0.9rem 1.1rem 1rem; }
+.vg-cont-h { font-size: 1.1rem; text-align: left; margin: 1rem 0 0.5rem; }
+.vg-seg { display: inline-flex; flex-wrap: wrap; gap: 0.3rem; padding: 0.25rem; background: #f3eefa; border-radius: 999px; margin: 0 0.4rem 0.4rem 0; }
+.vg-seg button, .vg-anim button { border: 0; background: none; font: inherit; font-size: 0.92rem; padding: 0.35rem 0.9rem; border-radius: 999px; cursor: pointer; color: #5a3f8a; }
+.vg-seg button[aria-pressed="true"], .vg-anim button[aria-pressed="true"] { background: #5a3f8a; color: #fff; font-weight: 700; }
+.vg-seg-lugar { background: #fdebd8; }
+.vg-seg-lugar button { color: #8a4a0c; }
+.vg-seg-lugar button[aria-pressed="true"] { background: #c96a12; }
+.vg-stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: 0.7rem; }
+.vg-stat { background: #fff8f2; border: 1px solid #f0d6bf; border-radius: 14px; padding: 0.7rem 0.9rem; text-align: left; display: flex; flex-direction: column; gap: 0.2rem; }
+.vg-stat-n { font-family: "Aleo", serif; font-size: 2.2rem; line-height: 1; color: #b23a3a; }
+.vg-stat-t { line-height: 1.35; }
+.vg-fuente { display: block; font-size: 0.78rem; color: #6d6577; margin-top: 0.3rem; text-align: left; line-height: 1.4; }
+.vg-fuente a, .vg-fuentes a, .vg-cond a, .vg-flip a { color: #7a4fb5; }
+.vg-nota-p { grid-column: 1 / -1; font-size: 0.9rem; color: #5d5470; text-align: left; margin: 0.2rem 0; }
+.vg-big { margin: 0.6rem 0; text-align: left; line-height: 1.15; }
+.vg-num { display: block; font-family: "Aleo", serif; font-size: clamp(2.4rem, 9vw, 3.6rem); color: #b23a3a; font-variant-numeric: tabular-nums; }
+.vg-esp { list-style: none; margin: 0.4rem 0; padding: 0; display: grid; gap: 0.3rem; }
+.vg-esp li { display: grid; grid-template-columns: 8.5rem 1fr 7.5rem; gap: 0.6rem; align-items: center; font-size: 0.9rem; }
+.vg-esp-n { text-align: left; }
+.vg-esp-bar { height: 0.7rem; background: #f3eefa; border-radius: 999px; overflow: hidden; }
+.vg-esp-bar i { display: block; height: 100%; background: #c0504a; border-radius: 999px; }
+.vg-esp-v { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
+.vg-live { text-align: left; margin: 0.6rem 0 0.2rem; padding: 0.5rem 0.8rem; background: #fbeaea; border-radius: 10px; }
+.vg-live-n { font-family: "Aleo", serif; font-size: 1.4rem; color: #b23a3a; font-variant-numeric: tabular-nums; }
+.vg-fuentes { font-size: 0.82rem; color: #5d5470; text-align: left; line-height: 1.45; margin: 0.7rem 0 0; border-top: 1px dotted #e1dbe8; padding-top: 0.5rem; }
+.vg-revisado { font-size: 0.85rem; color: #6d6577; text-align: left; margin-top: 1.4rem; font-style: italic; }
+@media only screen and (max-width: 560px) { .vg-esp li { grid-template-columns: 6.5rem 1fr 5.5rem; font-size: 0.82rem; } }
+
+.vg-conds { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0.9rem; max-width: 60rem; }
+.vg-cond { background: #fff; border: 1px solid #e3dccf; border-radius: 14px; padding: 0.8rem 1rem; text-align: left; }
+.vg-cond h3 { margin: 0.4rem 0 0.3rem; font-size: 1.1rem; }
+.vg-cond p { margin: 0; line-height: 1.45; font-size: 0.93rem; text-align: left; }
+
+.vg-anim { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-bottom: 0.8rem; }
+.vg-anim button { background: #f3eefa; }
+.vg-vida-bar { height: 1.4rem; border-radius: 999px; background: repeating-linear-gradient(90deg, #e3f2e7, #e3f2e7 6px, #d3ead9 6px, #d3ead9 7px); overflow: hidden; border: 1px solid #b9dcc1; }
+.vg-vida-bar i { display: block; height: 100%; background: #c0504a; transition: width 0.5s ease; }
+.vg-vida-ley { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.9rem; margin: 0.35rem 0; }
+.vg-vida-a { color: #b23a3a; text-align: left; }
+.vg-vida-b { color: #2f7d3b; text-align: right; }
+.vg-vida-p { text-align: left; line-height: 1.45; margin: 0.4rem 0 0; font-size: 1.02rem; }
+
+.vg-aviso { max-width: 46rem; background: #2b2118; color: #f6eee6; border-radius: 12px; padding: 0.7rem 1rem; text-align: left; line-height: 1.45; margin-bottom: 0.9rem; }
+.vg-aviso b { color: #ffb38a; margin-right: 0.3rem; }
+.vg-flips { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 0.9rem; max-width: 60rem; }
+.vg-flip { position: relative; min-height: 13rem; padding: 0; border: 0; background: none; font: inherit; cursor: pointer; perspective: 900px; text-align: left; }
+.vg-flip-in { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform 0.6s ease; }
+.vg-flip[aria-pressed="true"] .vg-flip-in { transform: rotateY(180deg); }
+.vg-flip-f, .vg-flip-b { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 14px; padding: 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.4rem; box-sizing: border-box; }
+.vg-flip-f { background: repeating-linear-gradient(45deg, #3a2c22, #3a2c22 10px, #33261d 10px, #33261d 20px); color: #f6eee6; justify-content: center; align-items: center; text-align: center; }
+.vg-flip-n { font-family: "Aleo", serif; font-size: 2.4rem; line-height: 1; color: #ffb38a; }
+.vg-flip-t { font-family: "Aleo", serif; font-size: 1.2rem; font-weight: 700; }
+.vg-flip-h { font-size: 0.78rem; opacity: 0.75; }
+.vg-flip-b { background: #fff; border: 2px solid #3a2c22; transform: rotateY(180deg); line-height: 1.45; font-size: 0.92rem; overflow: auto; color: #1c1c1c; }
+.vg-flip:focus-visible { outline: 3px solid #c96a12; outline-offset: 3px; border-radius: 14px; }
+@media (prefers-reduced-motion: reduce) {
+  .vg-flip-in { transition: none; }
+  .vg-vida-bar i { transition: none; }
+}
+@media only screen and (max-width: 750px) {
+  .vg-seg button, .vg-anim button { padding: 0.45rem 0.9rem; font-size: 0.98rem; }
+  .vg-flip { min-height: 12rem; }
+}
