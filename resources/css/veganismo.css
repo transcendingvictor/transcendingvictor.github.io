@@ -212,3 +212,4 @@
 .vg-cols.vg-cols-solo{display:block;max-width:40rem}
 .vg-cols-solo .vg-col-si .vg-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr));gap:0 1.2rem}
 .vg-items li,.vg-items li *{text-align:left!important}
+.vg-nos{margin-top:1.2rem}
