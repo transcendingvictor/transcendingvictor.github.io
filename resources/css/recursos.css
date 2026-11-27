@@ -243,3 +243,64 @@
 .fx-part{margin:2rem 0 0;font-size:1.25rem}
 .fx-part + .rm-formats .fx-format:first-child h3{margin-top:.9rem}
 .jk-long-h{margin:2rem 0 .6rem}
+
+/* Recursos → Veganismo: «bivalvegano», el dibujo de arriba (maqueta v5, 19-nov). Verde sí, rojo no, naranja para bivalvos y miel. */
+.bv { --bv-yes: #2f7d3b; --bv-yes-soft: #e3f2e7; --bv-no: #b23a3a; --bv-no-soft: #f8e4e1; --bv-mine: #c96a12; --bv-mine-soft: #fdebd8; --bv-line: #e3dccf; --bv-muted: #6d6577;
+  display: flex; flex-direction: column; align-items: center; gap: 1.8rem; max-width: 66rem; margin: 0.6rem auto 2.2rem; }
+.bv-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.bv-lede { font-family: "Aleo", serif; text-align: center; margin: 0; display: flex; flex-direction: column; align-items: center; gap: 0.25rem; line-height: 1.05; }
+.bv-q { font-weight: 800; font-size: clamp(2.3rem, 7vw, 4rem); letter-spacing: -0.02em; color: #1c1c1c; }
+.bv-sigh { font-weight: 400; font-style: italic; font-size: clamp(1.2rem, 3.4vw, 1.8rem); color: var(--bv-muted); }
+.bv-real { font-weight: 500; font-size: clamp(1.35rem, 3.8vw, 2.1rem); }
+.bv-real em { font-style: normal; font-weight: 800; color: var(--bv-yes); }
+.bv-real em i { font-style: normal; color: var(--bv-mine); }
+.bv-row { display: flex; gap: 1.6rem; align-items: flex-start; justify-content: center; flex-wrap: wrap; width: 100%; }
+.bv-group { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; min-width: 0; }
+.bv-yesno { font-family: "Aleo", serif; font-weight: 800; font-size: 1.6rem; line-height: 1; }
+.bv-no-g .bv-yesno { color: var(--bv-no); }
+.bv-yes-g .bv-yesno { color: var(--bv-yes); }
+.bv-sub { display: flex; gap: 1.1rem; flex-wrap: wrap; justify-content: center; align-items: flex-start; }
+.bv-subg { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
+.bv-no-g .bv-subg { color: var(--bv-no); }
+.bv-subg.bv-veg { color: var(--bv-yes); }
+.bv-subg.bv-or { align-items: stretch; gap: 0.75rem; color: #1c1c1c; }
+.bv-foods { display: flex; gap: 0.6rem; flex-wrap: wrap; justify-content: center; list-style: none; margin: 0; padding: 0; }
+.bv-food { display: flex; flex-direction: column; align-items: center; gap: 0.35rem; width: 4.6rem; }
+.bv-disc { position: relative; width: 4.1rem; height: 4.1rem; border-radius: 50%; display: grid; place-items: center; border: 3px solid var(--bv-line); background: #fff; }
+.bv-ic { width: 2.3rem; height: 2.3rem; }
+.bv-name { font-size: 0.82rem; font-weight: 600; color: var(--bv-muted); text-align: center; line-height: 1.25; }
+.bv-mark { position: absolute; right: -0.35rem; bottom: -0.35rem; width: 1.55rem; height: 1.55rem; border-radius: 50%; display: grid; place-items: center; font-size: 0.85rem; font-weight: 700; color: #fff; }
+.bv-no .bv-disc { border-color: var(--bv-no); background: var(--bv-no-soft); }
+.bv-no .bv-disc::after { content: ""; position: absolute; left: 0.5rem; right: 0.5rem; top: 50%; height: 3px; border-radius: 2px; background: var(--bv-no); transform: rotate(-40deg); }
+.bv-no .bv-ic { opacity: 0.45; filter: grayscale(0.6); }
+.bv-no .bv-mark { background: var(--bv-no); }
+.bv-yes .bv-disc { border-color: var(--bv-yes); background: var(--bv-yes-soft); }
+.bv-yes .bv-mark { background: var(--bv-yes); }
+.bv-mine .bv-disc { border-color: var(--bv-mine); background: var(--bv-mine-soft); }
+.bv-mine .bv-mark { background: var(--bv-mine); }
+.bv-brace { width: 100%; height: 0.75rem; border: 2px solid currentColor; border-top: 0; border-radius: 0 0 10px 10px; }
+.bv-lab { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; text-align: center; }
+.bv-ex { display: flex; align-items: flex-start; min-width: 0; }
+.bv-ex .bv-food { flex: none; }
+.bv-line { flex: none; width: 1.25rem; margin-top: 2.05rem; border-top: 2px solid var(--bv-mine); }
+.bv-line.bv-dash { border-top-style: dashed; }
+.bv-why { flex: 1 1 auto; width: 15rem; max-width: 15rem; min-width: 0; background: var(--bv-mine-soft); border: 2px solid var(--bv-mine); border-radius: 14px; padding: 0.55rem 0.75rem; font-size: 0.85rem; line-height: 1.45; text-align: left; }
+.bv-why.bv-honey { border-style: dashed; }
+.bv-why span { text-align: left; }
+.bv-k { display: block; font-family: "Aleo", serif; font-weight: 800; font-size: 0.9rem; margin-bottom: 0.1rem; }
+.bv-quote { font-style: italic; }
+.bv-chip { display: inline-block; font-family: inherit; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.05rem 0.5rem; border-radius: 999px; border: 1.5px solid var(--bv-mine); color: var(--bv-mine); vertical-align: 0.12rem; margin-left: 0.25rem; }
+@media (max-width: 420px) { .bv-why { width: auto; max-width: none; } }
+/* Se anima cada vez que se abre la pestaña: primero los sí, luego se tachan los no, al final los naranjas. */
+@keyframes bv-ring { from { border-color: var(--bv-line); background: #fff; } }
+@keyframes bv-pop { from { transform: scale(0); } }
+@keyframes bv-strike { from { transform: rotate(-40deg) scaleX(0); } }
+@keyframes bv-dim { from { opacity: 1; filter: none; } }
+.bv-food .bv-disc { animation: bv-ring 0.35s both var(--bv-d, 0s); }
+.bv-food .bv-mark { animation: bv-pop 0.3s cubic-bezier(.3, 1.6, .6, 1) both var(--bv-d, 0s); }
+.bv-no .bv-disc::after { animation: bv-strike 0.35s both var(--bv-d, 0s); }
+.bv-no .bv-ic { animation: bv-dim 0.35s both var(--bv-d, 0s); }
+.bv-yes { --bv-d: 0.3s; }
+.bv-no:nth-child(1) { --bv-d: 0.9s; } .bv-no:nth-child(2) { --bv-d: 1.16s; } .bv-no:nth-child(3) { --bv-d: 1.42s; } .bv-no:nth-child(4) { --bv-d: 1.68s; } .bv-no:nth-child(5) { --bv-d: 1.94s; }
+.bv-ex:nth-child(1) .bv-mine { --bv-d: 2.4s; } .bv-ex:nth-child(2) .bv-mine { --bv-d: 2.75s; }
+@media (prefers-reduced-motion: reduce) { .bv-food .bv-disc, .bv-food .bv-mark, .bv-no .bv-disc::after, .bv-no .bv-ic { animation: none; } }
