@@ -208,3 +208,4 @@
   .vg-seg button, .vg-anim button { padding: 0.45rem 0.9rem; font-size: 0.98rem; }
   .vg-flip { min-height: 12rem; }
 }
+.vg-items li, .vg-items b{text-align:left}
