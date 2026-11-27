@@ -24,12 +24,12 @@
   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/White_Marshmallows.jpg/500px-White_Marshmallows.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
  },
  "regaliz-rojo": {
-  "title": "File:Red Haribo licorice wheels in an open bag.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Red_Haribo_licorice_wheels_in_an_open_bag.jpg",
-  "license": "CC BY 2.0",
-  "licurl": "https://creativecommons.org/licenses/by/2.0",
-  "artist": "Windell H. Oskay from Sunnyvale, California, United States",
-  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Red_Haribo_licorice_wheels_in_an_open_bag.jpg/500px-Red_Haribo_licorice_wheels_in_an_open_bag.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  "title": "File:Twizzlers-Pile.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Twizzlers-Pile.jpg",
+  "license": "Public domain",
+  "licurl": "",
+  "artist": "Evan-Amos",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Twizzlers-Pile.jpg/500px-Twizzlers-Pile.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
  },
  "regaliz-azucar": {
   "title": "File:Sour rainbow belts.jpg",
@@ -110,5 +110,285 @@
   "licurl": "https://creativecommons.org/licenses/by/3.0",
   "artist": "Tamorlan",
   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Turr%C3%B3n_de_Alicante_%28Casa_Mira%29.jpg/500px-Turr%C3%B3n_de_Alicante_%28Casa_Mira%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
+ "datiles": {
+  "title": "File:DriedDates.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:DriedDates.JPG",
+  "license": "Public domain",
+  "licurl": "",
+  "artist": "Vicki Nunn",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/DriedDates.JPG/500px-DriedDates.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
+ "chocolate-negro": {
+  "title": "File:Dark chocolate bar.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Dark_chocolate_bar.jpg",
+  "license": "CC BY-SA 3.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "artist": "Simon A. Eugster",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Dark_chocolate_bar.jpg/500px-Dark_chocolate_bar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
+ "chocolate-liquido": {
+  "title": "File:Hot chocolate in western.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Hot_chocolate_in_western.jpg",
+  "license": "CC BY-SA 4.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "artist": "Geoffreyrabbit",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Hot_chocolate_in_western.jpg/500px-Hot_chocolate_in_western.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
+ "churros": {
+  "title": "File:Churros Madrid.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Churros_Madrid.jpg",
+  "license": "CC BY 2.0",
+  "licurl": "https://creativecommons.org/licenses/by/2.0",
+  "artist": "Krista",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Churros_Madrid.jpg/500px-Churros_Madrid.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
+ "tostadas-mermelada": {
+  "title": "File:Jam and toast.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Jam_and_toast.jpg",
+  "license": "CC0",
+  "licurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "artist": "Harry Wood",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Jam_and_toast.jpg/500px-Jam_and_toast.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
+ "regaliz-negro": {
+  "title": "File:Liquorice wheels.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Liquorice_wheels.jpg",
+  "license": "CC BY 2.0",
+  "licurl": "https://creativecommons.org/licenses/by/2.0",
+  "artist": "Pikaluk from UK",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Liquorice_wheels.jpg/500px-Liquorice_wheels.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
+ "polvorones-aceite": {
+  "title": "File:Polvorones El Toro 2.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Polvorones_El_Toro_2.jpg",
+  "license": "CC BY-SA 4.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "artist": "MiguelAlanCS",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Polvorones_El_Toro_2.jpg/500px-Polvorones_El_Toro_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
+ "hummus": {
+  "title": "File:Lebanese style hummus.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Lebanese_style_hummus.jpg",
+  "license": "CC BY 3.0",
+  "licurl": "https://creativecommons.org/licenses/by/3.0",
+  "artist": "Beyrouthhh at English Wikipedia",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Lebanese_style_hummus.jpg/500px-Lebanese_style_hummus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
+ "aceitunas": {
+  "title": "File:Aceitunas manzanilla (España).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Aceitunas_manzanilla_(Espa%C3%B1a).jpg",
+  "license": "CC BY-SA 4.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "artist": "Juan Emilio Prades Bel",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Aceitunas_manzanilla_%28Espa%C3%B1a%29.jpg/500px-Aceitunas_manzanilla_%28Espa%C3%B1a%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
+ "bravas": {
+  "title": "File:Patatas bravas madrid (cropped).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Patatas_bravas_madrid_(cropped).jpg",
+  "license": "CC BY 2.0",
+  "licurl": "https://creativecommons.org/licenses/by/2.0",
+  "artist": "Krista",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Patatas_bravas_madrid_%28cropped%29.jpg/500px-Patatas_bravas_madrid_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
+ "padron": {
+  "title": "File:Gebratene Pimientos de Padrón.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Gebratene_Pimientos_de_Padr%C3%B3n.jpg",
+  "license": "CC BY-SA 4.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "artist": "Gordito1869",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Gebratene_Pimientos_de_Padr%C3%B3n.jpg/500px-Gebratene_Pimientos_de_Padr%C3%B3n.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
+ "pan-tomate": {
+  "title": "File:Pa amb tomàquet - 001.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Pa_amb_tom%C3%A0quet_-_001.jpg",
+  "license": "Public domain",
+  "licurl": "",
+  "artist": "Mutari",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Pa_amb_tom%C3%A0quet_-_001.jpg/500px-Pa_amb_tom%C3%A0quet_-_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
+ "champinones": {
+  "title": "File:Champiñones al ajillo (Madrid).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Champi%C3%B1ones_al_ajillo_(Madrid).jpg",
+  "license": "CC BY 3.0",
+  "licurl": "https://creativecommons.org/licenses/by/3.0",
+  "artist": "Tamorlan",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Champi%C3%B1ones_al_ajillo_%28Madrid%29.jpg/500px-Champi%C3%B1ones_al_ajillo_%28Madrid%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
+ "berenjenas-miel": {
+  "title": "File:Berenjenas con miel de caña La Gamba de ORO.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Berenjenas_con_miel_de_ca%C3%B1a_La_Gamba_de_ORO.jpg",
+  "license": "CC BY-SA 3.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "artist": "Lagambadeoro",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Berenjenas_con_miel_de_ca%C3%B1a_La_Gamba_de_ORO.jpg/500px-Berenjenas_con_miel_de_ca%C3%B1a_La_Gamba_de_ORO.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
+ "frutos-secos": {
+  "title": "File:MixedNuts.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:MixedNuts.JPG",
+  "license": "Public domain",
+  "licurl": "",
+  "artist": "Vicki Nunn",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/MixedNuts.JPG/500px-MixedNuts.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
+ "patatas-bolsa": {
+  "title": "File:Traditionelle kartoffelchips.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Traditionelle_kartoffelchips.jpg",
+  "license": "CC BY 3.0",
+  "licurl": "https://creativecommons.org/licenses/by/3.0",
+  "artist": "GeoTrinity",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Traditionelle_kartoffelchips.jpg/500px-Traditionelle_kartoffelchips.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
+ "sangria": {
+  "title": "File:Sangria 001.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Sangria_001.jpg",
+  "license": "CC BY-SA 3.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "artist": "Arnaud 25",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Sangria_001.jpg/500px-Sangria_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
+ "horchata": {
+  "title": "File:Benifaió - Orxata.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Benifai%C3%B3_-_Orxata.jpg",
+  "license": "CC BY-SA 4.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "artist": "Francesc Fort",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Benifai%C3%B3_-_Orxata.jpg/500px-Benifai%C3%B3_-_Orxata.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
+ "cafe": {
+  "title": "File:Espresso cup and saucer, 2011.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Espresso_cup_and_saucer,_2011.jpg",
+  "license": "CC BY 2.0",
+  "licurl": "https://creativecommons.org/licenses/by/2.0",
+  "artist": "studio tdes",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Espresso_cup_and_saucer%2C_2011.jpg/500px-Espresso_cup_and_saucer%2C_2011.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
+ "zumo": {
+  "title": "File:Orange juice 1 edit1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Orange_juice_1_edit1.jpg",
+  "license": "Public domain",
+  "licurl": "",
+  "artist": "U.S. Department of Agriculture (edited by Arad)",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Orange_juice_1_edit1.jpg/500px-Orange_juice_1_edit1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
+ "gazpacho": {
+  "title": "File:Gazpacho con su guarnición - jlastras.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Gazpacho_con_su_guarnici%C3%B3n_-_jlastras.jpg",
+  "license": "CC BY 2.0",
+  "licurl": "https://creativecommons.org/licenses/by/2.0",
+  "artist": "Javier Lastras from España/Spain",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Gazpacho_con_su_guarnici%C3%B3n_-_jlastras.jpg/500px-Gazpacho_con_su_guarnici%C3%B3n_-_jlastras.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
+ "salmorejo": {
+  "title": "File:Salmorejo, Madrid, 2018.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Salmorejo,_Madrid,_2018.jpg",
+  "license": "CC BY-SA 4.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "artist": "Benjamín Núñez González",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Salmorejo%2C_Madrid%2C_2018.jpg/500px-Salmorejo%2C_Madrid%2C_2018.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
+ "ajoblanco": {
+  "title": "File:Ajo blanco.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Ajo_blanco.jpg",
+  "license": "CC0",
+  "licurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "artist": "Popo le Chien",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Ajo_blanco.jpg/500px-Ajo_blanco.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
+ "paella-verduras": {
+  "title": "File:Paella de verduras o arroz viudo.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Paella_de_verduras_o_arroz_viudo.jpg",
+  "license": "CC BY-SA 4.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "artist": "Avicentegil",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Paella_de_verduras_o_arroz_viudo.jpg/500px-Paella_de_verduras_o_arroz_viudo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
+ "lentejas": {
+  "title": "File:20221217 lentil soup Katowice Panewniki.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:20221217_lentil_soup_Katowice_Panewniki.jpg",
+  "license": "CC BY-SA 4.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "artist": "Abraham",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/20221217_lentil_soup_Katowice_Panewniki.jpg/500px-20221217_lentil_soup_Katowice_Panewniki.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
+ "garbanzos-espinacas": {
+  "title": "File:GarbanzosConEspinacas.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:GarbanzosConEspinacas.jpg",
+  "license": "Public domain",
+  "licurl": "",
+  "artist": "Tubamirum at French Wikipedia",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/GarbanzosConEspinacas.jpg/500px-GarbanzosConEspinacas.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
+ "pisto": {
+  "title": "File:Pisto manchego.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Pisto_manchego.jpg",
+  "license": "CC BY-SA 4.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "artist": "El Mono Español",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Pisto_manchego.jpg/500px-Pisto_manchego.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
+ "escalivada": {
+  "title": "File:Escalivada - 8564805343.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Escalivada_-_8564805343.jpg",
+  "license": "CC BY 2.0",
+  "licurl": "https://creativecommons.org/licenses/by/2.0",
+  "artist": "Sílvia Martín",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Escalivada_-_8564805343.jpg/500px-Escalivada_-_8564805343.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
+ "patatas-pobre": {
+  "title": "File:Patatas a lo pobre (7456975814).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Patatas_a_lo_pobre_(7456975814).jpg",
+  "license": "CC BY 2.0",
+  "licurl": "https://creativecommons.org/licenses/by/2.0",
+  "artist": "Lablascovegmenu from London",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Patatas_a_lo_pobre_%287456975814%29.jpg/500px-Patatas_a_lo_pobre_%287456975814%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
+ "espinacas-catalana": {
+  "title": "File:Espinacs amb panses i pinyons.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Espinacs_amb_panses_i_pinyons.jpg",
+  "license": "Public domain",
+  "licurl": "",
+  "artist": "Slastic",
+  "thumb": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Espinacs_amb_panses_i_pinyons.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+ },
+ "calcots": {
+  "title": "File:Calçots i romesco.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cal%C3%A7ots_i_romesco.jpg",
+  "license": "CC BY 2.0",
+  "licurl": "https://creativecommons.org/licenses/by/2.0",
+  "artist": "Txapulín",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Cal%C3%A7ots_i_romesco.jpg/500px-Cal%C3%A7ots_i_romesco.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
+ "migas": {
+  "title": "File:Migas - Cazuela.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Migas_-_Cazuela.jpg",
+  "license": "CC BY-SA 3.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "artist": "Tamorlan",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Migas_-_Cazuela.jpg/500px-Migas_-_Cazuela.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
+ "espaguetis-tomate": {
+  "title": "File:Mushroom and tomato sauce pasta (4261192837).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Mushroom_and_tomato_sauce_pasta_(4261192837).jpg",
+  "license": "CC BY-SA 2.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "artist": "pelican from Tokyo, Japan",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Mushroom_and_tomato_sauce_pasta_%284261192837%29.jpg/500px-Mushroom_and_tomato_sauce_pasta_%284261192837%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
+ "menestra": {
+  "title": "File:Menestra -moverelbigote.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Menestra_-moverelbigote.jpg",
+  "license": "CC BY 2.0",
+  "licurl": "https://creativecommons.org/licenses/by/2.0",
+  "artist": "Mover el Bigote",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Menestra_-moverelbigote.jpg/500px-Menestra_-moverelbigote.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ },
+ "tostada-tomate": {
+  "title": "File:Pan tostado con tomate de colgar, aceite de oliva y sal.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Pan_tostado_con_tomate_de_colgar,_aceite_de_oliva_y_sal.jpg",
+  "license": "CC BY 4.0",
+  "licurl": "https://creativecommons.org/licenses/by/4.0",
+  "artist": "Juan Emilio Prades Bel",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Pan_tostado_con_tomate_de_colgar%2C_aceite_de_oliva_y_sal.jpg/500px-Pan_tostado_con_tomate_de_colgar%2C_aceite_de_oliva_y_sal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
  }
 }
