@@ -978,7 +978,9 @@
     (function () {
         // Música: background music by mood and rap beats by style, from one JSON. One YouTube Music link per track.
         var ORDER = { fondo: ['concentrarse', 'relajarse', 'dormir', 'meditar', 'naturaleza'], base: [] };
-        var EN = { concentrarse: 'focus', relajarse: 'relax', dormir: 'sleep', meditar: 'meditate', naturaleza: 'nature', otros: 'other' };
+        var EN = { concentrarse: 'focus', relajarse: 'relax', dormir: 'sleep', meditar: 'meditate', naturaleza: 'nature', energia: 'energy', miedo: 'spooky', otros: 'other',
+            'boom bap': 'boom bap', trap: 'trap', batalla: 'battle', melancolica: 'melancholic', oscura: 'dark', jazz: 'jazz', 'lo-fi': 'lo-fi', indie: 'indie', entrenamiento: 'practice', agresiva: 'aggressive' };
+        var ES = { energia: 'energía', melancolica: 'melancólica' };
         function esc(x) { return String(x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
         function cap(x) { return x.charAt(0).toUpperCase() + x.slice(1); }
         function ytm(r) {
@@ -1006,7 +1008,7 @@
                         return '<li><div><b>' + esc(r.t) + '</b><small>' + esc(r.a) + al + '</small></div>'
                             + '<a class="rm-ytm" href="' + ytm(r) + '" target="_blank" rel="noopener"><span class="rm-dot"></span>YouTube Music</a></li>';
                     }).join('');
-                    return '<section class="rm-group"><h2><span data-l="es">' + esc(cap(g)) + '</span><span data-l="en">' + esc(cap(EN[g] || g)) + '</span> <small>' + groups[g].length + '</small></h2><ol class="rm-list">' + items + '</ol></section>';
+                    return '<section class="rm-group"><h2><span data-l="es">' + esc(cap(ES[g] || g)) + '</span><span data-l="en">' + esc(cap(EN[g] || g)) + '</span> <small>' + groups[g].length + '</small></h2><ol class="rm-list">' + items + '</ol></section>';
                 }).join('') || '<p class="rc-pend"><span data-l="es">Pronto.</span><span data-l="en">Coming soon.</span></p>';
             });
         }).catch(function () {});
