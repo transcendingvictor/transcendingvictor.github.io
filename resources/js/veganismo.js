@@ -128,43 +128,46 @@
             PEZ
         ]
     };
+    // The big figure: share on factory farms, filtered by animal and place. Opens on the world, fish included.
     var ffBox = document.querySelector('[data-vg-granjas]');
     if (ffBox) {
-        var ffOut = ffBox.querySelector('.vg-ff');
+        var ALT = { pollo: ['pollo', 'aves'], gallina: ['gallina', 'aves'], vacas: ['vacas', 'vacaL', 'vacaC'] };
+        var MUNDO_TODOS = ['total', 94, true, 'peces incluidos. Sin contar peces, el 74 %.', 'fish included. Without fish, 74%.', SRC.owid, 'Sentience Institute, 2019, vía OWID', 'Sentience Institute, 2019, via OWID'];
+        var busca = function (lugar, ani) {
+            if (lugar === 'mundo' && ani === 'total') return MUNDO_TODOS;
+            var keys = ALT[ani] || [ani], rows = FF[lugar], vacio = null, i, j;
+            for (i = 0; i < keys.length; i++) for (j = 0; j < rows.length; j++) {
+                if (rows[j][0] !== keys[i]) continue;
+                if (rows[j][1] !== null) return rows[j];
+                vacio = vacio || rows[j];
+            }
+            return vacio;
+        };
         var pcf = function (x, lang) { return (lang === 'en' ? String(x) + '%' : String(x).replace('.', ',') + ' %'); };
-        var ffPinta = function (k) {
-            ffOut.innerHTML = FF[k].map(function (r) {
-                var num = r[1] === null ? '<span class="vg-ff-nd">' + t('sin dato', 'no data') + '</span>'
-                    : '<b class="vg-ff-n">' + t(pcf(r[1], 'es'), pcf(r[1], 'en')) + '</b>' + (r[2] ? ' <span class="vg-aprox">' + t('aprox.', 'approx.') + '</span>' : '');
-                var bar = r[1] === null ? '' : '<span class="vg-ff-bar"><i style="width:' + r[1] + '%"></i></span>';
-                var src = r[5] ? ' <small class="vg-fuente-i"><a href="' + r[5] + LNK + t(r[6], r[7]) + '</a></small>' : '';
-                return '<li class="vg-ff-r' + (r[0] === 'total' ? ' vg-ff-total' : '') + (r[1] === null ? ' vg-ff-vacio' : '') + '">'
-                    + '<span class="vg-ff-a">' + t(ANI[r[0]][0], ANI[r[0]][1]) + '</span>'
-                    + '<span class="vg-ff-v">' + num + bar + '</span>'
-                    + '<span class="vg-ff-q">' + (r[3] ? t(r[3], r[4]) : '') + src + '</span></li>';
-            }).join('');
-            ffBox.querySelectorAll('[data-granja]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.granja === k)); });
+        var est = { lugar: 'mundo', ani: 'total' };
+        var numEl = ffBox.querySelector('.vg-gran-n'), txtEl = ffBox.querySelector('.vg-gran-t'), srcEl = ffBox.querySelector('.vg-gran-s');
+        var ffPinta = function () {
+            var r = busca(est.lugar, est.ani);
+            var quien = t(ANI[est.ani === 'vacas' ? 'vacas' : est.ani][0] + ' ' + LUGAR[est.lugar][0], ANI[est.ani === 'vacas' ? 'vacas' : est.ani][1] + ' ' + LUGAR[est.lugar][1]);
+            if (!r || r[1] === null) {
+                numEl.innerHTML = '<span class="vg-gran-nd">' + t('sin dato', 'no data') + '</span>';
+                txtEl.innerHTML = '<b>' + quien + '.</b> ' + (r ? t(r[3], r[4]) : t(SIN[0], SIN[1]));
+            } else {
+                numEl.innerHTML = t(pcf(r[1], 'es'), pcf(r[1], 'en')) + (r[2] ? '<span class="vg-aprox">' + t('aprox.', 'approx.') + '</span>' : '');
+                txtEl.innerHTML = '<b>' + quien + ':</b> ' + t(r[3], r[4]);
+            }
+            srcEl.innerHTML = r && r[5] ? t('Fuente: ', 'Source: ') + '<a href="' + r[5] + LNK + t(r[6], r[7]) + '</a>' : '';
+            ffBox.querySelectorAll('[data-granja]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.granja === est.lugar)); });
+            ffBox.querySelectorAll('[data-gani]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.gani === est.ani)); });
         };
-        ffBox.addEventListener('click', function (e) { var b = e.target.closest('[data-granja]'); if (b) ffPinta(b.dataset.granja); });
-        ffPinta('es');
-    }
-
-    // 1c. The 100 animals: how many live in factory farms (world, land only or with fish).
-    var cien = document.querySelector('[data-vg-cien]');
-    if (cien) {
-        var grid = cien.querySelector('.vg-cien-g'), cap = cien.querySelector('.vg-cien-t');
-        var cienPinta = function (modo) {
-            var ind = modo === 'peces' ? 94 : 74, i;
-            var libres = [], nave = [];
-            for (i = 0; i < 100 - ind; i++) libres.push('<i class="vg-libre"></i>');
-            for (i = 0; i < ind; i++) nave.push('<i class="vg-nave"></i>');
-            grid.innerHTML = '<div class="vg-campo">' + libres.join('') + '</div><div class="vg-naveb">' + nave.join('') + '</div>';
-            cap.innerHTML = t('De cada 100 animales de granja' + (modo === 'peces' ? ', contando peces' : ' terrestres') + ', <b>' + ind + '</b> viven en granjas industriales. Solo <b>' + (100 - ind) + '</b> se parecen a esa foto.',
-                'Out of every 100 farmed ' + (modo === 'peces' ? 'animals, counting fish' : 'land animals') + ', <b>' + ind + '</b> live on factory farms. Only <b>' + (100 - ind) + '</b> look anything like that picture.');
-            cien.querySelectorAll('[data-cien]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.cien === modo)); });
-        };
-        cien.addEventListener('click', function (e) { var b = e.target.closest('[data-cien]'); if (b) cienPinta(b.dataset.cien); });
-        cienPinta('tierra');
+        ffBox.addEventListener('click', function (e) {
+            var b = e.target.closest('[data-granja],[data-gani]');
+            if (!b) return;
+            if (b.dataset.granja) est.lugar = b.dataset.granja;
+            if (b.dataset.gani) est.ani = b.dataset.gani;
+            ffPinta();
+        });
+        ffPinta();
     }
 
     // 2. Life explorer: age at slaughter vs possible lifespan (Swissveg, approximate).
