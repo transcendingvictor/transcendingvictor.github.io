@@ -2173,3 +2173,11 @@ html.sp-lock, html.sp-lock body { overflow: hidden; }
 .jgp-mini { position: fixed; left: 50%; bottom: max(0.8rem, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 20; padding: 0.45rem 1rem; border: 0.2rem solid #1c1c1c; border-radius: 999px; background: linear-gradient(90deg, #fde7b0, #e5d8f7); color: #1c1c1c; text-decoration: none; font-size: 1rem; white-space: nowrap; box-shadow: 0 4px 0 #1c1c1c; }
 .jgp-mini b { font-size: 1.3rem; }
 .jgp-mini .pum { display: inline-block; animation: jgp-sube 0.6s ease; }
+
+/* Canciones que me gustan: buscador pequeño en la propia página */
+.sp-likes-search{max-width:28rem;margin:.6rem auto 0}
+.sp-likes-search input{width:100%;font:inherit;padding:.45rem .8rem;border:.1rem solid #1c1c1c;border-radius:2rem;background:#fff}
+.sp-likes-count{margin:.4rem 0 0;font-size:.9rem}
+.sp-likes-res{list-style:none;margin:.4rem 0 0;padding:0;text-align:left;font-size:.92rem}
+.sp-likes-res li{padding:.2rem .3rem;border-bottom:1px solid #e5e0d8}
+.sp-likes-more{color:#6b6b66}

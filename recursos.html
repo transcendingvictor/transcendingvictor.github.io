@@ -814,8 +814,8 @@
                 <div class="fx-bar"><span id="fx-prog"></span></div>
                 <div class="fx-ctrl">
                     <button type="button" id="fx-play" class="fx-play"><span data-l="es">Empezar</span><span data-l="en">Start</span></button>
-                    <label class="fx-speed"><span data-l="es">Cada</span><span data-l="en">Every</span> <b id="fx-s">10</b> s
-                        <input type="range" id="fx-range" min="2" max="30" step="1" value="10"></label>
+                    <label class="fx-speed"><span data-l="es">Cada</span><span data-l="en">Every</span> <input type="number" id="fx-s" class="fx-num" min="2" max="40" step="1" value="10" aria-label="Segundos / Seconds"> s
+                        <input type="range" id="fx-range" min="0" max="100" step="1" value="50" aria-label="Segundos / Seconds"></label>
                 </div>
             </div>
             <div class="rm-formats" data-c="entreno"></div>

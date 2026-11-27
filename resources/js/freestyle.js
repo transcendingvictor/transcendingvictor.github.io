@@ -1,5 +1,5 @@
 // Generador de palabras para entrenar freestyle (Recursos → Musicales → Entrenar freestyle).
-// Easy: cosas concretas; hard: conceptos. Cambia cada N segundos (2-30, 10 por defecto).
+// Easy: cosas concretas; hard: conceptos. Cambia cada N segundos (2-40, 10 por defecto; también se escribe el número).
 (function () {
     var W = {
         easy: ['agua', 'fuego', 'luna', 'calle', 'metro', 'perro', 'gato', 'pizza', 'guitarra', 'espejo', 'reloj', 'ventana', 'playa', 'montaña',
@@ -20,7 +20,10 @@
     if (!box) return;
     var word = document.getElementById('fx-word'), prog = document.getElementById('fx-prog'), play = document.getElementById('fx-play'),
         range = document.getElementById('fx-range'), sOut = document.getElementById('fx-s');
-    var mode = 'easy', bag = [], t0 = 0, raf = 0, last = '';
+    var mode = 'easy', bag = [], t0 = 0, raf = 0, last = '', secs = 10;
+    // Escala del deslizador: 10 s en el centro, logarítmica a cada lado (2 s a la izquierda, 40 s a la derecha)
+    function toSecs(v) { v = +v; return v <= 50 ? 2 * Math.pow(5, v / 50) : 10 * Math.pow(4, (v - 50) / 50); }
+    function toPos(x) { return x <= 10 ? 50 * Math.log(x / 2) / Math.log(5) : 50 + 50 * Math.log(x / 10) / Math.log(4); }
     function next() {
         if (!bag.length) {
             bag = W[mode].slice();
@@ -30,7 +33,7 @@
         last = bag.pop(); word.textContent = last; t0 = performance.now();
     }
     function tick() {
-        var p = Math.min(1, (performance.now() - t0) / (range.value * 1000));
+        var p = Math.min(1, (performance.now() - t0) / (secs * 1000));
         prog.style.width = (p * 100) + '%';
         if (p >= 1) next();
         raf = requestAnimationFrame(tick);
@@ -43,7 +46,11 @@
         if (on) { next(); tick(); } else prog.style.width = '0';
     }
     play.addEventListener('click', function () { setPlay(!box.classList.contains('is-on')); });
-    range.addEventListener('input', function () { sOut.textContent = range.value; });
+    range.addEventListener('input', function () { secs = Math.round(toSecs(range.value)); sOut.value = secs; });
+    sOut.addEventListener('change', function () {
+        var x = Math.round(+sOut.value); if (!(x >= 2)) x = 2; if (x > 40) x = 40;
+        secs = x; sOut.value = x; range.value = Math.round(toPos(x));
+    });
     box.querySelectorAll('.fx-mode').forEach(function (b) {
         b.addEventListener('click', function () {
             mode = b.dataset.mode; bag = [];

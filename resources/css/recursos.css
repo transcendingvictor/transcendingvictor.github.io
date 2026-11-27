@@ -233,7 +233,9 @@
 .fx-play{font:inherit;font-weight:700;padding:.45rem 1.2rem;border:.1rem solid #1c1c1c;border-radius:2rem;background:#e1251b;color:#fff;cursor:pointer}
 .fx-gen.is-on .fx-play{background:#1c1c1c}
 .fx-speed{display:flex;align-items:center;gap:.4rem;font-size:.9rem}
-.fx-speed input{width:10rem;accent-color:#7b5ea7}
+.fx-speed input[type=range]{width:10rem;accent-color:#7b5ea7}
 .fx-format h3{margin:1.4rem 0 .2rem}
 .fx-format p{margin:0;color:#4a4a46;font-size:.92rem}
 .fx-format .rm-list{margin-top:.5rem}
+.fx-num{width:3.2rem;font:inherit;font-weight:700;text-align:center;border:none;border-bottom:.1rem dashed #7b5ea7;background:transparent;padding:0;-moz-appearance:textfield}
+.fx-num::-webkit-inner-spin-button,.fx-num::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}

@@ -21,7 +21,7 @@
     
         <!-- Stylesheet-->
         <link href="./resources/css/style.css?v=20261109a" type="text/css" rel="stylesheet">
-        <link href="./resources/css/spectator.css?v=20261125p" type="text/css" rel="stylesheet">
+        <link href="./resources/css/spectator.css?v=20261127a" type="text/css" rel="stylesheet">
     </head>
 <body>
     <header>
@@ -348,7 +348,6 @@
         <section class="sp-list">
             <h2><span data-l="es">Canciones que fueron mis favoritas</span><span data-l="en">Songs that were once my favourite</span></h2>
             <p class="sp-note"><span data-l="es">En algún momento de mi vida, estas fueron LA CANCIÓN.<br>Pulsa alguna para escucharla, o escucha Obsesiones Cronólogicas en <a href="https://open.spotify.com/playlist/1MGfuMJ1CM94osahIWSHLY" target="_blank" rel="noopener">Spoti</a> o <a href="https://music.youtube.com/playlist?list=PLRuydp0sQKvA" target="_blank" rel="noopener">Youtube Music</a></span><span data-l="en">At some point in my life, these were THE SONG.<br>Tap one to listen, or listen to Obsesiones Cronólogicas on <a href="https://open.spotify.com/playlist/1MGfuMJ1CM94osahIWSHLY" target="_blank" rel="noopener">Spotify</a> or <a href="https://music.youtube.com/playlist?list=PLRuydp0sQKvA" target="_blank" rel="noopener">YouTube Music</a></span></p>
-            <p class="sp-note"><a href="me-gusta.html"><span data-l="es">Canciones que me gustan →</span><span data-l="en">Songs I like →</span></a></p>
             <div class="sp-cm-wrap">
             <svg class="sp-cm-line" aria-hidden="true"></svg>
             <ol class="sp-cm">
@@ -860,6 +859,17 @@
                     </ol>
                     <iframe class="sp-player sp-top-player" title="Top 20" height="80" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" hidden></iframe>
                 </div>
+            </div>
+        </section>
+
+        <!-- Canciones que me gustan: frase con sus palabras (27-nov); YouTube Music: #PLAYLIST_YTM pendiente -->
+        <section class="sp-list sp-likes">
+            <h2><span data-l="es">Canciones que me gustan</span><span data-l="en">Songs I like</span></h2>
+            <p class="sp-note"><span data-l="es">La mejor lista curada de canciones que he escuchado y me molan. Escúchala en <a href="https://open.spotify.com/playlist/44zlrilm3k0bN00Sth5xsi" target="_blank" rel="noopener">Spoti</a> o <a href="#PLAYLIST_YTM" target="_blank" rel="noopener">Youtube Music</a></span><span data-l="en">The best curated list of songs I've listened to and love. Listen on <a href="https://open.spotify.com/playlist/44zlrilm3k0bN00Sth5xsi" target="_blank" rel="noopener">Spotify</a> or <a href="#PLAYLIST_YTM" target="_blank" rel="noopener">YouTube Music</a></span></p>
+            <div class="sp-likes-search">
+                <input id="lk-q" type="search" autocomplete="off" spellcheck="false" aria-label="Buscar canción / Search song">
+                <p id="lk-count" class="sp-likes-count"></p>
+                <ul id="lk-res" class="sp-likes-res"></ul>
             </div>
         </section>
 
@@ -2745,5 +2755,27 @@
     })();
     </script>
     <script src="resources/js/juegos.js"></script>
+    <script>
+    (function () {
+        // Buscador de «Canciones que me gustan»: sin tildes, todas las palabras, en la propia página (máx. 12 resultados)
+        var q = document.getElementById('lk-q'); if (!q) return;
+        var res = document.getElementById('lk-res'), cnt = document.getElementById('lk-count'), ALL = [];
+        function norm(x) { return x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9%ñ ]+/g, ' '); }
+        function esc(x) { return String(x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+        function en() { return document.documentElement.lang === 'en' || document.body.classList.contains('lang-en'); }
+        function render() {
+            var w = norm(q.value).split(/\s+/).filter(Boolean);
+            if (!w.length) { res.innerHTML = ''; cnt.textContent = ''; return; }
+            var hits = ALL.filter(function (r) { return w.every(function (x) { return r.k.indexOf(x) >= 0; }); });
+            cnt.innerHTML = hits.length ? '' : '<span data-l="es">No hay resultado</span><span data-l="en">No result</span>';
+            res.innerHTML = hits.slice(0, 12).map(function (r) { return '<li><b>' + esc(r.t) + '</b> · ' + esc(r.a) + '</li>'; }).join('')
+                + (hits.length > 12 ? '<li class="sp-likes-more">+' + (hits.length - 12) + '</li>' : '');
+        }
+        fetch('resources/data/me-gusta.json').then(function (r) { return r.json(); }).then(function (d) {
+            var seen = {}; ALL = d.filter(function (r) { var u = norm(r.t + '|' + r.a).replace(/ /g, ''); if (seen[u]) return false; seen[u] = 1; return true; }).map(function (r) { return { t: r.t, a: r.a, k: norm(r.t + ' ' + r.a + ' ' + (r.al || '')) }; });
+            q.addEventListener('input', render); render();
+        });
+    })();
+    </script>
 </body>
 </html>
