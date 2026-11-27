@@ -326,3 +326,22 @@
 .vg-q-pro-nota{display:flex;gap:.35rem;align-items:flex-start;margin:.25rem 0 0 .7rem;font-size:.85rem;color:#1f5e2a;text-align:left}
 .vg-q-pro-nota span{text-align:left}
 .vg-q-flecha{font-weight:800;font-size:1rem;line-height:1}
+/* ¿Es sano?: academias con bandera y check (27-nov) */
+.vg-ok-lead{margin:.2rem 0 .7rem}
+.vg-oks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(9.5rem,1fr));gap:.55rem}
+.vg-ok a{display:flex;flex-direction:column;align-items:center;gap:.15rem;height:100%;padding:.55rem .4rem .5rem;background:#fff;border:1px solid #e3dccf;border-radius:12px;text-decoration:none;color:inherit;text-align:center;box-sizing:border-box}
+.vg-ok a:hover{border-color:#9bc8a4}
+.vg-ok span,.vg-ok b,.vg-ok small{text-align:center}
+.vg-ok-top{display:flex;align-items:center;gap:.3rem}
+.vg-flag{width:30px;height:20px;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+.vg-ok-ic{font-size:1.05rem;font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif}
+.vg-ok-n{font-size:.82rem;line-height:1.2}
+.vg-ok-q{font-size:.72rem;color:#6d6577;line-height:1.25}
+.vg-ok-check{margin-top:auto;padding:.1rem .55rem;border-radius:999px;background:#2e8b47;color:#fff;font-weight:800;font-size:.8rem;opacity:0;transform:scale(.4)}
+.vg-ok-check span{color:#fff}
+details[open] .vg-ok-check{animation:vgOk .35s cubic-bezier(.3,1.6,.5,1) forwards;animation-delay:calc(var(--i) * .22s + .2s)}
+@keyframes vgOk{to{opacity:1;transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){details[open] .vg-ok-check{animation:none;opacity:1;transform:none}}
+.vg-ok-cond{margin:.8rem 0 .3rem;display:flex;gap:.5rem;align-items:center}
+.vg-ok-cond b{flex:none;background:#b23a3a;color:#fff;border-radius:999px;padding:.1rem .5rem;font-size:.8rem}
+.vg-ok-mas{font-size:.9rem}
