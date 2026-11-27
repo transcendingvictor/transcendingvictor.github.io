@@ -209,10 +209,13 @@
         var pcf = function (x, lang) { return (lang === 'en' ? String(x) + '%' : String(x).replace('.', ',') + ' %'); };
         var est = { lugar: 'mundo', ani: 'total' };
         var numEl = ffBox.querySelector('.vg-gran-n'), txtEl = ffBox.querySelector('.vg-gran-t'), srcEl = ffBox.querySelector('.vg-gran-s');
+        var mtEl = ffBox.querySelector('.vg-matiz');
         var ffPinta = function () {
             var r = FF[est.lugar].filter(function (x) { return x[0] === est.ani; })[0];
             numEl.innerHTML = t(pcf(r[1], 'es'), pcf(r[1], 'en'));
             txtEl.innerHTML = '<b>' + t(ANI[est.ani][0] + ' ' + LUGAR[est.lugar][0], ANI[est.ani][1] + ' ' + LUGAR[est.lugar][1]) + ':</b> ' + (r[3] ? t(r[3], r[4]) : '');
+            mtEl.hidden = !r[10];
+            mtEl.innerHTML = r[10] ? '<span class="vg-matiz-ic" aria-hidden="true">+</span>' + t(r[10], r[11]) : '';
             srcEl.innerHTML = '<details class="vg-calc"><summary>' + (r[2] ? '<span class="vg-aprox">' + t('aprox.', 'approx.') + '</span> ' + t('Cómo lo calculo', 'How I worked it out') : t('Dato oficial', 'Official figure'))
                 + ' · ' + t(r[6], r[7]) + '</summary><p>' + t(r[8], r[9]) + '</p></details>';
             ffBox.querySelectorAll('[data-granja]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.granja === est.lugar)); });

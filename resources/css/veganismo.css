@@ -297,3 +297,18 @@
 .vg-q-contra li, .vg-q-contra li * { text-align: left; }
 .vg-fuente-i a { color: #7a4fb5; }
 @media only screen and (max-width: 640px) { .vg-quienes { grid-template-columns: 1fr; } }
+.vg-matiz{max-width:30rem;margin:.5rem auto .7rem;padding:.55rem .85rem;background:#fff;border:1px dashed #d9a07a;border-radius:12px;font-size:.92rem;line-height:1.45;text-align:left;color:#4a3a36}
+.vg-matiz[hidden]{display:none}
+.vg-matiz-ic{display:inline-block;width:1.2rem;height:1.2rem;margin-right:.4rem;border-radius:50%;background:#b23a3a;color:#fff;font-weight:800;font-size:.85rem;line-height:1.2rem;text-align:center}
+.vg-matiz b{color:#b23a3a}
+.vg-viven{display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:.9rem;max-width:60rem}
+.vg-vv{background:#fff;border:1px solid #e3dccf;border-radius:16px;padding:.8rem 1rem .7rem;text-align:center}
+.vg-vv-vis svg{width:100%;max-width:13rem;height:auto;display:block;margin:0 auto}
+.vg-vv-lab{font:600 9px system-ui,sans-serif;fill:#6d6577}
+.vg-vv-big{margin:.3rem 0 0;font-family:"Aleo",serif;font-weight:800;font-size:1.45rem;line-height:1.15;color:#b23a3a;text-align:center}
+.vg-vv-sub{margin:.25rem 0 .5rem;font-size:.95rem;line-height:1.4;text-align:center}
+.vg-vv span{text-align:center}
+.vg-vv .vg-calc{text-align:left;font-size:.85rem}
+.vg-vv .vg-calc p,.vg-vv .vg-calc span{text-align:left}
+.vg-vv .vg-calc a{color:#7a4fb5}
+.vg-revisado-top{margin:0 0 .6rem;font-size:.8rem;color:#6d6577}
