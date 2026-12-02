@@ -1830,11 +1830,11 @@ a.sp-song:hover { color: #fff !important; text-decoration: none; }
 
 /* «Ver lo que de verdad escucho»: discreto, como una nota al margen */
 .sp-real { margin: -0.3rem 0 0.9rem; }
-.sp-real-btn, .sp-top-btn {
+.sp-real-btn, .sp-top-btn, .sp-likes-btn {
   font: inherit; font-size: 0.78rem; color: #6b6b66; background: none; border: none; padding: 0;
   cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px;
 }
-.sp-real-btn:hover, .sp-top-btn:hover { color: #1c1c1c; }
+.sp-real-btn:hover, .sp-top-btn:hover, .sp-likes-btn:hover { color: #1c1c1c; }
 .sp-real-btn[aria-pressed="true"] { color: #8a4fa8; }
 .sp-real-date { margin: 0.2rem 0 0; font-size: 0.72rem; color: #9a9a94; }
 .sp-n { font-size: 0.66rem; color: #8a7aa6; font-weight: 400; font-variant-numeric: tabular-nums; }
@@ -2249,3 +2249,10 @@ html.sp-lock, html.sp-lock body { overflow: hidden; }
 .sp-ep-list small{margin-left:auto;color:#9a9a94;font-size:.68rem;font-variant-numeric:tabular-nums;flex:none}
 .sp-ep-nada{color:#9a9a94}
 @media (max-width:40rem){.sp-ep-cols{grid-template-columns:1fr}.sp-ep{padding:.7rem .6rem}}
+
+/* Canciones que me gustan como desplegable discreto bajo las favoritas (2-dic-2026) */
+.sp-likes{margin:.9rem 0 0}
+.sp-likes-box{margin-top:.3rem}
+.sp-likes-note{margin:.2rem 0 0;font-size:.78rem;color:#8a8a84}
+.sp-likes-note a{color:#6b6b66}
+.sp-likes .sp-likes-search{margin-top:.5rem}

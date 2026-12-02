@@ -21,7 +21,7 @@
     
         <!-- Stylesheet-->
         <link href="./resources/css/style.css?v=20261109a" type="text/css" rel="stylesheet">
-        <link href="./resources/css/spectator.css?v=20261202e" type="text/css" rel="stylesheet">
+        <link href="./resources/css/spectator.css?v=20261202g" type="text/css" rel="stylesheet">
     </head>
 <body>
     <header>
@@ -410,6 +410,18 @@
 </ol>
             </div>
             <div class="sp-cm-now" hidden><iframe title="Spotify" height="80" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe><button type="button" class="sp-cm-close" aria-label="Cerrar">✕</button></div>
+            <!-- Canciones que me gustan (2-dic-2026): ya no es sección propia; desplegable discreto bajo las favoritas. Frase con sus palabras (27-nov); YouTube Music: PLCPAczNcG25s -->
+            <div class="sp-likes">
+                <button type="button" class="sp-likes-btn" aria-expanded="false"><span data-l="es">Canciones que me gustan (sin ser mis favoritas)</span><span data-l="en">Songs I like (that aren't my favourites)</span></button>
+                <div class="sp-likes-box" hidden>
+                <p class="sp-likes-note"><span data-l="es">La mejor lista curada de canciones que he escuchado y me molan. Escúchala en <a href="https://open.spotify.com/playlist/44zlrilm3k0bN00Sth5xsi" target="_blank" rel="noopener">Spoti</a> o <a href="https://music.youtube.com/playlist?list=PLCPAczNcG25s" target="_blank" rel="noopener">Youtube Music</a></span><span data-l="en">The best curated list of songs I've listened to and love. Listen on <a href="https://open.spotify.com/playlist/44zlrilm3k0bN00Sth5xsi" target="_blank" rel="noopener">Spotify</a> or <a href="https://music.youtube.com/playlist?list=PLCPAczNcG25s" target="_blank" rel="noopener">YouTube Music</a></span></p>
+                <div class="sp-likes-search">
+                <label class="lk-box"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><input id="lk-q" type="search" autocomplete="off" spellcheck="false" aria-label="Buscar canción / Search song"><button type="button" id="lk-shuffle" class="lk-shuffle" aria-label="Otras al azar / Shuffle"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h3.5c2 0 3.2 1 4.3 2.7l2.4 4.6c1.1 1.7 2.3 2.7 4.3 2.7H21"/><path d="M3 17h3.5c1.4 0 2.4-.5 3.2-1.4M14.3 8.4c.8-.9 1.8-1.4 3.2-1.4H21"/><path d="m18 4 3 3-3 3M18 14l3 3-3 3"/></svg></button></label>
+                <p id="lk-count" class="sp-likes-count"></p>
+                <ul id="lk-res" class="sp-likes-res"></ul>
+            </div>
+                </div>
+            </div>
         </section>
 
         <section class="sp-list sp-wide">
@@ -871,17 +883,6 @@
                         <div><p class="sp-ep-h"><span data-l="es">Canciones</span><span data-l="en">Songs</span></p><ol class="sp-ep-list" id="ep-songs"></ol></div>
                     </div>
                 </div>
-            </div>
-        </section>
-
-        <!-- Canciones que me gustan: frase con sus palabras (27-nov); YouTube Music: PLCPAczNcG25s -->
-        <section class="sp-list sp-likes">
-            <h2><span data-l="es">Canciones que me gustan</span><span data-l="en">Songs I like</span></h2>
-            <p class="sp-note"><span data-l="es">La mejor lista curada de canciones que he escuchado y me molan. Escúchala en <a href="https://open.spotify.com/playlist/44zlrilm3k0bN00Sth5xsi" target="_blank" rel="noopener">Spoti</a> o <a href="https://music.youtube.com/playlist?list=PLCPAczNcG25s" target="_blank" rel="noopener">Youtube Music</a></span><span data-l="en">The best curated list of songs I've listened to and love. Listen on <a href="https://open.spotify.com/playlist/44zlrilm3k0bN00Sth5xsi" target="_blank" rel="noopener">Spotify</a> or <a href="https://music.youtube.com/playlist?list=PLCPAczNcG25s" target="_blank" rel="noopener">YouTube Music</a></span></p>
-            <div class="sp-likes-search">
-                <label class="lk-box"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><input id="lk-q" type="search" autocomplete="off" spellcheck="false" aria-label="Buscar canción / Search song"><button type="button" id="lk-shuffle" class="lk-shuffle" aria-label="Otras al azar / Shuffle"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h3.5c2 0 3.2 1 4.3 2.7l2.4 4.6c1.1 1.7 2.3 2.7 4.3 2.7H21"/><path d="M3 17h3.5c1.4 0 2.4-.5 3.2-1.4M14.3 8.4c.8-.9 1.8-1.4 3.2-1.4H21"/><path d="m18 4 3 3-3 3M18 14l3 3-3 3"/></svg></button></label>
-                <p id="lk-count" class="sp-likes-count"></p>
-                <ul id="lk-res" class="sp-likes-res"></ul>
             </div>
         </section>
 
@@ -2772,6 +2773,8 @@
         // Buscador de «Canciones que me gustan» (rediseño 2-dic-2026): sin buscar, 8 al azar; buscando, sin tildes y todas las palabras.
         // Cada canción con su miniatura y enlaces a YouTube Music y Spotify; pulsar el artista busca todas las suyas.
         var q = document.getElementById('lk-q'); if (!q) return;
+        var lb = document.querySelector('.sp-likes-btn'), lbox = document.querySelector('.sp-likes-box');
+        lb.addEventListener('click', function () { var o = lb.getAttribute('aria-expanded') !== 'true'; lb.setAttribute('aria-expanded', String(o)); lbox.hidden = !o; });
         var res = document.getElementById('lk-res'), cnt = document.getElementById('lk-count'), mix = document.getElementById('lk-shuffle'), ALL = [], RND = [];
         function norm(x) { return x.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9%ñ ]+/g, ' '); }
         function esc(x) { return String(x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
