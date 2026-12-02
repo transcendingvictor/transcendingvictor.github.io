@@ -1273,13 +1273,24 @@ html[data-lang="en"] .sp-lines .sp-tr[lang="es"] { display: none; }
 @keyframes sp-wd-in { from { transform: translateX(-10px); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .sp-wd-panel { animation: none; } }
 /* After the podium: small chips in a row, «detallitos» */
+.sp-words::after { content: ""; display: block; clear: both; }
 .sp-words li.sp-wd-mini {
-  display: inline-flex; margin: 0.2rem 0.4rem 0 0; padding: 0 0 0 0.55rem !important;
+  float: left; box-sizing: border-box; width: calc(50% - 0.2rem);
+  margin: 0.2rem 0 0.4rem 0; padding: 0 0 0 0.55rem !important;
   border-radius: 1rem; font-size: 0.92rem; background-color: #efe7fa;
 }
 .sp-words li.sp-wd-mini::before { min-width: 0; font-size: 0.88rem; font-weight: 700; color: #4b3f5e; }
 .sp-wd-mini .sp-wd-btn { padding: 0.3rem 0.5rem 0.3rem 0; gap: 0.5rem; }
-.sp-wd-mini .sp-wd-btn .es { flex: none; }
+.sp-words li.sp-wd-mini:nth-child(even) { margin-right: 0.4rem; }
+.sp-wd-mini .sp-wd-btn { min-width: 0; }
+.sp-wd-mini .sp-wd-btn .es { flex: 1; }
+.sp-wd-mini .sp-wd-btn .en { white-space: nowrap; }
+@media only screen and (max-width:750px) {
+  /* Two per row on the phone: the translation goes under the word */
+  .sp-wd-mini .sp-wd-btn { display: grid; grid-template-columns: 1fr auto; column-gap: 0.4rem; align-items: center; }
+  .sp-wd-mini .sp-wd-btn .en { grid-row: 2; text-align: left; font-size: 0.85em; }
+  .sp-wd-mini .sp-wd-ic { grid-column: 2; grid-row: 1 / span 2; }
+}
 .sp-wd-mini .sp-wd-ic { width: 1.1rem; height: 1.1rem; font-size: 0.75rem; border-width: 0.1rem; }
 .sp-words li.sp-wd-mini:hover { transform: none; }
 li.sp-wd-mini.sp-wd-on { background-color: #cdb8ef; }
