@@ -304,3 +304,7 @@
 .bv-no:nth-child(1) { --bv-d: 0.9s; } .bv-no:nth-child(2) { --bv-d: 1.16s; } .bv-no:nth-child(3) { --bv-d: 1.42s; } .bv-no:nth-child(4) { --bv-d: 1.68s; } .bv-no:nth-child(5) { --bv-d: 1.94s; }
 .bv-ex:nth-child(1) .bv-mine { --bv-d: 2.4s; } .bv-ex:nth-child(2) .bv-mine { --bv-d: 2.75s; }
 @media (prefers-reduced-motion: reduce) { .bv-food .bv-disc, .bv-food .bv-mark, .bv-no .bv-disc::after, .bv-no .bv-ic { animation: none; } }
+
+/* Duración de los vídeos recomendados, sobre la miniatura (2-dic-2026) */
+.rc-thumb{position:relative;display:block}
+.rc-dur{position:absolute;right:.45em;bottom:.45em;background:rgba(0,0,0,.78);color:#fff;font-size:.78em;font-weight:600;line-height:1;padding:.25em .4em;border-radius:4px;letter-spacing:.02em}
