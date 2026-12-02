@@ -2184,3 +2184,68 @@ html.sp-lock, html.sp-lock body { overflow: hidden; }
 /* Playlists de mis «me gusta» por subgrupo (2-dic-2026) */
 .sp-seg-list p.sp-seg-pl { margin: 0.6rem 0 0; font-size: 0.8em; color: #8a8a84; }
 .sp-seg-list p.sp-seg-pl a { color: #8a4fa8; text-decoration: underline dotted; }
+
+/* Buscador de «Canciones que me gustan», rediseño (2-dic-2026) */
+.sp-likes-search{max-width:40rem;margin:.8rem 0 0}
+.sp-likes-search .lk-box{display:flex;align-items:center;gap:.5rem;border:.12rem solid #1c1c1c;border-radius:2rem;background:#fff;padding:.15rem .3rem .15rem .9rem;box-shadow:.18rem .18rem 0 #c9b6e4}
+.sp-likes-search .lk-box:focus-within{box-shadow:.18rem .18rem 0 #8a4fa8}
+.sp-likes-search .lk-box>svg{color:#8a4fa8;flex:none}
+.lk-shuffle svg{display:block;margin:auto}
+.sp-likes-search input{flex:1;min-width:0;font:inherit;padding:.45rem 0;border:none;border-radius:0;background:none;outline:none}
+.lk-shuffle{border:none;background:#f1eaf8;color:#8a4fa8;border-radius:50%;width:2.1rem;height:2.1rem;cursor:pointer;flex:none}
+.lk-shuffle:hover{background:#8a4fa8;color:#fff}
+.sp-likes-search .sp-likes-count{margin:.55rem 0 0 .2rem;font-size:.75rem;color:#8a8a84}
+.sp-likes-search .sp-likes-res{list-style:none;margin:.3rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:.4rem;font-size:.88rem}
+.sp-likes-res li{display:flex;align-items:center;gap:.6rem;padding:.3rem .5rem .3rem .3rem;border:1px solid #e3dccf;border-bottom:1px solid #e3dccf;border-radius:.6rem;background:#fff;min-width:0;animation:lkIn .25s ease both}
+.sp-likes-res li img,.sp-likes-res .lk-noimg{width:2.6rem;height:2.6rem;border-radius:.35rem;object-fit:cover;flex:none;background:#eee}
+.lk-txt{display:flex;flex-direction:column;min-width:0;flex:1;text-align:left}
+.lk-txt b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lk-art{font:inherit;font-size:.8rem;color:#6b6b66;background:none;border:none;padding:0;text-align:left;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lk-art:hover{color:#8a4fa8;text-decoration:underline}
+.lk-links{display:flex;gap:.45rem;flex:none}
+.lk-links a{color:#b3aea5;font-size:1rem}
+.lk-links a{display:flex}
+.lk-links a[aria-label="YouTube Music"]:hover{color:#ff0033}
+.lk-links a[aria-label="Spotify"]:hover{color:#1db954}
+.sp-likes-res li.sp-likes-more{border:none;background:none;color:#6b6b66;animation:none}
+@keyframes lkIn{from{opacity:0;transform:translateY(.25rem)}to{opacity:1;transform:none}}
+
+/* Explorador por épocas, bajo «¿Quieres ver las canciones más escuchadas…?» (2-dic-2026) */
+.sp-ep-btn{display:block;margin-top:.5rem}
+.sp-ep{margin:.8rem 0 .4rem;padding:.8rem .9rem .9rem;border:.12rem solid #1c1c1c;border-radius:.8rem;background:#fff;font-size:.85rem}
+.sp-ep-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.4rem .8rem}
+.sp-ep-range{margin:0}
+.sp-ep-range b{font-size:1.05rem}
+.sp-ep-range small{color:#8a8a84;margin-left:.3rem}
+.sp-ep-years{margin:0;display:flex;flex-wrap:wrap;gap:.25rem}
+.sp-ep-years button{font:inherit;font-size:.74rem;border:1px solid #d9d2c5;background:#faf7f1;border-radius:1rem;padding:.12rem .5rem;cursor:pointer;color:#444}
+.sp-ep-years button[aria-pressed="true"]{background:#8a4fa8;border-color:#8a4fa8;color:#fff}
+.sp-ep-years .sp-ep-play{width:1.7rem;padding:.12rem 0;color:#8a4fa8}
+.sp-ep-slider{position:relative;height:1.6rem;margin:.7rem .5rem 0}
+.sp-ep-track{position:absolute;left:0;right:0;top:50%;height:.35rem;margin-top:-.175rem;background:#ece6dc;border-radius:.2rem}
+#ep-fill{position:absolute;top:0;bottom:0;background:#8a4fa8;border-radius:.2rem}
+.sp-ep-slider input{position:absolute;left:-.5rem;right:-.5rem;width:calc(100% + 1rem);top:0;height:1.6rem;margin:0;background:none;pointer-events:none;-webkit-appearance:none;appearance:none}
+.sp-ep-slider input::-webkit-slider-runnable-track{background:none;border:none}
+.sp-ep-slider input::-moz-range-track{background:none;border:none}
+.sp-ep-slider input::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:1rem;height:1rem;border-radius:50%;background:#fff;border:.15rem solid #1c1c1c;cursor:grab}
+.sp-ep-slider input::-moz-range-thumb{pointer-events:auto;width:.8rem;height:.8rem;border-radius:50%;background:#fff;border:.15rem solid #1c1c1c;cursor:grab}
+.sp-ep-ticks{position:relative;height:1rem;margin:0 .5rem;font-size:.66rem;color:#9a9a94}
+.sp-ep-ticks span{position:absolute;transform:translateX(-50%)}
+.sp-ep-groups{margin:.5rem 0 .2rem}
+.sp-ep-groups p{margin:.15rem 0;display:flex;flex-wrap:wrap;gap:.15rem .6rem}
+.sp-ep-groups button{font:inherit;font-size:.74rem;background:none;border:none;padding:.05rem .2rem;border-radius:.3rem;cursor:pointer;color:#555}
+.sp-ep-groups button i{display:inline-block;width:.55rem;height:.55rem;border-radius:50%;background:var(--c);margin-right:.25rem;border:1px solid #1c1c1c}
+.sp-ep-groups button[aria-pressed="true"]{background:var(--c);color:#1c1c1c}
+.sp-ep-cols{display:grid;grid-template-columns:1fr 1.3fr;gap:.4rem 1.2rem;margin-top:.5rem}
+.sp-ep-h{margin:0 0 .25rem;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:#8a4fa8;font-weight:700}
+.sp-ep-list{list-style:none;margin:0;padding:0;counter-reset:ep}
+.sp-ep-list li{position:relative;display:flex;align-items:baseline;gap:.35rem;padding:.12rem .3rem;counter-increment:ep;min-width:0}
+.sp-ep-list li::before{position:relative;z-index:1;content:counter(ep);font-size:.66rem;color:#b9a8dc;width:1rem;text-align:right;flex:none}
+.sp-ep-bar{position:absolute;left:0;top:.1rem;bottom:.1rem;width:var(--w);background:#f1eaf8;border-radius:.25rem;z-index:0;transition:width .25s}
+.sp-ep-list li>*{position:relative;z-index:1}
+.sp-ep-list li>.sp-ep-bar{position:absolute;z-index:0}
+.sp-ep-list b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.sp-ep-list span:not(.sp-ep-bar){color:#8a8a84;font-size:.76rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp-ep-list small{margin-left:auto;color:#9a9a94;font-size:.68rem;font-variant-numeric:tabular-nums;flex:none}
+.sp-ep-nada{color:#9a9a94}
+@media (max-width:40rem){.sp-ep-cols{grid-template-columns:1fr}.sp-ep{padding:.7rem .6rem}}
