@@ -2182,5 +2182,5 @@ html.sp-lock, html.sp-lock body { overflow: hidden; }
 .sp-likes-res li{padding:.2rem .3rem;border-bottom:1px solid #e5e0d8}
 .sp-likes-more{color:#6b6b66}
 /* Playlists de mis «me gusta» por subgrupo (2-dic-2026) */
-.sp-seg-list p.sp-seg-pl { margin: 0.5rem 0 0.1rem; font-weight: 600; color: #6b6b66; }
-.sp-seg-list p.sp-seg-pl a { color: #8a4fa8; }
+.sp-seg-list p.sp-seg-pl { margin: 0.6rem 0 0; font-size: 0.8em; color: #8a8a84; }
+.sp-seg-list p.sp-seg-pl a { color: #8a4fa8; text-decoration: underline dotted; }
