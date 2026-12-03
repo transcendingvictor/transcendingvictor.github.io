@@ -20,7 +20,7 @@
     
         <!-- Stylesheet-->
         <link href="./resources/css/style.css?v=20261203a" type="text/css" rel="stylesheet">
-        <link href="./resources/css/recursos.css?v=20261203s" type="text/css" rel="stylesheet">
+        <link href="./resources/css/recursos.css?v=20261203p" type="text/css" rel="stylesheet">
         <link href="./resources/css/spectator.css?v=20261109f" type="text/css" rel="stylesheet">
         <link href="./resources/css/veganismo.css?v=20261127n" type="text/css" rel="stylesheet">
     </head>
@@ -103,6 +103,7 @@
             <button type="button" role="tab" data-tab="veganismo" aria-selected="false"><span data-l="es">Veganismo</span><span data-l="en">Veganism</span></button>
             <button type="button" role="tab" data-tab="recomendaciones" aria-selected="false"><span data-l="es">Recomendaciones</span><span data-l="en">Recommendations</span></button>
             <button type="button" role="tab" data-tab="musica" aria-selected="false"><span data-l="es">Musicales</span><span data-l="en">Music</span></button>
+            <button type="button" role="tab" data-tab="entreno" aria-selected="false"><span data-l="es">Freestyle</span><span data-l="en">Freestyle</span></button>
             <button type="button" role="tab" data-tab="mios" aria-selected="false"><span data-l="es">Mis recursos</span><span data-l="en">My own resources</span></button>
         </div>
 
@@ -1022,7 +1023,7 @@
         <div class="rs-tabs rs-sub" role="tablist">
             <button type="button" role="tab" data-tab="fondo" aria-selected="true"><span data-l="es">Música de fondo</span><span data-l="en">Background music</span></button>
             <button type="button" role="tab" data-tab="bases" aria-selected="false"><span data-l="es">Bases de rap</span><span data-l="en">Rap beats</span></button>
-            <button type="button" role="tab" data-tab="entreno" aria-selected="false"><span data-l="es">Entrenar freestyle</span><span data-l="en">Freestyle training</span></button>
+            <button type="button" role="tab" data-tab="purple" aria-selected="false"><span data-l="es">Playlist lisérgica</span><span data-l="en">Psychedelic playlist</span></button>
         </div>
         <section id="fondo" role="tabpanel">
             <div class="rm-groups" data-c="fondo"></div>
@@ -1030,7 +1031,14 @@
         <section id="bases" role="tabpanel" hidden>
             <div class="rm-groups" data-c="base"></div>
         </section>
-        <section id="entreno" role="tabpanel" hidden>
+        <section id="purple" role="tabpanel" hidden>
+            <h2 class="pp-h"><span data-l="es">La Purple Playlist de Miguel Ángel</span><span data-l="en">Miguel Ángel’s Purple Playlist</span></h2>
+            <p class="pp-intro"><span data-l="es">Una playlist muy especial, hecha por el maestro y brujo Miguel Ángel. Él la llama Purple Playlist porque el morado es el color que asocia a la creatividad, a una nueva definición de sí mismo, a la liberación mental y a la psicodelia. Son 400 canciones y más de 24 horas.</span><span data-l="en">A very special playlist, made by the master and wizard Miguel Ángel. He calls it the Purple Playlist because purple is the colour he links to creativity, to a new definition of himself, to mental liberation and to psychedelia. It has 400 songs and runs over 24 hours.</span></p>
+            <iframe class="pp-embed" src="https://open.spotify.com/embed/playlist/4b8TP9Owjw4xrlLBxbtsfj?utm_source=generator&amp;theme=0" width="100%" height="452" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Purple Playlist"></iframe>
+            <p class="pp-links"><a href="https://open.spotify.com/playlist/4b8TP9Owjw4xrlLBxbtsfj" target="_blank" rel="noopener"><span data-l="es">Abrir en Spotify →</span><span data-l="en">Open in Spotify →</span></a></p>
+        </section>
+        </section>
+        <section class="rs-panel-tc" id="entreno" role="tabpanel" hidden>
             <!-- Texto de Víctor (27-nov) -->
             <p class="fx-intro"><span data-l="es">Ponte cualquier base, o sin base, y usa las palabras como estímulo.</span><span data-l="en">Put on any beat, or none, and use the words as prompts.</span></p>
             <div class="fx-gen" id="fx-gen">
@@ -1049,7 +1057,6 @@
             <ul class="rm-list fx-words-beats" data-c="entreno" data-f="palabras"></ul>
             <h3 class="fx-part"><span data-l="es">Practicar distintos formatos</span><span data-l="en">Practise different formats</span></h3>
             <div class="rm-formats" data-c="entreno"></div>
-        </section>
         </section>
     </div>
 

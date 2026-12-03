@@ -334,3 +334,10 @@
 .sn-nota { flex-basis: 100%; padding-left: 2.8rem; color: #555; }
 .sn-play { width: 2rem; height: 2rem; border: 0.12rem solid #1c1c1c; border-radius: 50%; background: #fde7b0; cursor: pointer; font-size: 0.8rem; align-self: center; }
 .sn-play.sn-on, .sn-play:hover { background: #c4e6cc; }
+
+/* Purple Playlist */
+#purple{background:#efe0fb !important}
+.pp-h{font-size:1.25rem;color:#5b2a86;margin:.8rem 0 .4rem;text-align:left}
+.pp-intro{text-align:left}
+.pp-embed{border-radius:12px;border:0;margin:.4rem 0}
+.pp-links a{color:#5b2a86;font-weight:700}
