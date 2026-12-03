@@ -2298,3 +2298,11 @@ html.sp-lock, html.sp-lock body { overflow: hidden; }
 .sp-rev-st { color: #00a35c; letter-spacing: 0.05em; }
 .sp-rev-txt p { margin: 0 0 0.35rem; text-align: left; }
 @media (max-width: 600px) { .sp-menc-i { width: 4rem; } }
+
+/* Places to eat */
+.sp-food { list-style: none; padding: 0; margin: 0; max-width: 42rem; display: grid; gap: 0.6rem; }
+.sp-food-i { padding: 0.7rem 0.9rem; border: 0.15rem solid #1c1c1c; border-radius: 10px; background: #e3f4dc; text-align: left; }
+.sp-food-i b { font-size: 1.15rem; }
+.sp-food-i b a { color: #1c1c1c; }
+.sp-food-where { font-size: 0.8rem; color: #5a6b52; margin-left: 0.4rem; }
+.sp-food-i p { margin: 0.25rem 0 0; text-align: left; }

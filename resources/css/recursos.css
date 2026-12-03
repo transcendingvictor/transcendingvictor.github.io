@@ -341,3 +341,10 @@
 .pp-intro{text-align:left}
 .pp-embed{border-radius:12px;border:0;margin:.4rem 0}
 .pp-links a{color:#5b2a86;font-weight:700}
+
+/* Chistes favoritos, con estética de WhatsApp */
+.jk-list > li.jk-wa { background: #efe7dd; border-left: 0.25rem solid #25d366; }
+.wa-chat { display: flex; flex-direction: column; gap: 0.3rem; font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 0.95rem; }
+.wa-b { max-width: 80%; padding: 0.3rem 0.6rem; border-radius: 8px; box-shadow: 0 1px 0.5px rgba(0,0,0,.13); color: #111b21; }
+.wa-in { align-self: flex-start; background: #fff; border-top-left-radius: 0; }
+.wa-out { align-self: flex-end; background: #d9fdd3; border-top-right-radius: 0; }
