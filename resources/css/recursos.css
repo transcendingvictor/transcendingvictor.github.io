@@ -212,6 +212,7 @@
 .rc-videos img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#eee}
 .rc-videos b,.rc-videos small{padding:0 .8em}
 .rc-videos small{padding-bottom:.7em}
+.rc-videos .rc-com{margin:-.4em 0 0;padding:0 .8em .8em;color:#555;font-style:italic;font-size:.92em;line-height:1.4}
 /* Música: background music by mood and rap beats by style */
 .rm-list{list-style:none;margin:.8rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.45rem .5rem;max-width:46rem}
 .rm-list>li{margin:0}
