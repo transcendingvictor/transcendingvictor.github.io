@@ -2297,5 +2297,4 @@ html.sp-lock, html.sp-lock body { overflow: hidden; }
 .sp-rev-h a { color: inherit; }
 .sp-rev-st { color: #00a35c; letter-spacing: 0.05em; }
 .sp-rev-txt p { margin: 0 0 0.35rem; text-align: left; }
-.sp-rev-sp summary { cursor: pointer; color: #8a4fa8; font-size: 0.9rem; margin-bottom: 0.4rem; }
 @media (max-width: 600px) { .sp-menc-i { width: 4rem; } }
