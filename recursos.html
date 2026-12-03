@@ -20,7 +20,7 @@
     
         <!-- Stylesheet-->
         <link href="./resources/css/style.css?v=20261203a" type="text/css" rel="stylesheet">
-        <link href="./resources/css/recursos.css?v=20261202a" type="text/css" rel="stylesheet">
+        <link href="./resources/css/recursos.css?v=20261203p" type="text/css" rel="stylesheet">
         <link href="./resources/css/spectator.css?v=20261109f" type="text/css" rel="stylesheet">
         <link href="./resources/css/veganismo.css?v=20261127n" type="text/css" rel="stylesheet">
     </head>
@@ -97,11 +97,13 @@
             <button type="button" role="tab" data-tab="refranes" aria-selected="true"><span data-l="es">Refranes</span><span data-l="en">Sayings</span></button>
             <button type="button" role="tab" data-tab="chistes" aria-selected="false"><span data-l="es">Chistes</span><span data-l="en">Jokes</span></button>
             <button type="button" role="tab" data-tab="juegos" aria-selected="false"><span data-l="es">Juegos de palabras</span><span data-l="en">Wordplay</span></button>
+            <button type="button" role="tab" data-tab="soniditos" aria-selected="false"><span data-l="es">Soniditos +</span><span data-l="en">Little sounds +</span></button>
             <button type="button" role="tab" data-tab="tecnicas" aria-selected="false"><span data-l="es">Racionalidad</span><span data-l="en">Rationality</span></button>
             <button type="button" role="tab" data-tab="butifarra" aria-selected="false"><span data-l="es">La butifarra</span><span data-l="en">Butifarra</span></button>
             <button type="button" role="tab" data-tab="veganismo" aria-selected="false"><span data-l="es">Veganismo</span><span data-l="en">Veganism</span></button>
             <button type="button" role="tab" data-tab="recomendaciones" aria-selected="false"><span data-l="es">Recomendaciones</span><span data-l="en">Recommendations</span></button>
             <button type="button" role="tab" data-tab="musica" aria-selected="false"><span data-l="es">Musicales</span><span data-l="en">Music</span></button>
+            <button type="button" role="tab" data-tab="entreno" aria-selected="false"><span data-l="es">Freestyle</span><span data-l="en">Freestyle</span></button>
             <button type="button" role="tab" data-tab="mios" aria-selected="false"><span data-l="es">Mis recursos</span><span data-l="en">My own resources</span></button>
         </div>
 
@@ -329,6 +331,14 @@
             <ul class="rs-list jp-list" lang="es">
 <li class="jp"><span class="jp-w">sal-le</span> <span class="jp-ej">«Salle a buscar.»</span><details><summary>¿Por qué es imposible?</summary><p>Al juntar «sal» y «le», las dos eles quedan pegadas y en español «ll» se lee como una sola letra (elle). Escrita, «salle» se pronuncia «saye»; nadie la lee como «sal-le».</p></details></li>
 <li class="jp"><span class="jp-w">di-itas</span> <span class="jp-ej">«Buenos diitas.»</span><details><summary>¿Por qué es imposible?</summary><p>Las dos íes van seguidas y dos vocales iguales no forman diptongo: habría que separarlas, «di-i-tas», y casi nadie lo consigue. Al decirla en voz alta sale «ditas».</p></details></li>
+            </ul>
+        </section>
+        <section class="rs-panel-tc" id="soniditos" role="tabpanel" hidden>
+            <p class="sn-intro"><span data-l="es">Soniditos, en el sentido amplio de la palabra: cosas que dan gusto decir.</span><span data-l="en">Little sounds, in the broadest sense of the word: things that feel good to say.</span></p>
+            <ul class="sn-list" lang="es">
+<li class="sn"><button type="button" class="sn-play" data-say="Arralde" aria-label="Escuchar / Listen">▶</button><span class="sn-w">Arralde</span><span class="sn-nota"><span data-l="es">De un viaje por Madrid: el apellido de un mexicano. Tiene mucho agarre, sobre todo si lo repites.</span><span data-l="en">From a trip around Madrid: a Mexican guy’s surname. It has a lot of grip, especially if you repeat it.</span></span></li>
+<li class="sn"><button type="button" class="sn-play" data-say="Miau" aria-label="Escuchar / Listen">▶</button><span class="sn-w">Miau</span><span class="sn-nota"><span data-l="es">La onomatopeya. Muy satisfactorio de decir, muy mono, muy goofy.</span><span data-l="en">The onomatopoeia. Very satisfying to say, very cute, very goofy.</span></span></li>
+<li class="sn"><button type="button" class="sn-play" data-say="jejejeje" aria-label="Escuchar / Listen">▶</button><span class="sn-w">Jejejeje</span></li>
             </ul>
         </section>
         <section class="rs-panel-tc" id="mios" role="tabpanel" hidden>
@@ -1013,7 +1023,7 @@
         <div class="rs-tabs rs-sub" role="tablist">
             <button type="button" role="tab" data-tab="fondo" aria-selected="true"><span data-l="es">Música de fondo</span><span data-l="en">Background music</span></button>
             <button type="button" role="tab" data-tab="bases" aria-selected="false"><span data-l="es">Bases de rap</span><span data-l="en">Rap beats</span></button>
-            <button type="button" role="tab" data-tab="entreno" aria-selected="false"><span data-l="es">Entrenar freestyle</span><span data-l="en">Freestyle training</span></button>
+            <button type="button" role="tab" data-tab="purple" aria-selected="false"><span data-l="es">Playlist lisérgica</span><span data-l="en">Psychedelic playlist</span></button>
         </div>
         <section id="fondo" role="tabpanel">
             <div class="rm-groups" data-c="fondo"></div>
@@ -1021,7 +1031,14 @@
         <section id="bases" role="tabpanel" hidden>
             <div class="rm-groups" data-c="base"></div>
         </section>
-        <section id="entreno" role="tabpanel" hidden>
+        <section id="purple" role="tabpanel" hidden>
+            <h2 class="pp-h"><span data-l="es">La Purple Playlist de Miguel Ángel</span><span data-l="en">Miguel Ángel’s Purple Playlist</span></h2>
+            <p class="pp-intro"><span data-l="es">Una playlist muy especial, hecha por el maestro y brujo Miguel Ángel. Él la llama Purple Playlist porque el morado es el color que asocia a la creatividad, a una nueva definición de sí mismo, a la liberación mental y a la psicodelia. Son 400 canciones y más de 24 horas.</span><span data-l="en">A very special playlist, made by the master and wizard Miguel Ángel. He calls it the Purple Playlist because purple is the colour he links to creativity, to a new definition of himself, to mental liberation and to psychedelia. It has 400 songs and runs over 24 hours.</span></p>
+            <iframe class="pp-embed" src="https://open.spotify.com/embed/playlist/4b8TP9Owjw4xrlLBxbtsfj?utm_source=generator&amp;theme=0" width="100%" height="452" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Purple Playlist"></iframe>
+            <p class="pp-links"><a href="https://open.spotify.com/playlist/4b8TP9Owjw4xrlLBxbtsfj" target="_blank" rel="noopener"><span data-l="es">Abrir en Spotify →</span><span data-l="en">Open in Spotify →</span></a></p>
+        </section>
+        </section>
+        <section class="rs-panel-tc" id="entreno" role="tabpanel" hidden>
             <!-- Texto de Víctor (27-nov) -->
             <p class="fx-intro"><span data-l="es">Ponte cualquier base, o sin base, y usa las palabras como estímulo.</span><span data-l="en">Put on any beat, or none, and use the words as prompts.</span></p>
             <div class="fx-gen" id="fx-gen">
@@ -1040,7 +1057,6 @@
             <ul class="rm-list fx-words-beats" data-c="entreno" data-f="palabras"></ul>
             <h3 class="fx-part"><span data-l="es">Practicar distintos formatos</span><span data-l="en">Practise different formats</span></h3>
             <div class="rm-formats" data-c="entreno"></div>
-        </section>
         </section>
     </div>
 
@@ -1070,6 +1086,8 @@
         // Tabs: Refranes / Chistes / Juegos de palabras (remembered in the address, #chistes, #juegos).
         // Palíndromos: ⇄ da la vuelta a la frase letra a letra
         document.querySelectorAll('.jp-flip').forEach(function (b) { b.addEventListener('click', function () { var t = b.previousElementSibling; t.classList.add('jp-girando'); setTimeout(function () { if (!t.dataset.o) t.dataset.o = t.textContent; t.textContent = t.dataset.r === '1' ? t.dataset.o : Array.from(t.dataset.o.toLowerCase().replace(/[.,;:¿?¡!'«»]/g, '')).reverse().join(''); t.dataset.r = t.dataset.r === '1' ? '0' : '1'; t.classList.remove('jp-girando'); }, 250); }); });
+        // Soniditos: ▶ dice la palabra con la voz del navegador (hasta que haya audio de Víctor)
+        document.querySelectorAll('.sn-play').forEach(function (b) { b.addEventListener('click', function () { if (!window.speechSynthesis) return; speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(b.dataset.say); u.lang = 'es-ES'; var v = speechSynthesis.getVoices().filter(function (x) { return x.lang === 'es-ES'; })[0]; if (v) u.voice = v; b.classList.add('sn-on'); u.onend = function () { b.classList.remove('sn-on'); }; speechSynthesis.speak(u); }); });
         // Tabs: main row (.rs-main) and inner rows (.rs-sub, inside Veganismo and Recomendaciones).
         // The address remembers the last tab opened (#chistes, #veganismo, #aditivos, #recomendado...).
         var byId = {};

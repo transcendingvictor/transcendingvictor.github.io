@@ -325,3 +325,19 @@
 /* Duración de los vídeos recomendados, sobre la miniatura (2-dic-2026) */
 .rc-thumb{position:relative;display:block}
 .rc-dur{position:absolute;right:.45em;bottom:.45em;background:rgba(0,0,0,.78);color:#fff;font-size:.78em;font-weight:600;line-height:1;padding:.25em .4em;border-radius:4px;letter-spacing:.02em}
+
+/* Soniditos + */
+.sn-intro { font-style: italic; color: #555; }
+.sn-list { list-style: none; padding: 0; }
+.sn { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0.8rem; padding: 0.8rem 0; border-bottom: 1px dashed #c9d8c4; }
+.sn-w { font-size: 1.6rem; font-weight: 700; letter-spacing: 0.02em; }
+.sn-nota { flex-basis: 100%; padding-left: 2.8rem; color: #555; }
+.sn-play { width: 2rem; height: 2rem; border: 0.12rem solid #1c1c1c; border-radius: 50%; background: #fde7b0; cursor: pointer; font-size: 0.8rem; align-self: center; }
+.sn-play.sn-on, .sn-play:hover { background: #c4e6cc; }
+
+/* Purple Playlist */
+#purple{background:#efe0fb !important}
+.pp-h{font-size:1.25rem;color:#5b2a86;margin:.8rem 0 .4rem;text-align:left}
+.pp-intro{text-align:left}
+.pp-embed{border-radius:12px;border:0;margin:.4rem 0}
+.pp-links a{color:#5b2a86;font-weight:700}
