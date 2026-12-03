@@ -2306,3 +2306,6 @@ html.sp-lock, html.sp-lock body { overflow: hidden; }
 .sp-food-i b a { color: #1c1c1c; }
 .sp-food-where { font-size: 0.8rem; color: #5a6b52; margin-left: 0.4rem; }
 .sp-food-i p { margin: 0.25rem 0 0; text-align: left; }
+
+.sp-rev-tbtn { display: inline-block; margin-top: 0.3rem; padding: 0; border: 0; background: none; font: inherit; font-size: 0.75rem; color: #8a7aa8; text-decoration: underline dotted; cursor: pointer; }
+.sp-rev-tbtn:hover { color: #5b2a86; }
