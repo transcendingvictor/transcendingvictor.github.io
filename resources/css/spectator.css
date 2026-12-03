@@ -2312,3 +2312,8 @@ html.sp-lock, html.sp-lock body { overflow: hidden; }
 
 /* El mazo de poetas apila sus cartas dentro de su propia capa: así nunca tapa la hoja lateral */
 .sp-deck { isolation: isolate; }
+
+.sp-food-more { margin-top: 0.4rem; }
+.sp-food-more summary { cursor: pointer; font-size: 0.85rem; color: #3d5a32; }
+.sp-food-more blockquote { margin: 0.4rem 0; padding-left: 0.7rem; border-left: 3px solid #7fae6a; font-style: italic; }
+.sp-food-more p a { color: #1c1c1c; }
