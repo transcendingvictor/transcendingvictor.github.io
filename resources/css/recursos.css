@@ -106,8 +106,23 @@
 .tc-intro p{text-align:left;line-height:1.5;margin:.6em 0}
 .tc-intro a{color:#7a4fb5}
 /* Pestañas dentro de una pestaña (Veganismo, Recomendaciones): un poco más pequeñas */
-.rs-sub{margin-top:.8rem}
-.rs-sub button{font-size:.92em;padding:.35rem .85rem}
+/* Subcarpetas: cada pestaña de dentro lleva su color pastel, y su contenido el mismo tono, para que se vea qué va con qué.
+   Si las subpestañas abren la pestaña, cuelgan de ella como una carpeta abierta. */
+.rs-sub{--c1:#e7defa;--c2:#ffdfc9;--c3:#d4f0df;--c4:#fff0b0;--c5:#d6e9fb;--c6:#fbd6e6;--c7:#e2e8c4;margin:.8rem 0 0;padding:.55rem .6rem 0;gap:.45rem;border-bottom:0}
+.rs-panel-x>.rs-sub:first-child{margin-top:-1.2rem;background:#f1fcee;border:.12rem solid #c9bde0;border-top:0;border-radius:0 0 12px 12px;padding-bottom:.55rem;margin-bottom:.9rem}
+.rs-sub button{font-size:.92em;padding:.35rem .95rem;border:.12rem solid transparent;border-radius:999px;margin:0;color:#4a3f5e;background:var(--c)}
+.rs-sub button:nth-child(1){--c:var(--c1)}.rs-sub button:nth-child(2){--c:var(--c2)}.rs-sub button:nth-child(3){--c:var(--c3)}.rs-sub button:nth-child(4){--c:var(--c4)}.rs-sub button:nth-child(5){--c:var(--c5)}.rs-sub button:nth-child(6){--c:var(--c6)}.rs-sub button:nth-child(7){--c:var(--c7)}
+.rs-sub button[aria-selected="true"]{background:var(--c);border-color:color-mix(in srgb,var(--c) 55%,#4a3f5e);color:#1c1c1c;font-weight:700}
+.rs-sub button[aria-selected="false"]{opacity:.75}
+.rs-sub button:hover{opacity:1}
+.rs-sub~section[role="tabpanel"]{border-radius:14px;padding:.2rem 1rem 1rem;margin-top:.6rem}
+.rs-sub~section[role="tabpanel"]:nth-of-type(1){background:color-mix(in srgb,#e7defa 45%,transparent)}
+.rs-sub~section[role="tabpanel"]:nth-of-type(2){background:color-mix(in srgb,#ffdfc9 45%,transparent)}
+.rs-sub~section[role="tabpanel"]:nth-of-type(3){background:color-mix(in srgb,#d4f0df 45%,transparent)}
+.rs-sub~section[role="tabpanel"]:nth-of-type(4){background:color-mix(in srgb,#fff0b0 45%,transparent)}
+.rs-sub~section[role="tabpanel"]:nth-of-type(5){background:color-mix(in srgb,#d6e9fb 45%,transparent)}
+.rs-sub~section[role="tabpanel"]:nth-of-type(6){background:color-mix(in srgb,#fbd6e6 45%,transparent)}
+.rs-sub~section[role="tabpanel"]:nth-of-type(7){background:color-mix(in srgb,#e2e8c4 45%,transparent)}
 .rc-name{color:#222;font-size:1.05em}
 
 /* La butifarra: foto, dibujos de cartas y normas no escritas como tarjetas que se deslizan */
