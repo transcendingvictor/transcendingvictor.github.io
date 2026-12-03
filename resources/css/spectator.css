@@ -2309,3 +2309,6 @@ html.sp-lock, html.sp-lock body { overflow: hidden; }
 
 .sp-rev-tbtn { display: inline-block; margin-top: 0.3rem; padding: 0; border: 0; background: none; font: inherit; font-size: 0.75rem; color: #8a7aa8; text-decoration: underline dotted; cursor: pointer; }
 .sp-rev-tbtn:hover { color: #5b2a86; }
+
+/* El mazo de poetas apila sus cartas dentro de su propia capa: así nunca tapa la hoja lateral */
+.sp-deck { isolation: isolate; }
