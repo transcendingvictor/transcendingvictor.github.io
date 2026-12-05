@@ -21,7 +21,7 @@
     
         <!-- Stylesheet-->
         <link href="./resources/css/style.css?v=20261203a" type="text/css" rel="stylesheet">
-        <link href="./resources/css/spectator.css?v=20261203u" type="text/css" rel="stylesheet">
+        <link href="./resources/css/spectator.css?v=20261205p" type="text/css" rel="stylesheet">
     </head>
 <body>
     <header>
@@ -1367,7 +1367,7 @@
             <section class="sp-list jg" id="jg-1">
                 <h2><span class="jg-num">#1</span> <span data-l="es">Adivina el centro</span><span data-l="en">Guess the centre</span></h2>
                 <p class="sp-note"><span data-l="es">Adivina dónde está el centro de cada figura: primero círculos, luego triángulos, paralelogramos y figuras raras (ahí, su centro de gravedad). Cada nivel son 5 tiros y para pasar necesitas una media mínima, cada vez más alta.</span><span data-l="en">Guess the centre of each shape: first circles, then triangles, parallelograms and odd shapes (there, its centre of gravity). Each level is 5 throws and you need a minimum average to pass, higher every time.</span></p>
-                <p class="jg-fama" id="jg-fama">🏆 <span data-l="es">Solo dos personas se lo han pasado entero:</span><span data-l="en">Only two people have ever beaten it:</span> <b>Ismael Leal</b> <span data-l="es">y</span><span data-l="en">and</span> <b>Jaime Portillo</b> (Picón)<span class="jg-fama-tu" hidden>… <span data-l="es">y <b>tú</b>, desde este móvil.</span><span data-l="en">and <b>you</b>, on this device.</span></span></p>
+                <p class="jg-fama" id="jg-fama">🏆 <span data-l="es">Solo tres personas se lo han pasado entero:</span><span data-l="en">Only three people have ever beaten it:</span> <b>Ismael Leal</b>, <b>Jaime Portillo</b> (Picón) <span data-l="es">y</span><span data-l="en">and</span> <b>Vitón</b><span class="jg-fama-tu" hidden>… <span data-l="es">y <b>tú</b>, desde este móvil.</span><span data-l="en">and <b>you</b>, on this device.</span></span></p>
                 <p class="jg-level" id="jg-level"></p>
                 <div class="jg-board" id="jg-board" role="button" aria-label="Círculo / Circle">
                     <svg id="jg-svg" viewBox="0 0 300 200" preserveAspectRatio="xMidYMid meet"></svg>
@@ -1379,17 +1379,23 @@
                 </div>
                 <div class="jg-win" id="jg-win" hidden>
                     <p class="jg-win-big"><span data-l="es">¡WOW! ¡LO HAS CONSEGUIDO!</span><span data-l="en">WOW! YOU DID IT!</span></p>
-                    <p><span data-l="es">Has superado el nivel Dios de la teoría de la medida. Antes que tú, solo dos personas en el mundo lo habían logrado: <b>Ismael Leal</b> y <b>Jaime Portillo</b> (Picón). Ahora sois tres.</span><span data-l="en">You beat measure theory, the God level. Before you, only two people in the world had done it: <b>Ismael Leal</b> and <b>Jaime Portillo</b> (Picón). Now there are three of you.</span></p>
+                    <p><span data-l="es">Has superado el nivel Dios de la teoría de la medida. Antes que tú, solo tres personas en el mundo lo habían logrado: <b>Ismael Leal</b>, <b>Jaime Portillo</b> (Picón) y <b>Vitón</b>. Ahora sois cuatro.</span><span data-l="en">You beat measure theory, the God level. Before you, only three people in the world had done it: <b>Ismael Leal</b>, <b>Jaime Portillo</b> (Picón) and <b>Vitón</b>. Now there are four of you.</span></p>
                 </div>
             </section>
 
             <section class="sp-list jg" id="pb">
                 <h2><span class="jg-num">#2</span> <span data-l="es">La parábola</span><span data-l="en">The parabola</span></h2>
+                <p class="sp-note"><span data-l="es">Adivina dónde corta cada curva la línea morada: primero parábolas, luego exponenciales y al final elipses. 6 niveles de 5 tiros; para pasar necesitas una media mínima, cada vez más alta. Tu nivel se guarda en este dispositivo.</span><span data-l="en">Guess where each curve meets the purple line: first parabolas, then exponentials and finally ellipses. 6 levels of 5 throws; you need a minimum average to pass, higher every time. Your level is saved on this device.</span></p>
+                <p class="jg-fama">🏆 <span data-l="es">Nadie se ha pasado todavía La parábola entera.</span><span data-l="en">Nobody has beaten The parabola yet.</span><span class="pb-fama-tu" hidden> <span data-l="es">Bueno… nadie salvo <b>tú</b>, desde este móvil. ¡Mándame la captura!</span><span data-l="en">Well… nobody but <b>you</b>, on this device. Send me a screenshot!</span></span></p>
                 <p class="jg-level" id="pb-preg"></p>
                 <div class="jg-board"><svg id="pb-svg" viewBox="0 0 300 260" preserveAspectRatio="xMidYMid meet"></svg></div>
                 <div class="jg-bar">
                     <p class="jg-msg" id="pb-msg" aria-live="polite"></p>
-                    <button type="button" class="jg-next" id="pb-next" hidden><span data-l="es">Otra parábola</span><span data-l="en">Another parabola</span></button>
+                    <button type="button" class="jg-next" id="pb-next" hidden><span data-l="es">Siguiente</span><span data-l="en">Next</span></button>
+                </div>
+                <div class="jg-win" id="pb-win" hidden>
+                    <p class="jg-win-big"><span data-l="es">¡ERES EL PRIMERO!</span><span data-l="en">YOU ARE THE FIRST!</span></p>
+                    <p><span data-l="es">Te has pasado las parábolas, las exponenciales y las elipses. Mándame la captura y te apunto en la lista de honor.</span><span data-l="en">You beat parabolas, exponentials and ellipses. Send me a screenshot and I will put you on the honour roll.</span></p>
                 </div>
             </section>
 
@@ -2832,7 +2838,7 @@
             { es: 'Límites', en: 'Limits', min: 90, f: ['circ', 'tri', 'para', 'L', 'T', 'U', 'C'], bg: ['lim', 'x→∞', 'ε', 'δ', '∀ε∃δ', '1/n→0'] },
             { es: 'Teoría de la medida · nivel Dios', en: 'Measure theory · God level', min: 93, f: ['tri', 'para', 'L', 'T', 'U', 'C'], bg: ['σ', 'μ(A)', '∫f dμ', 'ℝ', '∅', '⋃Aₙ', 'Lebesgue', 'a.e.'] }
         ];
-        var nivel = 0, tiro = 0, suma = 0, fig = null, done = false, fin = false;
+        var notasC = [], nivel = 0, tiro = 0, suma = 0, fig = null, done = false, fin = false;
         function famaTu() { var g = null; try { g = localStorage.getItem('jg-ganador'); } catch (e) {} var t = document.querySelector('.jg-fama-tu'); if (t) t.hidden = !g; }
         famaTu();
         try { nivel = Math.min(+localStorage.getItem('jg-nivel') || 0, NIV.length - 1); } catch (e) {}
@@ -2886,6 +2892,13 @@
             lvl.innerHTML = '<b>' + (es() ? 'Nivel ' : 'Level ') + (nivel + 1) + '/' + NIV.length + ' · ' + (es() ? L.es : L.en) + '</b><br>' +
                 (es() ? 'Tiro ' : 'Throw ') + Math.min(tiro + 1, TIROS) + '/' + TIROS + ' · ' + (es() ? 'Media para pasar: ' : 'Average to pass: ') + L.min +
                 (tiro ? ' · ' + (es() ? 'Tu media: ' : 'Your average: ') + Math.round(suma / tiro) : '');
+            var bolas = '', quedan = TIROS - tiro, falta = '';
+            for (var i = 0; i < TIROS; i++) { var v = notasC[i]; bolas += v == null ? '<i' + (i === tiro ? ' class="ya"' : '') + '></i>' : '<i class="' + (v >= 80 ? 'ok' : v >= 40 ? 'meh' : 'ko') + '">' + v + '</i>'; }
+            if (tiro && quedan > 0) { var nec = L.min * TIROS - suma;
+                falta = nec <= 0 ? (es() ? '¡Ya tienes el nivel asegurado!' : 'Level already in the bag!')
+                    : nec > 100 * quedan ? (es() ? 'Ya no llegas a la media: acaba la tanda y repite.' : 'You can no longer reach the average: finish and retry.')
+                    : (es() ? 'Para pasar te faltan <b>' + nec + '</b> puntos en ' + quedan + (quedan === 1 ? ' tiro' : ' tiros') + ' (media de ' + Math.ceil(nec / quedan) + ').' : 'To pass you need <b>' + nec + '</b> more in ' + quedan + (quedan === 1 ? ' throw' : ' throws') + ' (average ' + Math.ceil(nec / quedan) + ').'); }
+            lvl.innerHTML += '<span class="jg-tiros">' + bolas + '</span>' + (falta ? '<span class="jg-falta">' + falta + '</span>' : '');
         }
         function nuevo() {
             var L = NIV[nivel];
@@ -2916,7 +2929,7 @@
             var pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY;
             var p = pt.matrixTransform(svg.getScreenCTM().inverse()), c = fig.c;
             var d = Math.hypot(p.x - c.x, p.y - c.y), pts = Math.max(0, Math.round(100 * (1 - d / fig.R)));
-            done = true; tiro++; suma += pts; if (window.JGP) JGP.add('centro', pts);
+            done = true; tiro++; suma += pts; notasC.push(pts); if (window.JGP) JGP.add('centro', pts);
             // Zoom suave y moderado: se sigue viendo parte del contorno
             var zr = Math.min(100, Math.max(d * 1.8, fig.R * 0.55, 22)), k = 100 / zr, mx = (c.x + p.x) / 2, my = (c.y + p.y) / 2;
             var vb1 = [mx - zr * 1.5, my - zr, zr * 3, zr * 2];
@@ -2959,7 +2972,7 @@
         next.addEventListener('click', function () {
             if (fin) {
                 if (fin === 'up') nivel++; else if (fin === 'reset') { nivel = 0; var w2 = document.getElementById('jg-win'); if (w2) w2.hidden = true; }
-                tiro = 0; suma = 0; tot.textContent = 0;
+                tiro = 0; suma = 0; notasC = []; tot.textContent = 0;
                 try { localStorage.setItem('jg-nivel', nivel); } catch (e) {}
             }
             nuevo();
@@ -2967,7 +2980,7 @@
         nuevo();
     })();
     </script>
-    <script src="resources/js/juegos.js"></script>
+    <script src="resources/js/juegos.js?v=20261205p"></script>
     <script>
     (function () {
         // Buscador de «Canciones que me gustan» (rediseño 2-dic-2026): sin buscar, 8 al azar; buscando, sin tildes y todas las palabras.

@@ -209,7 +209,7 @@
     /* ---------- La parábola ---------- */
     var pb = document.getElementById('pb'); if (pb) {
         var svgP = document.getElementById('pb-svg'), msgP = document.getElementById('pb-msg'), sigP = document.getElementById('pb-next'), preP = document.getElementById('pb-preg');
-        var X0 = -10, X1 = 10, Y0 = -3, Y1 = 15, W = 300, H = 260, tiros = 0, sumaP = 0, P = null, listo = false;
+        var X0 = -10, X1 = 10, Y0 = -3, Y1 = 15, W = 300, H = 260, P = null, listo = false;
         function sx(x) { return (x - X0) / (X1 - X0) * W; } function sy(y) { return H - (y - Y0) / (Y1 - Y0) * H; }
         function ri(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
         function fmt(v) { return (Math.round(v * 10) / 10).toString().replace('.', es() ? ',' : '.'); }
@@ -221,10 +221,36 @@
             mk(svgP, 'circle', { cx: sx(x), cy: sy(y), r: 4.5, fill: col });
             mk(svgP, 'text', { x: sx(x) + (izq ? -6 : 6), y: sy(y) - 6, 'font-size': 11, fill: col, 'text-anchor': izq ? 'end' : 'start', stroke: '#fdfcf6', 'stroke-width': 3, 'paint-order': 'stroke' }, txt);
         }
-        var RONDAS_PAR = 10;
+        // Niveles (5-dic-2026): como «Adivina el centro», tandas de 5 tiros con una media mínima para pasar.
+        var TIROS_P = 5, NIVP = [
+            { t: 'par', es: 'Parábolas', en: 'Parabolas', min: 55 },
+            { t: 'par', es: 'Parábolas a ojo fino', en: 'Parabolas, sharp eye', min: 70 },
+            { t: 'exp', es: 'Exponenciales', en: 'Exponentials', min: 60 },
+            { t: 'exp', es: 'Exponenciales a ojo fino', en: 'Exponentials, sharp eye', min: 72 },
+            { t: 'eli', es: 'Elipses', en: 'Ellipses', min: 65 },
+            { t: 'eli', es: 'Elipses · nivel final', en: 'Ellipses · final level', min: 78 }
+        ];
+        var nivP = 0, notas = [], finP = false, enun = '';
+        try { nivP = Math.min(+localStorage.getItem('pb-nivel') || 0, NIVP.length - 1); } catch (e) {}
+        function famaP() { var g = null; try { g = localStorage.getItem('pb-ganador'); } catch (e) {} var t = document.querySelector('.pb-fama-tu'); if (t) t.hidden = !g; }
+        famaP();
+        function cabeceraP() {
+            var L = NIVP[nivP], n = notas.length, suma = notas.reduce(function (x, y) { return x + y; }, 0), quedan = TIROS_P - n;
+            var bolas = ''; for (var i = 0; i < TIROS_P; i++) { var v = notas[i]; bolas += v == null ? '<i' + (i === n ? ' class="ya"' : '') + '></i>' : '<i class="' + (v >= 80 ? 'ok' : v >= 40 ? 'meh' : 'ko') + '">' + v + '</i>'; }
+            var falta = '';
+            if (n && quedan) { var nec = L.min * TIROS_P - suma;
+                falta = nec <= 0 ? (es() ? '¡Ya tienes el nivel asegurado!' : 'Level already in the bag!')
+                    : nec > 100 * quedan ? (es() ? 'Ya no llegas a la media: acaba la tanda y repite.' : 'You can no longer reach the average: finish and retry.')
+                    : (es() ? 'Para pasar te faltan <b>' + nec + '</b> puntos en ' + quedan + (quedan === 1 ? ' tiro' : ' tiros') + ' (media de ' + Math.ceil(nec / quedan) + ').' : 'To pass you need <b>' + nec + '</b> more in ' + quedan + (quedan === 1 ? ' throw' : ' throws') + ' (average ' + Math.ceil(nec / quedan) + ').'); }
+            preP.innerHTML = '<b>' + (es() ? 'Nivel ' : 'Level ') + (nivP + 1) + '/' + NIVP.length + ' · ' + (es() ? L.es : L.en) + '</b><br>' +
+                (es() ? 'Tiro ' : 'Throw ') + Math.min(n + (listo ? 0 : 1), TIROS_P) + '/' + TIROS_P + ' · ' + (es() ? 'Media para pasar: ' : 'Average to pass: ') + L.min +
+                (n ? ' · ' + (es() ? 'Tu media: ' : 'Your average: ') + Math.round(suma / n) : '') +
+                '<span class="jg-tiros">' + bolas + '</span>' + (falta ? '<span class="jg-falta">' + falta + '</span>' : '') + '<span class="pb-enun">' + enun + '</span>';
+        }
         function nuevaP() {
             svgP.innerHTML = ''; listo = false; sigP.hidden = true; rejilla();
-            if (tiros < RONDAS_PAR) {
+            var tipo = NIVP[nivP].t;
+            if (tipo === 'par') {
                 var h = ri(-3, 3), k = ri(-2, 3), lado = Math.random() < 0.5 ? 1 : -1, d = ri(1, 3), a = [0.5, 1, 1.5, 2][ri(0, 3)];
                 while (k + a * d * d > 12) d--;
                 var yObj; do { yObj = ri(k + 1, 13); } while (Math.abs(yObj - (k + a * d * d)) < 1);
@@ -234,10 +260,10 @@
                 mk(svgP, 'line', { x1: 0, x2: W, y1: sy(yObj), y2: sy(yObj), stroke: '#8a4fa8', 'stroke-width': 1.5, 'stroke-dasharray': '5 4' });
                 punto(h, k, '#1c1c1c', 'V(' + h + ', ' + k + ')');
                 punto(h + lado * d, k + a * d * d, '#2d7fb8', 'P(' + (h + lado * d) + ', ' + fmt(k + a * d * d) + ')', lado < 0);
-                P.ec = 'y = ' + fmt(a) + '(x ' + (h < 0 ? '+ ' + (-h) : '− ' + h) + ')² ' + (k < 0 ? '− ' + (-k) : '+ ' + k);
-                preP.innerHTML = (es() ? 'Ronda ' + (tiros + 1) + '/' + RONDAS_PAR + ' de parábolas. ' : 'Parabola round ' + (tiros + 1) + '/' + RONDAS_PAR + '. ') + (es() ? 'Una parábola que mira hacia arriba tiene el vértice en <b>V</b> y pasa por <b>P</b>. ¿Dónde corta la línea morada <b>y = ' + yObj + '</b>, ' + (lado > 0 ? 'a la derecha' : 'a la izquierda') + ' del vértice? Toca ese punto.'
+                P.ec = 'y = ' + (a === 1 ? '' : fmt(a)) + (h === 0 ? 'x²' : '(x ' + (h < 0 ? '+ ' + (-h) : '− ' + h) + ')²') + (k === 0 ? '' : k < 0 ? ' − ' + (-k) : ' + ' + k);
+                enun = (es() ? 'Una parábola que mira hacia arriba tiene el vértice en <b>V</b> y pasa por <b>P</b>. ¿Dónde corta la línea morada <b>y = ' + yObj + '</b>, ' + (lado > 0 ? 'a la derecha' : 'a la izquierda') + ' del vértice? Toca ese punto.'
                     : 'An upward parabola has its vertex at <b>V</b> and passes through <b>P</b>. Where does it meet the purple line <b>y = ' + yObj + '</b>, to the ' + (lado > 0 ? 'right' : 'left') + ' of the vertex? Tap that point.');
-            } else if (tiros >= 2 * RONDAS_PAR) {
+            } else if (tipo === 'eli') {
                 // Elipse de centro C(h, k) y semiejes a (horizontal) y b (vertical): se ven C, el vértice derecho R y el de arriba T.
                 var h = ri(-3, 3), k = ri(3, 7), a = ri(3, 6), b = ri(3, 6), lado = Math.random() < 0.5 ? 1 : -1, yObj;
                 do { yObj = k + ri(-b + 1, b - 1); } while (yObj === k);
@@ -248,8 +274,8 @@
                 punto(h + a, k, '#2d7fb8', 'R(' + (h + a) + ', ' + k + ')');
                 punto(h, k + b, '#2d7fb8', 'T(' + h + ', ' + (k + b) + ')');
                 P.ec = '(x ' + (h < 0 ? '+ ' + (-h) : '− ' + h) + ')²/' + a * a + ' + (y ' + (k < 0 ? '+ ' + (-k) : '− ' + k) + ')²/' + b * b + ' = 1';
-                preP.innerHTML = es() ? '<b>Nivel elipse.</b> Una elipse tiene el centro en <b>C</b>; <b>R</b> es su punto más a la derecha y <b>T</b> el más alto. ¿Dónde corta la línea morada <b>y = ' + yObj + '</b>, ' + (lado > 0 ? 'a la derecha' : 'a la izquierda') + ' del centro? Toca ese punto.'
-                    : '<b>Ellipse level.</b> An ellipse is centred at <b>C</b>; <b>R</b> is its rightmost point and <b>T</b> its highest. Where does it meet the purple line <b>y = ' + yObj + '</b>, to the ' + (lado > 0 ? 'right' : 'left') + ' of the centre? Tap that point.';
+                enun = es() ? 'Una elipse tiene el centro en <b>C</b>; <b>R</b> es su punto más a la derecha y <b>T</b> el más alto. ¿Dónde corta la línea morada <b>y = ' + yObj + '</b>, ' + (lado > 0 ? 'a la derecha' : 'a la izquierda') + ' del centro? Toca ese punto.'
+                    : 'An ellipse is centred at <b>C</b>; <b>R</b> is its rightmost point and <b>T</b> its highest. Where does it meet the purple line <b>y = ' + yObj + '</b>, to the ' + (lado > 0 ? 'right' : 'left') + ' of the centre? Tap that point.';
             } else {
                 // Exponencial y = c + 2^((x − x0)/s): la asíntota y = c, y dos puntos que muestran cuánto tarda en duplicarse.
                 var c = ri(-2, 1), x0 = ri(-7, -2), s = [1, 1.5, 2, 2.5][ri(0, 3)], yE = ri(c + 5, 14), xE = x0 + s * Math.log2(yE - c);
@@ -261,10 +287,10 @@
                 punto(x0, c + 1, '#1c1c1c', 'A(' + x0 + ', ' + (c + 1) + ')', true);
                 punto(x0 + s, c + 2, '#2d7fb8', 'B(' + fmt(x0 + s) + ', ' + (c + 2) + ')');
                 P.ec = 'y = ' + c + ' + 2^((x ' + (x0 < 0 ? '+ ' + (-x0) : '− ' + x0) + ')/' + fmt(s) + ')';
-                preP.innerHTML = es() ? '<b>Nivel exponencial.</b> Una exponencial que crece se acerca a la asíntota gris por la izquierda y pasa por <b>A</b> y <b>B</b>: de A a B, su distancia a la asíntota se duplica. ¿Dónde corta la línea morada <b>y = ' + yE + '</b>? Toca ese punto.'
-                    : '<b>Exponential level.</b> A growing exponential hugs the grey asymptote on the left and passes through <b>A</b> and <b>B</b>: from A to B its distance to the asymptote doubles. Where does it meet the purple line <b>y = ' + yE + '</b>? Tap that point.';
+                enun = es() ? 'Una exponencial que crece se acerca a la asíntota gris por la izquierda y pasa por <b>A</b> y <b>B</b>: de A a B, su distancia a la asíntota se duplica. ¿Dónde corta la línea morada <b>y = ' + yE + '</b>? Toca ese punto.'
+                    : 'A growing exponential hugs the grey asymptote on the left and passes through <b>A</b> and <b>B</b>: from A to B its distance to the asymptote doubles. Where does it meet the purple line <b>y = ' + yE + '</b>? Tap that point.';
             }
-            msgP.textContent = ''; msgP.className = 'jg-msg';
+            msgP.textContent = ''; msgP.className = 'jg-msg'; cabeceraP();
         }
         svgP.addEventListener('click', function (ev) {
             if (listo) return; listo = true;
@@ -276,14 +302,31 @@
             mk(svgP, 'line', { x1: sx(xu), x2: sx(P.x), y1: sy(P.y), y2: sy(P.y), stroke: '#d14b4b', 'stroke-width': 3 });
             mk(svgP, 'circle', { cx: sx(P.x), cy: sy(P.y), r: 5, fill: '#1c1c1c' });
             mk(svgP, 'circle', { cx: sx(xu), cy: sy(P.y), r: 5, fill: '#d14b4b', stroke: '#fff', 'stroke-width': 1.5 });
-            tiros++; sumaP += pts; if (window.JGP) JGP.add('parabola', pts);
-            msgP.textContent = (es() ? 'Era x = ' + fmt(P.x) + ' y has dicho ' + fmt(xu) + ': +' + pts + ' puntos. La curva: ' : 'It was x = ' + fmt(P.x) + ' and you said ' + fmt(xu) + ': +' + pts + ' points. The curve: ') + P.ec + '. ' +
-                (es() ? 'Media: ' : 'Average: ') + Math.round(sumaP / tiros) + (es() ? ' en ' + tiros + (tiros === 1 ? ' tiro.' : ' tiros.') : ' over ' + tiros + (tiros === 1 ? ' throw.' : ' throws.')) +
-                (tiros === RONDAS_PAR ? (es() ? ' ¡Has desbloqueado las exponenciales!' : ' You unlocked exponentials!') : tiros === 2 * RONDAS_PAR ? (es() ? ' ¡Has desbloqueado las elipses!' : ' You unlocked ellipses!') : '');
+            notas.push(pts); if (window.JGP) JGP.add('parabola', pts);
+            var txt = (es() ? 'Era x = ' + fmt(P.x) + ' y has dicho ' + fmt(xu) + ': +' + pts + ' puntos. La curva: ' : 'It was x = ' + fmt(P.x) + ' and you said ' + fmt(xu) + ': +' + pts + ' points. The curve: ') + P.ec + '.';
+            var L = NIVP[nivP]; finP = false;
+            if (notas.length >= TIROS_P) {
+                var media = Math.round(notas.reduce(function (x, y) { return x + y; }, 0) / notas.length), pasa = media >= L.min;
+                txt += ' ' + (es() ? 'Media del nivel: ' + media + '. ' : 'Level average: ' + media + '. ');
+                if (pasa && nivP === NIVP.length - 1) { try { localStorage.setItem('pb-ganador', new Date().toISOString().slice(0, 10)); } catch (e) {} famaP(); var win = document.getElementById('pb-win'); if (win) { win.hidden = false; win.classList.remove('on'); void win.offsetWidth; win.classList.add('on'); } txt += es() ? '¡Te has pasado La parábola entera!' : 'You beat The parabola!'; finP = 'reset'; }
+                else if (pasa) { if (window.JGP) JGP.add('parabola', 100 * (nivP + 1)); txt += (es() ? '+' + 100 * (nivP + 1) + ' de bonus. ¡Nivel superado!' : '+' + 100 * (nivP + 1) + ' bonus. Level passed!') + (NIVP[nivP + 1].t !== L.t ? (es() ? (NIVP[nivP + 1].t === 'exp' ? ' Desbloqueas las exponenciales.' : ' Desbloqueas las elipses.') : (NIVP[nivP + 1].t === 'exp' ? ' Exponentials unlocked.' : ' Ellipses unlocked.')) : ''); finP = 'up'; }
+                else { txt += es() ? 'Necesitabas ' + L.min + '. Inténtalo otra vez.' : 'You needed ' + L.min + '. Try again.'; finP = 'retry'; }
+            }
+            var et = finP === 'reset' ? ['Volver a empezar', 'Start again'] : finP === 'up' ? ['Siguiente nivel', 'Next level'] : finP === 'retry' ? ['Repetir nivel', 'Retry level'] : ['Siguiente', 'Next'];
+            sigP.querySelector('[data-l="es"]').textContent = et[0]; sigP.querySelector('[data-l="en"]').textContent = et[1];
+            msgP.textContent = txt;
             msgP.className = 'jg-msg ' + (pts >= 80 ? 'jg-ok' : pts >= 40 ? 'jg-meh' : 'jg-ko');
-            sigP.hidden = false;
+            sigP.hidden = false; cabeceraP();
         });
-        sigP.addEventListener('click', nuevaP);
+        sigP.addEventListener('click', function () {
+            if (finP) {
+                if (finP === 'up') nivP++; else if (finP === 'reset') { nivP = 0; var w = document.getElementById('pb-win'); if (w) w.hidden = true; }
+                notas = []; finP = false;
+                try { localStorage.setItem('pb-nivel', nivP); } catch (e) {}
+            }
+            nuevaP();
+        });
+        document.querySelectorAll('[data-set-lang]').forEach(function (bt) { bt.addEventListener('click', function () { setTimeout(cabeceraP, 0); }); });
         nuevaP();
     }
 })();

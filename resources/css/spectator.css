@@ -2319,3 +2319,13 @@ html.sp-lock, html.sp-lock body { overflow: hidden; }
 .sp-food-more p a { color: #1c1c1c; }
 .sp-food-gal { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 0.4rem; margin: 0.5rem 0; }
 .sp-food-gal img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; border: 0.1rem solid #1c1c1c; }
+
+/* Juegos: bolitas de la tanda y «te faltan» (5-dic-2026) */
+.jg-tiros { display: flex; gap: 0.35rem; margin: 0.4rem 0 0.2rem; }
+.jg-tiros i { display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; border: 0.12rem dashed #1c1c1c; background: #fdfcf6; color: #1c1c1c; font-style: normal; font-size: 0.8rem; font-weight: 700; }
+.jg-tiros i.ya { border-style: solid; border-color: #8a4fa8; box-shadow: 0 0 0 0.15rem rgba(138,79,168,.25); }
+.jg-tiros i.ok { border-style: solid; background: #c4e6cc; }
+.jg-tiros i.meh { border-style: solid; background: #fde7b0; }
+.jg-tiros i.ko { border-style: solid; background: #f6c9c4; }
+.jg-falta { display: block; font-size: 0.88rem; }
+.pb-enun { display: block; margin-top: 0.4rem; }
