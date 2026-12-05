@@ -2329,3 +2329,5 @@ html.sp-lock, html.sp-lock body { overflow: hidden; }
 .jg-tiros i.ko { border-style: solid; background: #f6c9c4; }
 .jg-falta { display: block; font-size: 0.88rem; }
 .pb-enun { display: block; margin-top: 0.4rem; }
+.jg-idolo { display: inline-block; padding: 0.05rem 0.5rem; border: 0.12rem solid #1c1c1c; border-radius: 999px; background: linear-gradient(90deg, #ffd34d, #ffb347, #ff8fb1); color: #1c1c1c; font-size: 0.75em; font-weight: 800; letter-spacing: 0.04em; white-space: nowrap; animation: jgp-sube 2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .jg-idolo { animation: none; } }
