@@ -344,7 +344,16 @@
             </ul>
         </section>
         <section class="rs-panel-tc" id="mios" role="tabpanel" hidden>
-            <p class="rc-pend"><span data-l="es">Aquí irán cosas mías que me gusta enseñar cuando alguien me pregunta: vídeos de un parque de atracciones, algo chulo que haga en casa… Todavía no hay nada.</span><span data-l="en">This is where my own things will go, the ones I like to show when someone asks: videos from a theme park, something cool I make at home… Nothing here yet.</span></p>
+            <!-- 7-dic-2026: cosas suyas para enseñar. Vídeos en resources/video/ (720p, faststart), con póster y preload="none" para wifi lenta. -->
+            <figure class="mio-video">
+                <div class="mio-wrap">
+                    <video controls preload="none" playsinline poster="resources/video/shambhala-marina-2025.jpg" width="1280" height="720">
+                        <source src="resources/video/shambhala-marina-2025.mp4" type="video/mp4">
+                    </video>
+                    <span class="mio-load" hidden><span data-l="es">Cargando el vídeo…</span><span data-l="en">Loading the video…</span></span>
+                </div>
+                <figcaption><b>Shambhala · PortAventura</b> <span data-l="es">con Marina, mayo de 2025</span><span data-l="en">with Marina, May 2025</span></figcaption>
+            </figure>
         </section>
         <section class="rs-panel-tc" id="tecnicas" role="tabpanel" hidden>
             <div class="tc-intro">
@@ -1279,5 +1288,13 @@
     <script src="resources/js/freestyle.js"></script>
     <script src="resources/js/veganismo.js?v=20261127f"></script>
 <script src="resources/js/pestanas.js"></script>
+<script>
+document.querySelectorAll('.mio-video video').forEach(function(v){
+  var l=v.parentNode.querySelector('.mio-load');
+  function on(){l.hidden=false} function off(){l.hidden=true}
+  v.addEventListener('play',function(){if(v.readyState<3)on()});
+  v.addEventListener('waiting',on); v.addEventListener('playing',off); v.addEventListener('canplay',function(){if(!v.paused)off()});
+});
+</script>
 </body>
 </html>
