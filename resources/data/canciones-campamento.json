@@ -1,0 +1,80 @@
+[
+{"c":"ruta","t":"Caminando por el bosque","te":"Walking through the forest","otro":"«Madre, anoche en las trincheras»","otro_en":"also known as «Mother, last night in the trenches»",
+ "nota":"Tradicional, de la Guerra Civil: la carta de un soldado que mata sin querer a su amigo de la escuela. En ruta se canta con un «¡uau!» detrás de cada verso.",
+ "nota_en":"Traditional, from the Spanish Civil War: the letter of a soldier who unknowingly kills his school friend. On the trail a «wow!» goes after every line.",
+ "letra":[
+  ["Caminando por el bosque","entre flores vi que había","una carta ensangrentada","de cuarenta años hacía."],
+  ["Era de un paracaidista","de la octava compañía,","que a su madre le escribía","y la carta así decía."],
+  ["Madre, anoche en las trincheras,","entre el fuego y la metralla,","vi correr al enemigo:","la noche estaba cerrada."],
+  ["Apunté con mi fusil","al tiempo que disparaba;","una luz iluminó","al rostro que yo mataba."],
+  ["Era mi amigo José,","compañero de la escuela,","con quien tanto yo jugué","a soldados y a trincheras."],
+  ["Ahora el juego era verdad,","a mi amigo ya lo entierran:","madre, yo quiero morir,","ya estoy harto de esta guerra."],
+  ["Si te vuelvo a escribir,","tal vez lo haga desde el cielo,","donde encontraré a José","y jugaremos de nuevo."],
+  ["Dos claveles en el agua","no se pueden marchitar,","dos amigos que se quieren","no se pueden olvidar."],
+  ["Si mi sangre fuera tinta","y mi corazón tintero,","con la sangre de mis venas","te escribiría un «te quiero»."]
+ ],
+ "ver":2,"yt":"TBTrhHeintE",
+ "links":[["Letra e historia (Acero de Madrid)","Lyrics and story (Acero de Madrid)","https://acerodemadridpetere.wordpress.com/2017/05/14/madre-anoche-en-las-trincheras-la-guerra-y-los-campamentos/"],["Con acordes","With chords","https://chords.lacuerda.net/canciones_de_scouts/madre_anoche_en_la_trinchera.shtml"],["Otra versión, de campistas","Another version, by campers","https://www.youtube.com/watch?v=rj3CTOXhiWM"]]},
+
+{"c":"ruta","t":"Voy volando en un avión","te":"Flying along in a plane",
+ "nota":"De las picantes. Uno canta y el resto repite.","nota_en":"One of the cheeky ones. One sings, everyone repeats.",
+ "letra":[["Voy volando en un avión","y no tengo munición,","solo tengo un condón","por si surge la ocasión."]],
+ "ver":1,"pend":"Solo está esta estrofa: el resto no aparece en internet. Por completar con lo que recuerde.","pend_en":"Only this verse so far: the rest isn't online. To be completed from memory.",
+ "links":[["Buscar en YouTube","Search on YouTube","https://www.youtube.com/results?search_query=voy+volando+en+un+avi%C3%B3n+canci%C3%B3n+campamento"]]},
+
+{"c":"ruta","t":"La vida pirata","te":"The pirate life",
+ "nota":"De eco: uno canta cada verso y todos lo repiten. Mägo de Oz grabó su versión.","nota_en":"An echo song: one sings each line and everyone repeats it. Mägo de Oz recorded a version.",
+ "letra":[["¡La vida pirata, la vida mejor!","¡Sin trabajar! ¡Sin estudiar!","¡Con la botella de ron!"]],
+ "ver":1,"yt":"RsRdcMheso0","pend":"La letra entera, en el enlace.","pend_en":"Full lyrics at the link.",
+ "links":[["Letra entera","Full lyrics","https://www.letras.com/mago-de-oz/la-vida-pirata/"]]},
+
+{"c":"ruta","t":"Un elefante se balanceaba","te":"An elephant was swinging","prop":1,
+ "letra":[["Un elefante se balanceaba","sobre la tela de una araña…"]],"ver":1,
+ "nota":"De contar: cada vuelta, un elefante más.","nota_en":"A counting song: one more elephant each round.",
+ "links":[["Letra","Lyrics","https://www.google.com/search?q=letra+un+elefante+se+balanceaba"],["Escuchar","Listen","https://www.youtube.com/results?search_query=un+elefante+se+balanceaba"]]},
+
+{"c":"ruta","t":"Desde Santurce a Bilbao","te":"From Santurce to Bilbao","prop":1,
+ "letra":[["Desde Santurce a Bilbao","vengo por toda la orilla…"]],"ver":1,
+ "nota":"Popular vasca, la de la sardinera.","nota_en":"Basque folk song, about the sardine seller.",
+ "links":[["Letra","Lyrics","https://www.google.com/search?q=letra+desde+santurce+a+bilbao"],["Escuchar","Listen","https://www.youtube.com/results?search_query=desde+santurce+a+bilbao"]]},
+
+{"c":"ruta","t":"Vamos a contar mentiras","te":"Let's tell lies","prop":1,
+ "letra":[["Vamos a contar mentiras, tralará…"]],"ver":1,
+ "nota":"Popular: todo al revés.","nota_en":"Folk song: everything upside down.",
+ "links":[["Letra","Lyrics","https://www.google.com/search?q=letra+vamos+a+contar+mentiras+tralara"],["Escuchar","Listen","https://www.youtube.com/results?search_query=vamos+a+contar+mentiras+tralara"]]},
+
+{"c":"ruta","t":"Yo tenía diez perritos","te":"I had ten little dogs","prop":1,
+ "letra":[["Yo tenía diez perritos…"]],"ver":1,
+ "nota":"Popular, de cuenta atrás.","nota_en":"Folk countdown song.",
+ "links":[["Letra","Lyrics","https://www.google.com/search?q=letra+yo+tenia+diez+perritos"],["Escuchar","Listen","https://www.youtube.com/results?search_query=yo+ten%C3%ADa+diez+perritos"]]},
+
+{"c":"ruta","t":"La tía Mónica","te":"Aunt Monica","prop":1,
+ "letra":[["Yo tengo una tía, la tía Mónica…"]],"ver":1,
+ "nota":"Con gestos: cada estrofa mueve una parte del cuerpo.","nota_en":"With moves: each verse shakes another body part.",
+ "links":[["Letra","Lyrics","https://www.google.com/search?q=letra+la+tia+monica+cancion"],["Escuchar","Listen","https://www.youtube.com/results?search_query=la+t%C3%ADa+m%C3%B3nica+canci%C3%B3n"]]},
+
+{"c":"velada","t":"Auxiva","te":"Auxiva",
+ "nota":"Por identificar: no la encuentro con ese nombre.","nota_en":"Still to identify: I can't find it under that name.",
+ "pend":"¿Cómo empieza?","pend_en":"How does it start?","links":[]},
+
+{"c":"velada","t":"Soldadito marinero","te":"Little sailor soldier",
+ "nota":"De Fito y Fitipaldis (2003), de las que se cantan con guitarra al fuego.","nota_en":"By Fito y Fitipaldis (2003), a campfire guitar classic.",
+ "letra":[["Él camina despacito, que las prisas no son buenas…"]],"ver":1,
+ "pend":"La letra entera, en el enlace.","pend_en":"Full lyrics at the link.",
+ "links":[["Letra y acordes","Lyrics and chords","https://acordes.lacuerda.net/fito_y_fitipaldis/soldadito_marinero"],["Escuchar","Listen","https://www.youtube.com/results?search_query=fito+y+fitipaldis+soldadito+marinero"]]},
+
+{"c":"velada","t":"Kumbayá","te":"Kumbaya","prop":1,
+ "letra":[["Kumbayá, mi Señor, kumbayá…"]],"ver":1,
+ "nota":"Espiritual afroamericano, clásico de fuego.","nota_en":"African-American spiritual, a campfire classic.",
+ "links":[["Letra","Lyrics","https://www.google.com/search?q=letra+kumbaya+mi+se%C3%B1or"],["Escuchar","Listen","https://www.youtube.com/results?search_query=kumbaya+mi+se%C3%B1or+scout"]]},
+
+{"c":"velada","t":"Ging Gang Gooli","te":"Ging Gang Gooli","prop":1,
+ "letra":[["Ging gang gooli gooli gooli gooli watcha…"]],"ver":1,
+ "nota":"Inventada para los scouts, sin significado; se canta a dos voces.","nota_en":"Made up for the Scouts, meaningless words; sung in two parts.",
+ "links":[["Letra","Lyrics","https://www.google.com/search?q=ging+gang+gooli+lyrics"],["Escuchar","Listen","https://www.youtube.com/results?search_query=ging+gang+gooli+scouts"]]},
+
+{"c":"velada","t":"Canción del adiós","te":"Farewell song","prop":1,
+ "letra":[["¿Por qué perder las esperanzas","de volverse a ver?…"]],"ver":1,
+ "nota":"Con la música de Auld Lang Syne, en corro y de las manos, para cerrar.","nota_en":"To the tune of Auld Lang Syne, in a circle holding hands, to close.",
+ "links":[["Letra","Lyrics","https://www.google.com/search?q=letra+cancion+del+adios+scout"],["Escuchar","Listen","https://www.youtube.com/watch?v=JiilM2ZtMJo"]]}
+]
