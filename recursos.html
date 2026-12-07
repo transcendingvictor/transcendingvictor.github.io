@@ -1295,9 +1295,10 @@ document.querySelectorAll('.mio-video video').forEach(function(v){
   v.addEventListener('play',function(){if(v.readyState<3)on()});
   v.addEventListener('waiting',on); v.addEventListener('playing',off); v.addEventListener('canplay',function(){if(!v.paused)off()});
 });
-function mioPausa(){document.querySelectorAll('.mio-video video').forEach(function(v){if(!v.paused)v.pause()})}
-document.addEventListener('click',function(e){if(e.target.closest('[role=tab]'))mioPausa()});
-document.addEventListener('visibilitychange',function(){if(document.hidden)mioPausa()});
+function mioPausa(){document.querySelectorAll('.mio-video video').forEach(function(v){if(!v.paused){v.pause();v._mioSigue=true}})}
+function mioSigue(){document.querySelectorAll('.mio-video video').forEach(function(v){if(v._mioSigue&&!v.closest('[hidden]')){v._mioSigue=false;v.play().catch(function(){})}})}
+document.addEventListener('click',function(e){if(e.target.closest('[role=tab]')){mioPausa();setTimeout(mioSigue,0)}});
+document.addEventListener('visibilitychange',function(){if(document.hidden)mioPausa();else mioSigue()});
 </script>
 </body>
 </html>
