@@ -2333,3 +2333,9 @@ html.sp-lock, html.sp-lock body { overflow: hidden; }
 .jg-idolo-t { display: none; margin-left: 0.25rem; padding: 0.05rem 0.4rem; border-radius: 999px; background: #ffe7a3; color: #6b4a00; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.05em; white-space: nowrap; vertical-align: 0.1em; }
 .jg-idolo.on .jg-idolo-t { display: inline-block; animation: jgp-sube 0.5s ease; }
 @media (prefers-reduced-motion: reduce) { .jg-idolo.on .jg-idolo-t { animation: none; } }
+
+.sp-wd-panel .sp-wd-songs { margin-top: 0.4rem; }
+.sp-wd-panel .sp-wd-songs .sp-wd-songs-t { margin: 0 0 0.3rem; font-weight: 600; letter-spacing: 0.02em; }
+.sp-wd-panel .sp-wd-songs ul { margin: 0; padding-left: 1.1rem; }
+.sp-wd-panel .sp-wd-songs li { margin: 0 0 0.3rem; line-height: 1.45; }
+.sp-wd-panel .sp-wd-songs mark { background: #efe6ff; color: inherit; font-weight: 700; padding: 0 0.12em; border-radius: 3px; }
