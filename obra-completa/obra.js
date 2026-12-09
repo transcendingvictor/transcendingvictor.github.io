@@ -18,9 +18,9 @@ const Obra = (() => {
   const TEXTOS = {
     es: {
       titulo: "Obra completa", volver: "← Obra completa",
-      entradilla: "Poemas desde 2016, ordenados por fecha.",  leyCs: "del blog", leyMb: "del blog", leyIg: "cancioncillas que subí a Instagram", leyBor: "borradores que guardé en los blogs y nunca publiqué", leyLib: "mis libretas de papel, con la foto de la página (si aún falta, lo pone)", leyYs: "«Yo Solita», mi chat de WhatsApp conmigo misma", leyRev: "revisado por mí; el círculo vacío, todavía sin revisar", leyDed: "código de dedicatoria: una pista de a quién va, no necesariamente un nombre",
+      entradilla: "Poemas desde 2016, ordenados por fecha.",  leyCs: "del blog", leyMb: "del blog", leyIg: "cancioncillas que vienen de Instagram; las subidas como reel, en el filtro Reels", leyBor: "borradores que guardé en los blogs y nunca publiqué", leyLib: "mis libretas de papel, con la foto de la página (si aún falta, lo pone)", leyYs: "«Yo Solita», mi chat de WhatsApp conmigo misma", leyRev: "revisado por mí; el círculo vacío, todavía sin revisar", leyDed: "código de dedicatoria: una pista de a quién va, no necesariamente un nombre",
       buscar: "Buscar un título o un verso…", todo: "Todo", poemas: "Ciencias sociales", banales: "Mentiras banales",
-      cualquier: "Cualquier tema", chips: { poema: "Poemas", cancioncilla: "Cancioncillas", tema: "Temas", cs: "Ciencias sociales", banales: "Mentiras banales", instagram: "Instagram", inedito: "Inéditos", borradores: "Borradores", libreta: "Libreta", yosolita: "Yo Solita", recuerdo: "Recuerdos", si: "♥ Tus me gusta", temas: "Temas", limpiar: "Quitar filtros", es: "En español", en: "En inglés" }, vacio: "Nada por aquí.", cuenta: n => n === 1 ? "1 pieza" : `${n} piezas`, dedicada: "Dedicada a…", banalesMeta: "mentiras banales · ", comentado: " · comentado", revisado: "Revisado por mí", sinRevisar: "Sin revisar",
+      cualquier: "Cualquier tema", chips: { poema: "Poemas", cancioncilla: "Cancioncillas", tema: "Temas", cs: "Ciencias sociales", banales: "Mentiras banales", instagram: "Instagram", reel: "Reels", inedito: "Inéditos", borradores: "Borradores", libreta: "Libreta", yosolita: "Yo Solita", recuerdo: "Recuerdos", si: "♥ Tus me gusta", temas: "Temas", limpiar: "Quitar filtros", es: "En español", en: "En inglés" }, vacio: "Nada por aquí.", cuenta: n => n === 1 ? "1 pieza" : `${n} piezas`, dedicada: "Dedicada a…", banalesMeta: "mentiras banales · ", comentado: " · comentado", revisado: "Revisado por mí", sinRevisar: "Sin revisar",
       noEncuentro: "No encuentro esa pieza.", publicado: f => ` · publicado el ${f}`, escrito: f => `Escrito hacia el ${f}`, escritoAprox: (parte, m, a) => `Escrito hacia ${["principios", "mediados", "finales"][parte]} de ${m} de ${a}`, primero: "Mi primer poema publicado", escritoAntes: f => `Escrito antes de ${f}`, escritoHacia: f => `Escrito hacia ${f}`, escuchar: "▶ Escucharla", tema: "Temas", reel: "▶ Verla en Instagram", cancioncilla: "Cancioncilla",
       leyRec: "historias de Instagram que no subí como reel", verReels: "▶ Ver los reels", verConLetra: "▶ Verla con la letra", verReel: "Ver el reel", soloReels: "Solo reels", conLetra: "Con letra", cerrar: "Cerrar", megusta: "Me gusta", abrirPieza: "Abrir la pieza", sonido: "Activar el sonido", anterior: "Anterior", siguiente: "Siguiente",
       historia: "Historia", elOriginal: "El original", fotoOriginal: "Foto del original", comentarioForma: "Comentario de la forma", quitarColores: "Quitar colores", ponerColores: "Poner colores", imagen: "Imagen del poema", explicacion: "Explicación", temas: "Temas", figuras: "Figuras", personas: "Personas verbales", valoracion: "Mi valoración", anteriores: n => `Valoraciones anteriores (${n})`,
@@ -33,9 +33,9 @@ const Obra = (() => {
     },
     en: {
       titulo: "Complete works", volver: "← Complete works",
-      entradilla: "Poems since 2016, in date order, mostly in Spanish.",  leyCs: "from the blog", leyMb: "from the blog", leyIg: "little songs I posted on Instagram", leyBor: "drafts I saved on the blogs and never published", leyLib: "my paper notebooks, with a photo of the page (it says so if still missing)", leyYs: "«Yo Solita», my WhatsApp chat with myself", leyRev: "reviewed by me; the empty circle, not reviewed yet", leyDed: "dedication code: a clue to who it is for, not necessarily a name",
+      entradilla: "Poems since 2016, in date order, mostly in Spanish.",  leyCs: "from the blog", leyMb: "from the blog", leyIg: "little songs from Instagram; those posted as reels, under the Reels filter", leyBor: "drafts I saved on the blogs and never published", leyLib: "my paper notebooks, with a photo of the page (it says so if still missing)", leyYs: "«Yo Solita», my WhatsApp chat with myself", leyRev: "reviewed by me; the empty circle, not reviewed yet", leyDed: "dedication code: a clue to who it is for, not necessarily a name",
       buscar: "Search a title or a line…", todo: "All", poemas: "Ciencias sociales", banales: "Mentiras banales",
-      cualquier: "Any theme", chips: { poema: "Poems", cancioncilla: "Little songs", tema: "Raps and songs", cs: "Ciencias sociales", banales: "Mentiras banales", instagram: "Instagram", inedito: "Unpublished", borradores: "Drafts", libreta: "Notebook", yosolita: "Yo Solita", recuerdo: "Memories", si: "♥ Your likes", temas: "Themes", limpiar: "Clear filters", es: "In Spanish", en: "In English" }, vacio: "Nothing here.", cuenta: n => n === 1 ? "1 piece" : `${n} pieces`, dedicada: "Dedicated to…", banalesMeta: "mentiras banales · ", comentado: " · annotated", revisado: "Reviewed by me", sinRevisar: "Not reviewed yet",
+      cualquier: "Any theme", chips: { poema: "Poems", cancioncilla: "Little songs", tema: "Raps and songs", cs: "Ciencias sociales", banales: "Mentiras banales", instagram: "Instagram", reel: "Reels", inedito: "Unpublished", borradores: "Drafts", libreta: "Notebook", yosolita: "Yo Solita", recuerdo: "Memories", si: "♥ Your likes", temas: "Themes", limpiar: "Clear filters", es: "In Spanish", en: "In English" }, vacio: "Nothing here.", cuenta: n => n === 1 ? "1 piece" : `${n} pieces`, dedicada: "Dedicated to…", banalesMeta: "mentiras banales · ", comentado: " · annotated", revisado: "Reviewed by me", sinRevisar: "Not reviewed yet",
       noEncuentro: "I can't find that piece.", publicado: f => ` · published ${f}`, escrito: f => `Written around ${f}`, escritoAprox: (parte, m, a) => `Written around ${["early", "mid", "late"][parte]} ${m} ${a}`, primero: "My first published poem", escritoAntes: f => `Written before ${f}`, escritoHacia: f => `Written around ${f}`, escuchar: "▶ Listen", tema: "Raps and songs", reel: "▶ Watch it on Instagram", cancioncilla: "Little song",
       leyRec: "Instagram stories I never posted as reels", verReels: "▶ Watch the reels", verConLetra: "▶ Watch it with the lyrics", verReel: "Watch the reel", soloReels: "Reels only", conLetra: "With lyrics", cerrar: "Close", megusta: "Like", abrirPieza: "Open the piece", sonido: "Turn sound on", anterior: "Previous", siguiente: "Next",
       historia: "Story", elOriginal: "The original", fotoOriginal: "Photo of the original", comentarioForma: "Commentary on the form", quitarColores: "Remove colours", ponerColores: "Show colours", imagen: "Image of the poem", explicacion: "Explanation", temas: "Themes", figuras: "Figures", personas: "Verb persons", valoracion: "My rating", anteriores: n => `Earlier ratings (${n})`,
@@ -295,14 +295,14 @@ const Obra = (() => {
     caja.before(cuenta);
     cargar().then(piezas => {
       // Filtros de pulsar: dentro de una fila se suman (o), entre filas se cruzan (y); sin nada marcado, todo
-      const origen = p => p.recuerdo ? "recuerdo" : p.fuente === "Instagram" ? "instagram" : /mentiras banales/i.test(p.fuente) ? "banales" : /borrador/i.test(p.fuente) ? "borradores" : /libreta/i.test(p.fuente) ? "libreta" : /yo solita/i.test(p.fuente) ? "yosolita" : /in[eé]dito/i.test(p.fuente) ? "inedito" : "cs";
+      const origen = p => p.recuerdo ? "recuerdo" : p.reel && p.reel.estado === "subida" ? "reel" : p.fuente === "Instagram" ? "instagram" : /mentiras banales/i.test(p.fuente) ? "banales" : /borrador/i.test(p.fuente) ? "borradores" : /libreta/i.test(p.fuente) ? "libreta" : /yo solita/i.test(p.fuente) ? "yosolita" : /in[eé]dito/i.test(p.fuente) ? "inedito" : "cs";
       const tipo = p => p.formato === "cancioncilla" || p.formato === "tema" ? p.formato : "poema";
       const anioDe = p => fecha(p).slice(0, 4);
       const FILAS = [
         { k: "anio", f: anioDe, vals: () => [...new Set(piezas.map(anioDe))].sort(), nombre: v => v },
         { k: "tipo", f: tipo, vals: () => ["poema", "cancioncilla", "tema"], nombre: v => T("chips")[v] },
         { k: "idioma", f: p => (p.idioma || "es").split("+"), vals: () => ["es", "en"].filter(v => piezas.some(p => (p.idioma || "es").split("+").includes(v))), nombre: v => T("chips")[v] },
-        { k: "origen", f: origen, vals: () => ["cs", "banales", "instagram", "borradores", "libreta", "yosolita", "recuerdo"].filter(v => piezas.some(p => origen(p) === v)), nombre: v => T("chips")[v] },
+        { k: "origen", f: origen, vals: () => ["cs", "banales", "reel", "borradores", "libreta", "yosolita", "recuerdo"].filter(v => piezas.some(p => origen(p) === v)), nombre: v => T("chips")[v] },
         // «Tus me gusta»: solo sale si este navegador ha marcado alguno
         { k: "gusta", f: p => megusta.tiene(p.codigo) ? "si" : "no", vals: () => megusta.lista().length ? ["si"] : [], nombre: v => T("chips")[v] },
       ];
@@ -341,8 +341,8 @@ const Obra = (() => {
         }
         const lista = piezas.filter(p => encaja(p, q, null));
         cuenta.textContent = T("cuenta")(lista.length);
-        // Con el filtro Instagram o Recuerdos, las piezas con reel enseñan su vídeo y se abren en el visor
-        const conVideo = sel.origen.has("instagram") || sel.origen.has("recuerdo");
+        // Con el filtro Reels o Recuerdos, las piezas con reel enseñan su vídeo y se abren en el visor
+        const conVideo = sel.origen.has("reel") || sel.origen.has("recuerdo");
         const feed = lista.filter(p => p.reel);
         if (conVideo && feed.length) {
           const bt = el("button", { type: "button", class: "chip ver-reels" }, T("verReels"), el("span", { class: "n" }, String(feed.length)));
@@ -384,7 +384,7 @@ const Obra = (() => {
           if (megusta.tiene(p.codigo)) b.append(el("span", { class: "gustada", "aria-label": T("megusta") }, "♥"));
           // Etiquetas: el blog de donde viene y, si la tiene, la dedicatoria con su código
           const etiquetas = el("span", { class: "etiquetas" },
-            el("span", { class: "tipo t-" + origen(p) }, { banales: "mentiras banales", inedito: "inédito", cs: "ciencias sociales", instagram: "instagram", borradores: "borradores", libreta: /^«Libreta»/.test(p.fuente) ? "«libreta»" : "libreta", yosolita: "yo solita", recuerdo: "recuerdo" }[origen(p)]));
+            el("span", { class: "tipo t-" + (origen(p) === "reel" ? "instagram" : origen(p)) }, { banales: "mentiras banales", inedito: "inédito", cs: "ciencias sociales", instagram: "instagram", borradores: "borradores", libreta: /^«Libreta»/.test(p.fuente) ? "«libreta»" : "libreta", yosolita: "yo solita", recuerdo: "recuerdo", reel: "instagram" }[origen(p)]));
           if (p.dedicatoria_pista) etiquetas.append(el("span", { class: "dedica", title: T("dedicada") }, "✉ " + p.dedicatoria_pista));
           b.append(etiquetas);
           b.style.setProperty("--color", COLORES[k++ % COLORES.length]);
@@ -402,7 +402,7 @@ const Obra = (() => {
       if (grupo !== null) {
         const feed = piezas.filter(p => p.reel && !!p.recuerdo === grupo);
         if (feed.length) {
-          sel.origen.add(grupo ? "recuerdo" : "instagram");
+          sel.origen.add(grupo ? "recuerdo" : "reel");
           pintar();
           visor(feed, pieza ? feed.indexOf(pieza) : 0, { empujar: false, alCerrar: pintar });
         }

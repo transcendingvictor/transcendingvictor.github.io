@@ -433,3 +433,7 @@ body.con-visor { overflow: hidden; }
   .visor.solo .reel-acciones { right: 0.6rem; bottom: 8rem; }
   .visor.solo .reel-col { width: 100%; }
 }
+
+/* Filtro Reels (las cancioncillas subidas como reel): mismos colores que Instagram */
+.chip.c-reel:not(.on) { background: #f8dbe6; }
+.chip.on.c-reel { background: #8a4fa8; border-color: #8a4fa8; }
