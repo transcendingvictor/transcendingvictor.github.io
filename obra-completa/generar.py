@@ -242,6 +242,19 @@ def sin_autoria(x):
 
 
 piezas = [sin_autoria(p) for p in piezas]
+# Reels de las cancioncillas (los escribe «Edición de vídeo/Instagram/para-subir/reels_a_web.py»):
+# vídeo, póster, duración y el segundo en que empieza cada verso, para el visor de reels.
+# «recuerdo» = pieza que se enseña aparte, como recuerdo (no como obra publicada): «recuerdo: …» en la
+# cabecera de la ficha, o las historias de Instagram que no subí como reel (estado «historia»).
+ruta_reels = os.path.join(HERE, "datos", "reels.json")
+reels = json.load(open(ruta_reels, encoding="utf-8")) if os.path.exists(ruta_reels) else {}
+for p in piezas:
+    r = reels.get(p["codigo"])
+    p["reel"] = {k: v for k, v in r.items() if not k.startswith("_")} if r else None
+    ruta = os.path.join(HERE, "anotaciones", p["codigo"] + ".md")
+    cab = re.search(r"^---\n(.*?)^---", open(ruta, encoding="utf-8").read(), flags=re.S | re.M) if os.path.exists(ruta) else None
+    m = re.search(r"^recuerdo:\s*(.+)$", cab.group(1), flags=re.M) if cab else None
+    p["recuerdo"] = m.group(1).strip() if m else ("historia" if r and r["estado"] == "historia" else "")
 # El primer poema publicado lleva su marca
 primero = min((p for p in piezas if p["formato"] == "poema" and p["fecha_publicacion"]), key=lambda p: p["fecha_publicacion"])
 for p in piezas:
