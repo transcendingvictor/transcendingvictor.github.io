@@ -8302,7 +8302,213 @@
     }
    },
    "escalonados": [],
-   "personas": null
+   "personas": null,
+   "internas": [
+    {
+     "v": 8,
+     "rima": "c",
+     "palabras": [
+      "grifo"
+     ]
+    },
+    {
+     "v": 11,
+     "rima": "b",
+     "palabras": [
+      "estanco"
+     ]
+    },
+    {
+     "v": 12,
+     "rima": "a",
+     "palabras": [
+      "quiere",
+      "cerve",
+      "tiene"
+     ]
+    },
+    {
+     "v": 13,
+     "rima": "aa",
+     "palabras": [
+      "mamarla"
+     ]
+    },
+    {
+     "v": 14,
+     "rima": "aa",
+     "palabras": [
+      "mama",
+      "amarla"
+     ]
+    },
+    {
+     "v": 15,
+     "rima": "ii",
+     "palabras": [
+      "bikini",
+      "keli"
+     ]
+    },
+    {
+     "v": 17,
+     "rima": "f",
+     "palabras": [
+      "pidiendo"
+     ]
+    },
+    {
+     "v": 18,
+     "rima": "f",
+     "palabras": [
+      "Quemo"
+     ]
+    },
+    {
+     "v": 22,
+     "rima": "b",
+     "palabras": [
+      "barrio",
+      "jolgorio"
+     ]
+    },
+    {
+     "v": 24,
+     "rima": "o",
+     "palabras": [
+      "amor",
+      "marrón"
+     ]
+    },
+    {
+     "v": 27,
+     "rima": "g",
+     "palabras": [
+      "Preguntas"
+     ]
+    },
+    {
+     "v": 30,
+     "rima": "b",
+     "palabras": [
+      "Universitarios"
+     ]
+    },
+    {
+     "v": 31,
+     "rima": "f",
+     "palabras": [
+      "converso",
+      "versos"
+     ]
+    },
+    {
+     "v": 32,
+     "rima": "io",
+     "palabras": [
+      "necio",
+      "vicios"
+     ]
+    },
+    {
+     "v": 32,
+     "rima": "c",
+     "palabras": [
+      "vacío"
+     ]
+    },
+    {
+     "v": 35,
+     "rima": "f",
+     "palabras": [
+      "pueblo",
+      "hueco"
+     ]
+    },
+    {
+     "v": 38,
+     "rima": "ii",
+     "palabras": [
+      "frisbee"
+     ]
+    },
+    {
+     "v": 39,
+     "rima": "ii",
+     "palabras": [
+      "ready"
+     ]
+    },
+    {
+     "v": 40,
+     "rima": "ing",
+     "palabras": [
+      "gaslighting"
+     ]
+    },
+    {
+     "v": 41,
+     "rima": "ing",
+     "palabras": [
+      "ghosting"
+     ]
+    },
+    {
+     "v": 42,
+     "rima": "b",
+     "palabras": [
+      "cuatro",
+      "factos"
+     ]
+    },
+    {
+     "v": 44,
+     "rima": "a",
+     "palabras": [
+      "fuerte",
+      "siempre",
+      "viernes"
+     ]
+    },
+    {
+     "v": 46,
+     "rima": "f",
+     "palabras": [
+      "queriendo"
+     ]
+    },
+    {
+     "v": 47,
+     "rima": "f",
+     "palabras": [
+      "viviendo",
+      "momento"
+     ]
+    },
+    {
+     "v": 52,
+     "rima": "aa",
+     "palabras": [
+      "resacas",
+      "cada"
+     ]
+    },
+    {
+     "v": 52,
+     "rima": "e",
+     "palabras": [
+      "día"
+     ]
+    },
+    {
+     "v": 53,
+     "rima": "e",
+     "palabras": [
+      "iba",
+      "vida"
+     ]
+    }
+   ]
   },
   "fecha_publicacion": "2026-12-11",
   "fecha_escritura": "",
@@ -8358,15 +8564,38 @@
    {
     "capa": "forma",
     "autor": "victor",
-    "texto": "La polisemia de «fuente», entre agua e información, genera una contradicción. Los dos versos guardan el mismo orden: «Si es verdad eso que dicen» (información), «de que funciona la fuente» (agua); «Mis fuentes se contradicen» (información), «y mi oasis no aparece» (agua).",
+    "texto": "La polisemia de «fuente», entre agua e información, genera una contradicción.",
+    "dibujo": [
+     {
+      "fila": [
+       {
+        "t": "Si es verdad eso que dicen",
+        "tipo": "información"
+       },
+       {
+        "t": "de que funciona la *fuente*",
+        "tipo": "agua"
+       }
+      ]
+     },
+     {
+      "cruce": "fuente ↔ fuentes"
+     },
+     {
+      "fila": [
+       {
+        "t": "Mis *fuentes* se contradicen",
+        "tipo": "información"
+       },
+       {
+        "t": "y mi oasis no aparece",
+        "tipo": "agua"
+       }
+      ]
+     }
+    ],
     "desde": 3,
     "hasta": 4
-   },
-   {
-    "capa": "forma",
-    "autor": "victor",
-    "texto": "í-o · í-o",
-    "fragmento": "la del grifo y la del frigo"
    },
    {
     "capa": "forma",
@@ -8375,46 +8604,16 @@
     "fragmento": "me estanco si me chapan el estanco"
    },
    {
-    "capa": "forma",
-    "autor": "victor",
-    "texto": "é-e · é-e · é-e",
-    "fragmento": "quiere una cerve, no tiene"
-   },
-   {
     "capa": "sentido",
     "autor": "victor",
     "texto": "Es decir, nadie.",
     "fragmento": "va a estudiar quien yo te diga"
    },
    {
-    "capa": "forma",
-    "autor": "victor",
-    "texto": "Casi los mismos sonidos, dos frases distintas.",
-    "fragmento": "A mamarla"
-   },
-   {
-    "capa": "forma",
-    "autor": "victor",
-    "texto": "Casi los mismos sonidos, dos frases distintas.",
-    "fragmento": "A la mama, amarla"
-   },
-   {
-    "capa": "forma",
-    "autor": "victor",
-    "texto": "í-i · é-i",
-    "fragmento": "bikini, que esta noche se prende en mi keli"
-   },
-   {
     "capa": "sentido",
     "autor": "victor",
     "texto": "Mi casa.",
     "fragmento": "keli"
-   },
-   {
-    "capa": "forma",
-    "autor": "victor",
-    "texto": "é-o · é-o",
-    "fragmento": "Quemo, hielo"
    },
    {
     "capa": "sentido",
@@ -8429,12 +8628,6 @@
     "fragmento": "veraneo"
    },
    {
-    "capa": "forma",
-    "autor": "victor",
-    "texto": "á-io · ó-io · á-io",
-    "fragmento": "barrio, jolgorio diario"
-   },
-   {
     "capa": "sentido",
     "autor": "victor",
     "texto": "Cada día es una fiesta.",
@@ -8447,18 +8640,6 @@
     "fragmento": "A un E3 del centro"
    },
    {
-    "capa": "forma",
-    "autor": "victor",
-    "texto": "ó · ó",
-    "fragmento": "amor, no me meto en un marrón"
-   },
-   {
-    "capa": "forma",
-    "autor": "victor",
-    "texto": "ú-a · ú-a",
-    "fragmento": "Preguntas por estrellas, aquí tienes la segunda"
-   },
-   {
     "capa": "sentido",
     "autor": "victor",
     "texto": "La segunda estrella de España: el Mundial de 2026.",
@@ -8467,20 +8648,8 @@
    {
     "capa": "forma",
     "autor": "victor",
-    "texto": "á-io · á-io",
-    "fragmento": "Universitarios en el vecindario"
-   },
-   {
-    "capa": "forma",
-    "autor": "victor",
     "texto": "Converso, con versos, como: siempre jugando con el significado.",
     "fragmento": "Yo converso con mis versos"
-   },
-   {
-    "capa": "forma",
-    "autor": "victor",
-    "texto": "é-o · é-o",
-    "fragmento": "converso con mis versos"
    },
    {
     "capa": "sentido",
@@ -8496,12 +8665,6 @@
     "hasta": 32
    },
    {
-    "capa": "forma",
-    "autor": "victor",
-    "texto": "é-io · í-o · í-io · í-o",
-    "fragmento": "necio y vacío por mis vicios y mis líos"
-   },
-   {
     "capa": "sentido",
     "autor": "victor",
     "texto": "Como los de Jesús.",
@@ -8510,20 +8673,8 @@
    {
     "capa": "forma",
     "autor": "victor",
-    "texto": "ué-o · ué-o",
-    "fragmento": "pueblo, pero no hay hueco"
-   },
-   {
-    "capa": "forma",
-    "autor": "victor",
     "texto": "Cambia el flow.",
     "fragmento": "Tardes de altavoz"
-   },
-   {
-    "capa": "forma",
-    "autor": "victor",
-    "texto": "í · í, con «ready».",
-    "fragmento": "frisbee"
    },
    {
     "capa": "sentido",
@@ -8540,20 +8691,8 @@
    {
     "capa": "forma",
     "autor": "victor",
-    "texto": "-ing · -ing, con «ghosting».",
-    "fragmento": "gaslighting"
-   },
-   {
-    "capa": "forma",
-    "autor": "victor",
     "texto": "Lo tenemos en español, pero todo el mundo lo dice en inglés.",
     "fragmento": "luz de gas"
-   },
-   {
-    "capa": "forma",
-    "autor": "victor",
-    "texto": "á-o · á-o · á, dos veces.",
-    "fragmento": "cuatro factos real, tú oyes «cuatro factorial»"
    },
    {
     "capa": "forma",
@@ -8568,22 +8707,10 @@
     "fragmento": "Pisas fuerte"
    },
    {
-    "capa": "forma",
-    "autor": "victor",
-    "texto": "é-e · é-e",
-    "fragmento": "siempre, en este mes 20 viernes"
-   },
-   {
     "capa": "sentido",
     "autor": "victor",
     "texto": "Si tengo 20 viernes, ¿cuántos findes tendré?",
     "fragmento": "20 viernes"
-   },
-   {
-    "capa": "forma",
-    "autor": "victor",
-    "texto": "ié-o · ié-o",
-    "fragmento": "Sin querer o queriendo, me da un síncope riendo"
    },
    {
     "capa": "sentido",
@@ -8606,12 +8733,6 @@
    {
     "capa": "forma",
     "autor": "victor",
-    "texto": "é-o · é-o",
-    "fragmento": "viviendo este momento"
-   },
-   {
-    "capa": "forma",
-    "autor": "victor",
     "texto": "Pillar es entender y es agarrar; y lo que pillo, no lo dejo de soltar.",
     "fragmento": "cuando las pillo"
    },
@@ -8627,18 +8748,6 @@
     "autor": "victor",
     "texto": "Adonde se va de vacas la gente de Madrid.",
     "fragmento": "Gandía"
-   },
-   {
-    "capa": "forma",
-    "autor": "victor",
-    "texto": "á-a · á-a · í-a",
-    "fragmento": "resacas cada día"
-   },
-   {
-    "capa": "forma",
-    "autor": "victor",
-    "texto": "í-a · í-a",
-    "fragmento": "E iba buscando esta vida"
    },
    {
     "capa": "forma",
@@ -8749,15 +8858,38 @@
     {
      "capa": "forma",
      "autor": "victor",
-     "texto": "The polysemy of «fuente», between water and information, creates a contradiction. Both lines keep the same order: \"If what they say is true\" (information), \"that the fountain works\" (water); \"My sources contradict each other\" (information), \"and my oasis doesn't appear\" (water).",
+     "texto": "The polysemy of «fuente», between water and information, creates a contradiction.",
+     "dibujo": [
+      {
+       "fila": [
+        {
+         "t": "If it's true what they say",
+         "tipo": "information"
+        },
+        {
+         "t": "that the *fountain* is working",
+         "tipo": "water"
+        }
+       ]
+      },
+      {
+       "cruce": "fuente ↔ fuentes"
+      },
+      {
+       "fila": [
+        {
+         "t": "My *sources* contradict each other",
+         "tipo": "information"
+        },
+        {
+         "t": "and my oasis doesn't appear",
+         "tipo": "water"
+        }
+       ]
+      }
+     ],
      "desde": 3,
      "hasta": 4
-    },
-    {
-     "capa": "forma",
-     "autor": "victor",
-     "texto": "í-o · í-o",
-     "fragmento": "la del grifo y la del frigo"
     },
     {
      "capa": "forma",
@@ -8766,46 +8898,16 @@
      "fragmento": "me estanco si me chapan el estanco"
     },
     {
-     "capa": "forma",
-     "autor": "victor",
-     "texto": "é-e · é-e · é-e",
-     "fragmento": "quiere una cerve, no tiene"
-    },
-    {
      "capa": "sentido",
      "autor": "victor",
      "texto": "Which means nobody.",
      "fragmento": "va a estudiar quien yo te diga"
     },
     {
-     "capa": "forma",
-     "autor": "victor",
-     "texto": "Almost the same sounds, two different sentences.",
-     "fragmento": "A mamarla"
-    },
-    {
-     "capa": "forma",
-     "autor": "victor",
-     "texto": "Almost the same sounds, two different sentences.",
-     "fragmento": "A la mama, amarla"
-    },
-    {
-     "capa": "forma",
-     "autor": "victor",
-     "texto": "í-i · é-i",
-     "fragmento": "bikini, que esta noche se prende en mi keli"
-    },
-    {
      "capa": "sentido",
      "autor": "victor",
      "texto": "My place.",
      "fragmento": "keli"
-    },
-    {
-     "capa": "forma",
-     "autor": "victor",
-     "texto": "é-o · é-o",
-     "fragmento": "Quemo, hielo"
     },
     {
      "capa": "sentido",
@@ -8820,12 +8922,6 @@
      "fragmento": "veraneo"
     },
     {
-     "capa": "forma",
-     "autor": "victor",
-     "texto": "á-io · ó-io · á-io",
-     "fragmento": "barrio, jolgorio diario"
-    },
-    {
      "capa": "sentido",
      "autor": "victor",
      "texto": "Every day is a party.",
@@ -8838,18 +8934,6 @@
      "fragmento": "A un E3 del centro"
     },
     {
-     "capa": "forma",
-     "autor": "victor",
-     "texto": "ó · ó",
-     "fragmento": "amor, no me meto en un marrón"
-    },
-    {
-     "capa": "forma",
-     "autor": "victor",
-     "texto": "ú-a · ú-a",
-     "fragmento": "Preguntas por estrellas, aquí tienes la segunda"
-    },
-    {
      "capa": "sentido",
      "autor": "victor",
      "texto": "Spain's second star: the 2026 World Cup.",
@@ -8858,20 +8942,8 @@
     {
      "capa": "forma",
      "autor": "victor",
-     "texto": "á-io · á-io",
-     "fragmento": "Universitarios en el vecindario"
-    },
-    {
-     "capa": "forma",
-     "autor": "victor",
      "texto": "Converso, con versos, como (I eat): always playing with the meaning.",
      "fragmento": "Yo converso con mis versos"
-    },
-    {
-     "capa": "forma",
-     "autor": "victor",
-     "texto": "é-o · é-o",
-     "fragmento": "converso con mis versos"
     },
     {
      "capa": "sentido",
@@ -8887,12 +8959,6 @@
      "hasta": 32
     },
     {
-     "capa": "forma",
-     "autor": "victor",
-     "texto": "é-io · í-o · í-io · í-o",
-     "fragmento": "necio y vacío por mis vicios y mis líos"
-    },
-    {
      "capa": "sentido",
      "autor": "victor",
      "texto": "Like Jesus's.",
@@ -8901,20 +8967,8 @@
     {
      "capa": "forma",
      "autor": "victor",
-     "texto": "ué-o · ué-o",
-     "fragmento": "pueblo, pero no hay hueco"
-    },
-    {
-     "capa": "forma",
-     "autor": "victor",
      "texto": "The flow changes.",
      "fragmento": "Tardes de altavoz"
-    },
-    {
-     "capa": "forma",
-     "autor": "victor",
-     "texto": "í · í, with «ready».",
-     "fragmento": "frisbee"
     },
     {
      "capa": "sentido",
@@ -8931,20 +8985,8 @@
     {
      "capa": "forma",
      "autor": "victor",
-     "texto": "-ing · -ing, with «ghosting».",
-     "fragmento": "gaslighting"
-    },
-    {
-     "capa": "forma",
-     "autor": "victor",
      "texto": "We have the word in Spanish, but everyone says it in English.",
      "fragmento": "luz de gas"
-    },
-    {
-     "capa": "forma",
-     "autor": "victor",
-     "texto": "á-o · á-o · á, twice.",
-     "fragmento": "cuatro factos real, tú oyes «cuatro factorial»"
     },
     {
      "capa": "forma",
@@ -8959,22 +9001,10 @@
      "fragmento": "Pisas fuerte"
     },
     {
-     "capa": "forma",
-     "autor": "victor",
-     "texto": "é-e · é-e",
-     "fragmento": "siempre, en este mes 20 viernes"
-    },
-    {
      "capa": "sentido",
      "autor": "victor",
      "texto": "If I have 20 viernes, how many weekends shall I have?",
      "fragmento": "20 viernes"
-    },
-    {
-     "capa": "forma",
-     "autor": "victor",
-     "texto": "ié-o · ié-o",
-     "fragmento": "Sin querer o queriendo, me da un síncope riendo"
     },
     {
      "capa": "sentido",
@@ -8997,12 +9027,6 @@
     {
      "capa": "forma",
      "autor": "victor",
-     "texto": "é-o · é-o",
-     "fragmento": "viviendo este momento"
-    },
-    {
-     "capa": "forma",
-     "autor": "victor",
      "texto": "«Pillar» is to get and to grab; what I get, I keep letting go.",
      "fragmento": "cuando las pillo"
     },
@@ -9018,18 +9042,6 @@
      "autor": "victor",
      "texto": "Where people from Madrid go on «vacas», their holidays.",
      "fragmento": "Gandía"
-    },
-    {
-     "capa": "forma",
-     "autor": "victor",
-     "texto": "á-a · á-a · í-a",
-     "fragmento": "resacas cada día"
-    },
-    {
-     "capa": "forma",
-     "autor": "victor",
-     "texto": "í-a · í-a",
-     "fragmento": "E iba buscando esta vida"
     },
     {
      "capa": "sentido",

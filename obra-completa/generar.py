@@ -46,6 +46,12 @@ def notas_por_verso(texto, autor):
             continue
         capa = (m[5] or "sentido").lower()
         n = dict(capa=capa if capa in CAPAS else "sentido", autor=autor, texto=m[7].strip())
+        if " || " in n["texto"]:
+            # Dibujo dentro de la nota: «texto || «tramo» [tipo] → «tramo» [tipo] ; ~ cruce ; …»
+            n["texto"], dibujo = (x.strip() for x in n["texto"].split(" || ", 1))
+            n["dibujo"] = [dict(cruce=f[1:].strip()) if f.startswith("~") else
+                           dict(fila=[dict(t=t, tipo=tipo) for t, tipo in re.findall(r"«(.+?)» *\[([^\]]+)\]", f)])
+                           for f in (x.strip() for x in dibujo.split(" ; "))]
         if m[6]:
             n["aviso"] = m[6].strip()
         if m[4]:
@@ -169,6 +175,12 @@ def leer_anotaciones(ruta):
     forma = leer_forma(s.get("forma", ""))
     if forma:
         notas += forma.pop("figuras")
+        # «## Rima interna»: «- v32 [c]: vacío, líos» = palabras de dentro del verso que suenan igual;
+        # la letra es una rima del esquema (mismo color) o una etiqueta nueva. Se pintan, sin nota.
+        internas = [dict(v=int(v), rima=r, palabras=[w.strip() for w in ws.split(",") if w.strip()])
+                    for v, r, ws in re.findall(r"^- *v(\d+) *\[([^\]]+)\] *: *(.+)$", s.get("rima interna", ""), flags=re.M)]
+        if internas:
+            forma["internas"] = internas
         # Las observaciones de cada verso también se ven como notas de la capa de forma
         notas += [dict(capa="forma", autor="claude", desde=int(v), hasta=int(v), texto=d["nota"], metro=True)
                   for v, d in forma["versos"].items() if d["nota"]]

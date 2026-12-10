@@ -413,7 +413,7 @@ const Obra = (() => {
   // Capas de comentarios: cada nota pertenece a una y cada botón enciende la suya
   const CAPAS = ["forma", "sentido"];
   const COLORES_RIMA = ["#f7c6c6", "#c9e4f7", "#fbe3a6", "#d4c9f2", "#bfe5c8", "#f8d2e8",
-    "#d9ecb0", "#f9d7b5", "#c4dede", "#e8d4c0", "#dcd6f7", "#f2e2a0"];
+    "#d9ecb0", "#f9d7b5", "#c4dede", "#e8d4c0", "#dcd6f7", "#f2e2a0", "#ead0e6", "#cfe7ef", "#e9e2c4"];
   // Mismo color para la misma rima, en el orden en que aparecen
   const ordenRimas = f => [...new Set(Object.keys(f.versos).sort((a, b) => a - b)
     .map(v => f.versos[v].rima.toLowerCase()).filter(r => r !== "-"))];
@@ -490,11 +490,31 @@ const Obra = (() => {
       if (a.autor === "provisional") nota.append(el("span", { class: "autor" }, T("provisional")));
       if (a.aviso) nota.append(el("span", { class: "autor" }, a.aviso));
       nota.append(a.texto);
+      // Dibujo de la nota: tramos de la letra en filas, con flechas y un color por tipo
+      if (a.dibujo) {
+        const tipos = [...new Set(a.dibujo.flatMap(f => (f.fila || []).map(x => x.tipo)))];
+        const fig = el("div", { class: "dibujo" });
+        a.dibujo.forEach(f => {
+          if (f.cruce) return fig.append(el("div", { class: "cruce" }, f.cruce));
+          const fila = el("div", { class: "fila" });
+          f.fila.forEach((x, i) => {
+            if (i) fila.append(el("span", { class: "flecha", "aria-hidden": "true" }, "→"));
+            const t = el("span", { class: "tramo" }, el("small", {}, x.tipo));
+            x.t.split(/\*([^*]+)\*/).forEach((s, j) => t.append(j % 2 ? el("b", {}, s) : s));
+            t.style.setProperty("--tipo", ["#fbe3a6", "#c9e4f7", "#bfe5c8", "#f8d2e8"][tipos.indexOf(x.tipo) % 4]);
+            fila.append(t);
+          });
+          fig.append(fila);
+        });
+        nota.append(fig);
+      }
       let marcados = [], tras;
       if (a.fragmento) {
         const v = nodos.find(x => txt(x).textContent.includes(a.fragmento));
         if (!v) return;
-        marcados = [envolver(txt(v), a.fragmento, "anotado")];
+        const m0 = envolver(txt(v), a.fragmento, "anotado");
+        if (!m0) return;
+        marcados = [m0];
         tras = v;
       } else {
         const vs = nodos.slice(a.desde - 1, a.hasta);
@@ -544,6 +564,34 @@ const Obra = (() => {
         break;
       }
     });
+    // Rima interna: palabras de dentro del verso que suenan igual, con el color de su rima (sin nota)
+    if (p.forma && p.forma.internas) {
+      const orden = ordenRimas(p.forma);
+      const extra = [...new Set(p.forma.internas.map(x => x.rima).filter(r => !orden.includes(r)))];
+      const color = r => COLORES_RIMA[(orden.includes(r) ? orden.indexOf(r) : orden.length + extra.indexOf(r)) % COLORES_RIMA.length];
+      p.forma.internas.forEach(x => {
+        const v = nodos[x.v - 1];
+        if (!v) return;
+        x.palabras.forEach(w => {
+          const re = new RegExp(`(?<![\\p{L}\\p{N}])${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}\\p{N}])`, "gu");
+          const textos = [];
+          const recorrer = y => y.childNodes.forEach(h => h.nodeType === 3 ? (h.parentNode.classList.contains("rima") || textos.push(h)) : recorrer(h));
+          recorrer(txt(v));
+          textos.forEach(t => {
+            const s = t.textContent, partes = [];
+            let k = 0;
+            for (const m of s.matchAll(re)) {
+              partes.push(s.slice(k, m.index));
+              const sp = el("span", { class: "rima" }, m[0]);
+              sp.style.setProperty("--rima", color(x.rima));
+              partes.push(sp);
+              k = m.index + m[0].length;
+            }
+            if (k) t.replaceWith(...partes, s.slice(k));
+          });
+        });
+      });
+    }
     return caja;
   }
 
