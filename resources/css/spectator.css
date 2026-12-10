@@ -2339,3 +2339,60 @@ html.sp-lock, html.sp-lock body { overflow: hidden; }
 .sp-wd-panel .sp-wd-songs ul { margin: 0; padding-left: 1.1rem; }
 .sp-wd-panel .sp-wd-songs li { margin: 0 0 0.3rem; line-height: 1.45; }
 .sp-wd-panel .sp-wd-songs mark { background: #efe6ff; color: inherit; font-weight: 700; padding: 0 0.12em; border-radius: 3px; }
+
+/* Ideas · Anticapitalista y Antifascista (10-dic-2026). Papel con trama, como el reel de @nullzine. */
+.sp-cap-years { list-style: none; display: flex; justify-content: space-between; position: relative; margin: 0.6rem 0.4rem 0.9rem; padding: 0; }
+.sp-cap-years::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 0.15rem dashed #1c1c1c; }
+.sp-cap-years li { position: relative; padding: 0.1rem 0.55rem; border: 0.15rem solid #1c1c1c; border-radius: 1rem; background: #c8372d; color: #fffaf2; font-weight: 800; font-size: 0.9rem; }
+.sp-idea .sp-cap-src { display: block; margin-top: 0.2rem; font-style: normal; font-weight: 400; font-size: 0.75rem; color: #6b6b66; }
+.sp-idea .sp-cap-more { font-size: 0.88rem; }
+.sp-idea a { color: #6a3fb3; font-weight: 600; }
+.sp-idea.sp-idea-eco { background-color: #ebe6da; background-image: radial-gradient(rgba(28, 28, 28, 0.16) 0.9px, transparent 1.2px); background-size: 5px 5px; }
+.sp-idea .sp-eco-lead { font-size: 0.95rem; }
+.sp-eco-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.2rem 0 0; padding: 0; counter-reset: eco; }
+.sp-eco-chips li { counter-increment: eco; }
+.sp-eco-chips button { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.15rem 0.55rem 0.15rem 0.2rem; border: 0.12rem solid #1c1c1c; border-radius: 1rem; background: #fffaf2; font: inherit; font-size: 0.8rem; line-height: 1.25; cursor: pointer; transition: transform 120ms, box-shadow 120ms; }
+.sp-eco-chips button::before { content: counter(eco); display: grid; place-items: center; width: 1.15rem; height: 1.15rem; border-radius: 50%; background: var(--eco-c, #2a4d9b); color: #fffaf2; font-size: 0.68rem; font-weight: 800; }
+.sp-eco-chips button:hover { transform: translate(-2px, -2px); box-shadow: 2px 2px 0 #1c1c1c; }
+.sp-eco-chips li:nth-child(6n+1) { --eco-c: #c8372d; } .sp-eco-chips li:nth-child(6n+2) { --eco-c: #2a4d9b; } .sp-eco-chips li:nth-child(6n+3) { --eco-c: #b8801c; }
+.sp-eco-chips li:nth-child(6n+4) { --eco-c: #2f6b3a; } .sp-eco-chips li:nth-child(6n+5) { --eco-c: #2f6f7a; } .sp-eco-chips li:nth-child(6n) { --eco-c: #c4561f; }
+.sp-eco-pond { position: relative; height: 11rem; margin: 0 0 1.1rem; border: 0.15rem solid #1c1c1c; border-radius: 14px; overflow: hidden; background: #e9e4d8; }
+.sp-eco-pond canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sp-eco-pond::after { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: radial-gradient(rgba(28, 28, 28, 0.2) 0.9px, transparent 1.2px); background-size: 4px 4px; mix-blend-mode: multiply; }
+.spectator .sp-eco-strip { position: absolute; z-index: 1; left: 0; top: 0.7rem; margin: 0; text-align: left; font-family: "EB Garamond", "Cormorant Garamond", Georgia, serif; font-size: 1.15rem; line-height: 1.25; }
+.sp-eco-strip > span > span { display: table; margin-bottom: 0.2rem; padding: 0.05rem 0.5rem; background: rgba(255, 250, 242, 0.92); color: #1c1c1c; }
+.sp-eco-intro p { margin: 0 0 0.8rem; line-height: 1.6; text-align: left; }
+.sp-eco-intro a, .sp-eco-body a { color: #6a3fb3; font-weight: 600; }
+.sp-eco-intro b { background: linear-gradient(transparent 55%, #f3d3cf 55%); }
+.spectator .sp-eco-hint { font-size: 0.85rem; color: #6b6b66; font-style: italic; }
+.sp-eco-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; align-items: start; }
+.sp-eco-s { border: 0.15rem solid #1c1c1c; border-radius: 12px; background: #fffaf2; transition: box-shadow 150ms, transform 150ms; scroll-margin-top: 1rem; }
+.sp-eco-s:nth-child(6n+1) { --eco-c: #c8372d; } .sp-eco-s:nth-child(6n+2) { --eco-c: #2a4d9b; } .sp-eco-s:nth-child(6n+3) { --eco-c: #b8801c; }
+.sp-eco-s:nth-child(6n+4) { --eco-c: #2f6b3a; } .sp-eco-s:nth-child(6n+5) { --eco-c: #2f6f7a; } .sp-eco-s:nth-child(6n) { --eco-c: #c4561f; }
+.sp-eco-s:hover { transform: translate(-2px, -2px); box-shadow: 3px 3px 0 #1c1c1c; }
+.sp-eco-s[open] { grid-column: 1 / -1; box-shadow: 4px 4px 0 var(--eco-c); }
+.sp-eco-s summary { display: flex; align-items: center; gap: 0.55rem; padding: 0.55rem 0.7rem; cursor: pointer; list-style: none; font-weight: 700; line-height: 1.25; text-align: left; }
+.sp-eco-s summary::-webkit-details-marker { display: none; }
+.sp-eco-s summary::after { content: "+"; margin-left: auto; font-size: 1.2rem; color: #6b6b66; }
+.sp-eco-s[open] summary::after { content: "−"; }
+.sp-eco-n { flex: none; display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--eco-c); color: #fffaf2; font-size: 0.85rem; font-weight: 800; }
+.sp-eco-body { padding: 0 0.9rem 0.8rem 2.85rem; animation: sp-eco-in 0.25s ease-out; }
+@keyframes sp-eco-in { from { opacity: 0; transform: translateY(-4px); } }
+.sp-eco-body p { margin: 0 0 0.6rem; line-height: 1.55; text-align: left; }
+.sp-eco-ex { list-style: none; margin: 0 0 0.6rem; padding: 0; display: grid; gap: 0.45rem; }
+.sp-eco-ex li { padding: 0.45rem 0.6rem; border-radius: 8px; background: #f2eee5; font-size: 0.92rem; line-height: 1.45; text-align: left; }
+.sp-eco-tag { display: inline-block; margin-right: 0.25rem; padding: 0 0.4rem; border-radius: 0.6rem; background: var(--eco-c); color: #fffaf2; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.sp-eco-tag-po { background: #fffaf2; color: #1c1c1c; border: 0.1rem dashed #1c1c1c; }
+.spectator .sp-eco-q { padding: 0.5rem 0.7rem; border-left: 0.3rem solid var(--eco-c); border-radius: 0 10px 10px 0; background: #efe8fa; font-style: italic; font-weight: 600; }
+.spectator .sp-eco-rel { font-size: 0.85rem; color: #4a4060; }
+.sp-eco-src { margin-top: 1rem !important; }
+@media (max-width: 700px) {
+  .sp-eco-grid { grid-template-columns: 1fr; }
+  .sp-eco-body { padding-left: 0.9rem; }
+  .sp-eco-pond { height: 9.5rem; }
+  .sp-eco-chips button { font-size: 0.9rem; }
+}
+@media (prefers-reduced-motion: reduce) { .sp-eco-body { animation: none; } }
+.sp-idea-flash { animation: sp-idea-flash 1.6s ease-out; }
+@keyframes sp-idea-flash { 0%, 40% { box-shadow: 0 0 0 0.35rem #f0b429; } }
+.sp-eco-s summary span, .sp-eco-body p, .sp-eco-ex li, .sp-eco-chips button span { text-align: left !important; }
