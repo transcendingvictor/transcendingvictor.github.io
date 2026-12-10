@@ -8358,9 +8358,14 @@
    {
     "capa": "forma",
     "autor": "victor",
-    "texto": "«Fuente» y «mis fuentes»: la misma palabra para el agua y para de dónde sale lo que sabes.",
-    "desde": 3,
-    "hasta": 4
+    "texto": "La polisemia de «fuente», entre agua e información, genera una contradicción.",
+    "fragmento": "la fuente"
+   },
+   {
+    "capa": "forma",
+    "autor": "victor",
+    "texto": "La polisemia de «fuente», entre agua e información, genera una contradicción.",
+    "fragmento": "Mis fuentes se contradicen"
    },
    {
     "capa": "forma",
@@ -8635,9 +8640,14 @@
     {
      "capa": "forma",
      "autor": "victor",
-     "texto": "«Fuente» and «mis fuentes»: \"which is the same word as fountain in Spanish\". Fountain and sources.",
-     "desde": 3,
-     "hasta": 4
+     "texto": "The polysemy of «fuente», between water and information, creates a contradiction.",
+     "fragmento": "la fuente"
+    },
+    {
+     "capa": "forma",
+     "autor": "victor",
+     "texto": "The polysemy of «fuente», between water and information, creates a contradiction.",
+     "fragmento": "Mis fuentes se contradicen"
     },
     {
      "capa": "forma",
