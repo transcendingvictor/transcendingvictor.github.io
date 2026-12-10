@@ -74,6 +74,18 @@
         function marcar(k) { var v = leer('mt-vistas', []); if (v.indexOf(k) < 0) { v.push(k); guardar('mt-vistas', v); } }
         // Datos del modo friki: las 12 líneas enteras y el Ramal
         function nEst(n) { var v = {}; LINEAS[n][1].split('|').forEach(function (s) { v[s] = 1; }); return Object.keys(v).length; }
+        // Correspondencias con Cercanías (fichas de línea del CRTM, leídas el 10-dic-2026; C-4 y C-8 cuentan como una línea cada una; la C-9 no toca el metro)
+        var CER = {
+            'Atocha': 'C-2 C-3 C-4 C-5 C-7 C-8 C-10', 'Chamartín': 'C-1 C-2 C-3 C-4 C-7 C-8 C-10', 'Nuevos Ministerios': 'C-2 C-3 C-4 C-7 C-8 C-10',
+            'Colón': 'C-2 C-7 C-8 C-10', 'Sierra de Guadalupe': 'C-2 C-7 C-8', 'Puerta de Arganda': 'C-2 C-7 C-8', 'Coslada Central': 'C-2 C-7 C-8',
+            'Sol': 'C-3 C-4', 'Villaverde Alto': 'C-4 C-5', 'Paco de Lucía': 'C-7 C-8', 'Pitis': 'C-7 C-8', 'Príncipe Pío': 'C-7 C-10', 'Méndez Álvaro': 'C-5 C-10',
+            'Getafe Central': 'C-4', 'Aeropuerto T4': 'C-1', 'El Casar': 'C-3', 'Embajadores': 'C-5', 'Laguna': 'C-5', 'Aluche': 'C-5', 'Cuatro Vientos': 'C-5',
+            'Alcorcón Central': 'C-5', 'Móstoles Central': 'C-5', 'Leganés Central': 'C-5', 'Fuenlabrada Central': 'C-5', 'Pirámides': 'C-10', 'Delicias': 'C-10'
+        }, CERS = Object.keys(CER);
+        function nCer(e) { return CER[e].split(' ').length; }
+        function lineasDe(e) { return KS.filter(function (l) { return LINEAS[l][1].split('|').indexOf(e) >= 0; }); }
+        function opc(x) { return fq && fq.tipo === 'cer' ? '<span class="mt-chip">' + x + '</span>' : chip(x); }
+        function resaltes() { if (fq.tipo !== 'cer') return par; var v = []; par.forEach(function (e) { lineasDe(e).forEach(function (l) { if (v.indexOf(l) < 0) v.push(l); }); }); return v; }
         function nCon(n) { return KS.filter(function (m) { return m !== n && unidades(n, m).length; }).length; }
         var botonFriki = document.createElement('button'); botonFriki.type = 'button'; botonFriki.className = 'jg-next mt-friki-btn'; botonFriki.hidden = !leer('mt-friki', false);
         sig.parentNode.insertBefore(botonFriki, sig.nextSibling);
@@ -143,19 +155,22 @@
         function nuevaFriki() {
             caja.hidden = true; ok.hidden = true; sig.hidden = true; hecho = false; msgM.className = 'jg-msg';
             var ac = leer('mt-friki-ok', 0), n = ac >= 10 ? 4 : ac >= 4 ? 3 : 2, tipo, ls, vs, mx, t = 0;
-            do { tipo = Math.random() < 0.5 ? 'est' : 'con'; ls = KS.slice().sort(function () { return Math.random() - 0.5; }).slice(0, n);
-                vs = ls.map(function (l) { return tipo === 'est' ? nEst(l) : nCon(l); }); mx = Math.max.apply(0, vs);
+            do { var dado = Math.random(); tipo = dado < 1 / 3 ? 'est' : dado < 2 / 3 ? 'con' : 'cer'; ls = (tipo === 'cer' ? CERS : KS).slice().sort(function () { return Math.random() - 0.5; }).slice(0, n);
+                vs = ls.map(function (l) { return tipo === 'est' ? nEst(l) : tipo === 'con' ? nCon(l) : nCer(l); }); mx = Math.max.apply(0, vs);
             } while (vs.filter(function (v) { return v === mx; }).length > 1 && ++t < 60);
             par = ls; fq = { tipo: tipo, v: {}, n: n }; ls.forEach(function (l, i) { fq.v[l] = vs[i]; });
             enunciado(); mapa(null);
             msgM.textContent = es() ? 'Toca la línea que creas.' : 'Tap the line you think.';
             opciones.innerHTML = ''; opciones.hidden = false;
-            par.forEach(function (n) { var bt = document.createElement('button'); bt.type = 'button'; bt.className = 'mt-opb'; bt.innerHTML = chip(n); bt.onclick = function () { responderFriki(n); }; opciones.appendChild(bt); });
+            par.forEach(function (n) { var bt = document.createElement('button'); bt.type = 'button'; bt.className = 'mt-opb'; bt.innerHTML = opc(n); bt.onclick = function () { responderFriki(n); }; opciones.appendChild(bt); });
         }
         function textoFriki() {
-            var u = fq.tipo === 'est' ? (es() ? ' estaciones' : ' stations') : (es() ? ' líneas' : ' lines');
-            msgM.textContent = (fq.bien ? (es() ? '¡Eso es! ' : 'Right! ') : (es() ? 'Nop. ' : 'Nope. ')) + par.map(function (l, i) { var v = fq.v[l]; return (es() ? (i ? 'la ' : 'La ') : (i ? 'line ' : 'Line ')) + l + ': ' + v + (v === 1 ? u.replace(/s$/, '') : u); }).join('; ') + '.' +
-                (fq.tipo === 'con' ? ' ' + (es() ? '(Cuenta con cuántas otras líneas comparte estación o pasillo.)' : '(Counts how many other lines it shares a station or passage with.)') : '') + ' +' + fq.pts + (es() ? ' puntos.' : ' points.') +
+            var u = fq.tipo === 'est' ? (es() ? ' estaciones' : ' stations') : fq.tipo === 'cer' ? (es() ? ' líneas de Cercanías' : ' Cercanías lines') : (es() ? ' líneas' : ' lines');
+            msgM.textContent = (fq.bien ? (es() ? '¡Eso es! ' : 'Right! ') : (es() ? 'Nop. ' : 'Nope. ')) + par.map(function (l, i) { var v = fq.v[l];
+                    if (fq.tipo === 'cer') return l + ': ' + v + (v === 1 ? (es() ? ' línea de Cercanías' : ' Cercanías line') : u) + ' (' + CER[l].split(' ').join(', ') + ')';
+                    return (es() ? (i ? 'la ' : 'La ') : (i ? 'line ' : 'Line ')) + l + ': ' + v + (v === 1 ? u.replace(/s$/, '') : u); }).join('; ') + '.' +
+                (fq.tipo === 'con' ? ' ' + (es() ? '(Cuenta con cuántas otras líneas comparte estación o pasillo.)' : '(Counts how many other lines it shares a station or passage with.)') : '') +
+                (fq.tipo === 'cer' ? ' ' + (es() ? '(Según el Consorcio de Transportes de Madrid, diciembre de 2026; la C-4 y la C-8 cuentan como una línea cada una.)' : '(According to the Madrid Transport Consortium, December 2026; C-4 and C-8 count as one line each.)') : '') + ' +' + fq.pts + (es() ? ' puntos.' : ' points.') +
                 (fq.sube ? ' ' + (es() ? '🤓 Subes de nivel friki: ahora salen ' + (fq.n + 1) + ' líneas.' : '🤓 Geek level up: now ' + (fq.n + 1) + ' lines.') : '');
         }
         function responderFriki(n) {
@@ -165,7 +180,7 @@
             if (fq.bien) { var ac = leer('mt-friki-ok', 0) + 1; guardar('mt-friki-ok', ac); if (ac === 4 || ac === 10) fq.sube = true; }
             if (window.JGP) JGP.add('metro', fq.pts);
             opciones.querySelectorAll('button').forEach(function (bt, i) { bt.disabled = true; bt.classList.add(fq.v[par[i]] === mx ? 'mt-opb-ok' : 'mt-opb-ko'); });
-            mapa(par); ronda++; textoFriki();
+            mapa(resaltes()); ronda++; textoFriki();
             msgM.className = 'jg-msg ' + (fq.bien ? 'jg-ok' : 'jg-ko');
             mt.classList.remove('jg-flash-ok', 'jg-flash-ko'); void mt.offsetWidth; mt.classList.add(fq.bien ? 'jg-flash-ok' : 'jg-flash-ko');
             sig.hidden = false; sig.disabled = false;
@@ -197,7 +212,8 @@
             setTimeout(function () { sig.disabled = false; }, 2500);
         });
         function enunciado() {
-            if (modo === 'friki') { var ch = par.map(chip), lista = ch.slice(0, -1).join(', ') + (es() ? ' o ' : ' or ') + ch[ch.length - 1];
+            if (modo === 'friki') { var ch = par.map(opc), lista = ch.slice(0, -1).join(', ') + (es() ? ' o ' : ' or ') + ch[ch.length - 1];
+                if (fq.tipo === 'cer') { pregunta.innerHTML = '🤓 ' + (es() ? 'Modo friki · ' + fq.n + ' estaciones: ¿cuál conecta con <b>más líneas de Cercanías</b>: ' : 'Geek mode · ' + fq.n + ' stations: which connects with <b>the most Cercanías lines</b>: ') + lista + '?'; return; }
                 pregunta.innerHTML = '🤓 ' + (es() ? 'Modo friki · ' + fq.n + ' líneas: ' : 'Geek mode · ' + fq.n + ' lines: ') + (fq.tipo === 'est' ? (es() ? '¿cuál tiene <b>más estaciones</b>: ' : 'which has <b>the most stations</b>: ') : (es() ? '¿cuál conecta con <b>más líneas de metro</b>: ' : 'which connects with <b>the most metro lines</b>: ')) + lista + '?'; return; }
             var vis = leer('mt-vistas', []).length;
             pregunta.innerHTML = '<small class="mt-prog">' + (es() ? 'Parejas descubiertas: ' : 'Pairs discovered: ') + vis + '/' + TODAS.length + '</small><br>' + (es() ? 'Pregunta ' : 'Question ') + (ronda + (hecho ? 0 : 1) || PREG) + '/' + PREG + ': ' + (es() ? '¿en qué estaciones se cruzan las líneas ' : 'at which stations do lines ') + chip(par[0]) + (es() ? ' y ' : ' and ') + chip(par[1]) + (es() ? '?' : ' cross?'); }
