@@ -8370,9 +8370,8 @@
    {
     "capa": "forma",
     "autor": "victor",
-    "texto": "El estanco y quedarse estancado: «estanco y estanco, es decir, me estanco».",
-    "desde": 11,
-    "hasta": 11
+    "texto": "Estanco y estanco, es decir, me estanco.",
+    "fragmento": "me estanco si me chapan el estanco"
    },
    {
     "capa": "sentido",
@@ -8383,9 +8382,14 @@
    {
     "capa": "forma",
     "autor": "victor",
-    "texto": "«A mamarla» y «a la mama, amarla»: casi los mismos sonidos, dos frases distintas.",
-    "desde": 13,
-    "hasta": 14
+    "texto": "Casi los mismos sonidos, dos frases distintas.",
+    "fragmento": "A mamarla"
+   },
+   {
+    "capa": "forma",
+    "autor": "victor",
+    "texto": "Casi los mismos sonidos, dos frases distintas.",
+    "fragmento": "A la mama, amarla"
    },
    {
     "capa": "sentido",
@@ -8396,139 +8400,134 @@
    {
     "capa": "sentido",
     "autor": "victor",
-    "texto": "Una bebida que lleva el verano en el nombre: «bebida de verano» (\"drink of summer\").",
+    "texto": "Una bebida que lleva el verano en el nombre.",
     "fragmento": "Tinto de verano"
    },
    {
     "capa": "forma",
     "autor": "victor",
-    "texto": "Veranear es un verbo: «yo veraneo».",
+    "texto": "Veranear es un verbo: yo veraneo.",
     "fragmento": "veraneo"
    },
    {
     "capa": "sentido",
     "autor": "victor",
-    "texto": "Cada día es una fiesta. Jolgorio es «una fiesta increíble, una explosión de alegría» (\"an amazing party, an explosion of happiness and buoyancy\").",
+    "texto": "Cada día es una fiesta.",
     "fragmento": "jolgorio diario"
    },
    {
     "capa": "sentido",
     "autor": "victor",
-    "texto": "El E3 es un autobús muy rápido al centro. Sitúo mi barrio por distancias: «a un transporte del centro, pero también a una conversación de la luna» (\"one means of transport away of the city center… but I'm also one conversation away of the moon\").",
-    "desde": 23,
-    "hasta": 23
+    "texto": "Mi barrio, medido en distancias: un bus al centro, una conversación a la luna.",
+    "fragmento": "A un E3 del centro"
    },
    {
     "capa": "sentido",
     "autor": "victor",
-    "texto": "La segunda estrella de España: el Mundial de 2026, que ganó como el de 2010.",
-    "desde": 27,
-    "hasta": 28
+    "texto": "La segunda estrella de España: el Mundial de 2026.",
+    "fragmento": "aquí tienes la segunda"
    },
    {
     "capa": "forma",
     "autor": "victor",
-    "texto": "Tres lecturas: converso con mis versos; «con versos», como con Rubén Darío; y «como» de comer, «comidas buenas con Rubén Darío» (\"good meals with Rubén Darío\"). «Siempre jugando con el significado» (\"always playing with the meaning\").",
-    "desde": 31,
-    "hasta": 31
+    "texto": "Converso, con versos, como: siempre jugando con el significado.",
+    "fragmento": "Yo converso con mis versos"
    },
    {
     "capa": "sentido",
     "autor": "victor",
-    "texto": "«Uno de mis poetas favoritos» (\"one of my favorite poets\").",
+    "texto": "Uno de mis poetas favoritos.",
     "fragmento": "Rubén Darío"
    },
    {
     "capa": "sentido",
     "autor": "victor",
-    "texto": "Aquí la canción cambia de golpe. En el vídeo sale una diablilla: «es como mi monstruo, la parte mala de mí» (\"this is like my monster, this is like the bad part of me\").",
-    "desde": 32,
-    "hasta": 32
+    "texto": "Aquí la canción cambia de golpe: sale mi monstruo, la parte mala de mí.",
+    "fragmento": "Me siento necio y vacío"
    },
    {
     "capa": "sentido",
     "autor": "victor",
-    "texto": "Seguidores muy fieles, «como los seguidores de Jesús» (\"like Jesus followers\"), a los que suelo llamar amigos.",
+    "texto": "Como los de Jesús.",
     "fragmento": "apóstoles"
    },
    {
     "capa": "forma",
     "autor": "victor",
     "texto": "Cambia el flow.",
-    "desde": 38,
-    "hasta": 38
+    "fragmento": "Tardes de altavoz"
    },
    {
     "capa": "sentido",
     "autor": "victor",
-    "texto": "La mochila a la espalda, como la capa de Superman. «Y aquí el poeta pide al mundo, pero también a sí mismo, pero también a Dios».",
-    "desde": 39,
-    "hasta": 39
-   },
-   {
-    "capa": "forma",
-    "autor": "victor",
-    "texto": "Palabras en inglés a propósito: frisbee, boomerang, Superman, gaslighting y ahora ghosting. «Aquí decimos luz de gas, pero la gente suele usar la palabra en inglés» (\"here, in Spanish, we say luz de gas, but people usually use the word in English\").",
-    "desde": 40,
-    "hasta": 41
-   },
-   {
-    "capa": "forma",
-    "autor": "victor",
-    "texto": "Cuatro factos real suena a «cuatro factorial»; cuatro factorial es 24; y el 24 es la tienda abierta 24 horas, «el sitio que siempre está abierto en las noches de verano» (\"the place that is always open in summer nights\").",
-    "desde": 42,
-    "hasta": 43
+    "texto": "La mochila, como la capa de Superman.",
+    "fragmento": "mochila ready"
    },
    {
     "capa": "sentido",
     "autor": "victor",
-    "texto": "Un guiño a «Nominao», de C. Tangana (*El Madrileño*): «así que todo vuelve a Madrid» (\"so everything comes back to Madrid\"). Una frase que también vive en una de mis canciones prohibidas.",
+    "texto": "El poeta pide al mundo, a sí mismo y a Dios.",
+    "fragmento": "¿quién pudiera ser Superman?"
+   },
+   {
+    "capa": "forma",
+    "autor": "victor",
+    "texto": "Lo tenemos en español, pero todo el mundo lo dice en inglés.",
+    "fragmento": "luz de gas"
+   },
+   {
+    "capa": "forma",
+    "autor": "victor",
+    "texto": "4! = 24: la tienda que nunca cierra en las noches de verano.",
+    "fragmento": "cuatro factorial"
+   },
+   {
+    "capa": "sentido",
+    "autor": "victor",
+    "texto": "Un guiño a «Nominao», de C. Tangana: todo vuelve a Madrid. Una frase que también vive en una de mis canciones prohibidas.",
     "fragmento": "Pisas fuerte"
    },
    {
     "capa": "sentido",
     "autor": "victor",
-    "texto": "Casi todos los días parecen viernes, pero no todos: «casi siempre». «Si tengo 20 viernes, ¿cuántos findes tendré?» (\"if I have 20 viernes, how many weekends shall I have?\").",
-    "desde": 44,
-    "hasta": 45
+    "texto": "Si tengo 20 viernes, ¿cuántos findes tendré?",
+    "fragmento": "20 viernes"
    },
    {
     "capa": "sentido",
     "autor": "victor",
-    "texto": "Una expresión típica: «sin querer queriendo».",
+    "texto": "Sin querer queriendo.",
     "fragmento": "Sin querer o queriendo"
    },
    {
     "capa": "sentido",
     "autor": "victor",
-    "texto": "En positivo: morirse de risa.",
+    "texto": "Morirse de risa, pero en bueno.",
     "fragmento": "me da un síncope riendo"
    },
    {
     "capa": "sentido",
     "autor": "victor",
-    "texto": "«Cuando la canto, la estoy viviendo» (\"when I sing this I am like living it\").",
-    "desde": 47,
-    "hasta": 47
+    "texto": "Cuando la canto, la estoy viviendo.",
+    "fragmento": "Estoy viviendo este momento"
    },
    {
     "capa": "forma",
     "autor": "victor",
-    "texto": "Pillar una broma es entenderla, pero también agarrarla; y lo que pillo, no lo dejo de soltar.",
-    "desde": 48,
-    "hasta": 49
+    "texto": "Pillar es entender y es agarrar; y lo que pillo, no lo dejo de soltar.",
+    "fragmento": "cuando las pillo"
    },
    {
     "capa": "sentido",
     "autor": "victor",
-    "texto": "«Y luego, cuatro barras absolutas».",
+    "texto": "Cuatro barras absolutas.",
     "desde": 50,
     "hasta": 53
    },
    {
     "capa": "sentido",
     "autor": "victor",
-    "texto": "Un sitio clásico al que va la gente de Madrid de vacaciones. «Vacas» son vacaciones.",
+    "texto": "Adonde se va de vacas la gente de Madrid.",
     "fragmento": "Gandía"
    },
    {
@@ -8652,9 +8651,8 @@
     {
      "capa": "forma",
      "autor": "victor",
-     "texto": "The tobacco shop and getting stuck: \"estanco y estanco, es decir, me estanco\". \"Tobacco shops are the same word.\"",
-     "desde": 11,
-     "hasta": 11
+     "texto": "«Estanco» is the tobacco shop, and «me estanco» is getting stuck.",
+     "fragmento": "me estanco si me chapan el estanco"
     },
     {
      "capa": "sentido",
@@ -8665,9 +8663,14 @@
     {
      "capa": "forma",
      "autor": "victor",
-     "texto": "«A mamarla» (\"fuck it\") and «a la mama, amarla» (to my mum, love her): almost the same sounds, two different sentences.",
-     "desde": 13,
-     "hasta": 14
+     "texto": "Almost the same sounds, two different sentences.",
+     "fragmento": "A mamarla"
+    },
+    {
+     "capa": "forma",
+     "autor": "victor",
+     "texto": "Almost the same sounds, two different sentences.",
+     "fragmento": "A la mama, amarla"
     },
     {
      "capa": "sentido",
@@ -8678,139 +8681,134 @@
     {
      "capa": "sentido",
      "autor": "victor",
-     "texto": "\"A drink which says verano, which means drink of summer.\"",
+     "texto": "A drink with summer in its name.",
      "fragmento": "Tinto de verano"
     },
     {
      "capa": "forma",
      "autor": "victor",
-     "texto": "To spend the summer, \"which is a verb in Spanish, yo veraneo\".",
+     "texto": "To summer is a verb: yo veraneo.",
      "fragmento": "veraneo"
     },
     {
      "capa": "sentido",
      "autor": "victor",
-     "texto": "\"Every day is a party. Jolgorio is an amazing party, an explosion of happiness and buoyancy.\"",
+     "texto": "Every day is a party.",
      "fragmento": "jolgorio diario"
     },
     {
      "capa": "sentido",
      "autor": "victor",
-     "texto": "The E3 is a very fast bus to the centre. \"I'm describing the location of my neighbourhood in terms of some sort of distance\": \"one means of transport away of the city center… but I'm also one conversation away of the moon\".",
-     "desde": 23,
-     "hasta": 23
+     "texto": "My neighbourhood, measured in distances: one bus from the centre, one conversation from the moon.",
+     "fragmento": "A un E3 del centro"
     },
     {
      "capa": "sentido",
      "autor": "victor",
-     "texto": "Spain's second star: the 2026 World Cup, which Spain won, like the one in 2010.",
-     "desde": 27,
-     "hasta": 28
+     "texto": "Spain's second star: the 2026 World Cup.",
+     "fragmento": "aquí tienes la segunda"
     },
     {
      "capa": "forma",
      "autor": "victor",
-     "texto": "Three readings: I hold conversations with my verses; \"con versos\", as with Rubén Darío; and «como» as in eating, \"good meals with Rubén Darío\". \"Always playing with the meaning.\"",
-     "desde": 31,
-     "hasta": 31
+     "texto": "Converso, con versos, como (I eat): always playing with the meaning.",
+     "fragmento": "Yo converso con mis versos"
     },
     {
      "capa": "sentido",
      "autor": "victor",
-     "texto": "\"One of my favorite poets.\"",
+     "texto": "One of my favourite poets.",
      "fragmento": "Rubén Darío"
     },
     {
      "capa": "sentido",
      "autor": "victor",
-     "texto": "\"And then it changes dramatically.\" In the video a little she-devil appears: \"this is like my monster, this is like the bad part of me\".",
-     "desde": 32,
-     "hasta": 32
+     "texto": "Here the song changes dramatically: out comes my monster, the bad part of me.",
+     "fragmento": "Me siento necio y vacío"
     },
     {
      "capa": "sentido",
      "autor": "victor",
-     "texto": "Followers, \"like Jesus followers\", very loyal, \"that I usually call friends\".",
+     "texto": "Like Jesus's.",
      "fragmento": "apóstoles"
     },
     {
      "capa": "forma",
      "autor": "victor",
-     "texto": "\"And it's incredible how now we change the flow.\"",
-     "desde": 38,
-     "hasta": 38
+     "texto": "The flow changes.",
+     "fragmento": "Tardes de altavoz"
     },
     {
      "capa": "sentido",
      "autor": "victor",
-     "texto": "The backpack on my back, like Superman's cape. \"And here the poet asks the world, but also himself, but also God.\"",
-     "desde": 39,
-     "hasta": 39
-    },
-    {
-     "capa": "forma",
-     "autor": "victor",
-     "texto": "English words on purpose: \"I keep speaking words in English\", frisbee, boomerang, Superman, gaslighting and now ghosting. \"Here, in Spanish, we say luz de gas, but people usually use the word in English.\"",
-     "desde": 40,
-     "hasta": 41
-    },
-    {
-     "capa": "forma",
-     "autor": "victor",
-     "texto": "Four real facts sounds like \"four factorial\"; four factorial is 24; and the 24 is the shop open 24 hours, \"the place that is always open in summer nights\".",
-     "desde": 42,
-     "hasta": 43
+     "texto": "The backpack, like Superman's cape.",
+     "fragmento": "mochila ready"
     },
     {
      "capa": "sentido",
      "autor": "victor",
-     "texto": "\"A reference to C. Tangana\", to «Nominao», from *El Madrileño*: \"so everything comes back to Madrid\". A phrase that also lives in one of my forbidden songs.",
+     "texto": "The poet asks the world, himself and God.",
+     "fragmento": "¿quién pudiera ser Superman?"
+    },
+    {
+     "capa": "forma",
+     "autor": "victor",
+     "texto": "We have the word in Spanish, but everyone says it in English.",
+     "fragmento": "luz de gas"
+    },
+    {
+     "capa": "forma",
+     "autor": "victor",
+     "texto": "4! = 24: the shop that never closes on summer nights.",
+     "fragmento": "cuatro factorial"
+    },
+    {
+     "capa": "sentido",
+     "autor": "victor",
+     "texto": "A nod to C. Tangana's «Nominao»: everything comes back to Madrid. A phrase that also lives in one of my forbidden songs.",
      "fragmento": "Pisas fuerte"
     },
     {
      "capa": "sentido",
      "autor": "victor",
-     "texto": "\"It feels like almost every day is a Friday, but it's like not every day, it's casi siempre.\" \"If I have 20 viernes, how many weekends shall I have?\"",
-     "desde": 44,
-     "hasta": 45
+     "texto": "If I have 20 viernes, how many weekends shall I have?",
+     "fragmento": "20 viernes"
     },
     {
      "capa": "sentido",
      "autor": "victor",
-     "texto": "\"A typical expression in Spanish.\"",
+     "texto": "Sin querer queriendo, a typical Spanish phrase.",
      "fragmento": "Sin querer o queriendo"
     },
     {
      "capa": "sentido",
      "autor": "victor",
-     "texto": "Dying of laughter, \"but it's like positive\".",
+     "texto": "Dying of laughter, the good kind.",
      "fragmento": "me da un síncope riendo"
     },
     {
      "capa": "sentido",
      "autor": "victor",
-     "texto": "\"When I sing this I am like living it.\"",
-     "desde": 47,
-     "hasta": 47
+     "texto": "When I sing it, I'm living it.",
+     "fragmento": "Estoy viviendo este momento"
     },
     {
      "capa": "forma",
      "autor": "victor",
-     "texto": "«Pillar» a joke is to understand it, but also to grab it; and once I've got it, I don't stop letting it go.",
-     "desde": 48,
-     "hasta": 49
+     "texto": "«Pillar» is to get and to grab; what I get, I keep letting go.",
+     "fragmento": "cuando las pillo"
     },
     {
      "capa": "sentido",
      "autor": "victor",
-     "texto": "\"And then, four absolute bars.\"",
+     "texto": "Four absolute bars.",
      "desde": 50,
      "hasta": 53
     },
     {
      "capa": "sentido",
      "autor": "victor",
-     "texto": "\"A classic place where people in Madrid go for vacation.\" «Vacas» is short for vacaciones, holidays.",
+     "texto": "Where people from Madrid go on «vacas», their holidays.",
      "fragmento": "Gandía"
     },
     {
