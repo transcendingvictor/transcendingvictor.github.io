@@ -82,6 +82,11 @@
             'Getafe Central': 'C-4', 'Aeropuerto T4': 'C-1', 'El Casar': 'C-3', 'Embajadores': 'C-5', 'Laguna': 'C-5', 'Aluche': 'C-5', 'Cuatro Vientos': 'C-5',
             'Alcorcón Central': 'C-5', 'Móstoles Central': 'C-5', 'Leganés Central': 'C-5', 'Fuenlabrada Central': 'C-5', 'Pirámides': 'C-10', 'Delicias': 'C-10'
         }, CERS = Object.keys(CER);
+        // Longitud entre la primera y la última estación y tiempo de punta a punta (CRTM, capa M4_Tramos de sus datos abiertos, mayo de 2026):
+        // suma de la longitud de cada tramo; el tiempo, con la velocidad comercial que da el CRTM para cada línea. Media de los dos sentidos;
+        // la 6 y la 12, una vuelta entera; la 7, la 9 y la 10, sus dos tramos seguidos (sin contar el transbordo). Script: OBRA COMPLETA/informes/metro_crtm_tramos.py
+        var KM = { '1': 21.7, '2': 13.3, '3': 16.6, '4': 14.2, '5': 22.5, '6': 23.5, '7': 28.0, '8': 15.8, '9': 39.4, '10': 38.2, '11': 6.8, '12': 40.6, 'R': 1.0 },
+            MIN = { '1': 57, '2': 33, '3': 40, '4': 38, '5': 58, '6': 55, '7': 57, '8': 22, '9': 67, '10': 69, '11': 15, '12': 60, 'R': 3 };
         function nCer(e) { return CER[e].split(' ').length; }
         function lineasDe(e) { return KS.filter(function (l) { return LINEAS[l][1].split('|').indexOf(e) >= 0; }); }
         function opc(x) { return fq && fq.tipo === 'cer' ? '<span class="mt-chip">' + x + '</span>' : chip(x); }
@@ -155,9 +160,9 @@
         function nuevaFriki() {
             caja.hidden = true; ok.hidden = true; sig.hidden = true; hecho = false; msgM.className = 'jg-msg';
             var ac = leer('mt-friki-ok', 0), n = ac >= 10 ? 4 : ac >= 4 ? 3 : 2, tipo, ls, vs, mx, t = 0;
-            do { var dado = Math.random(); tipo = dado < 1 / 3 ? 'est' : dado < 2 / 3 ? 'con' : 'cer'; ls = (tipo === 'cer' ? CERS : KS).slice().sort(function () { return Math.random() - 0.5; }).slice(0, n);
-                vs = ls.map(function (l) { return tipo === 'est' ? nEst(l) : tipo === 'con' ? nCon(l) : nCer(l); }); mx = Math.max.apply(0, vs);
-            } while (vs.filter(function (v) { return v === mx; }).length > 1 && ++t < 60);
+            do { var dado = Math.random(); tipo = dado < 0.2 ? 'est' : dado < 0.4 ? 'con' : dado < 0.6 ? 'cer' : dado < 0.8 ? 'min' : 'km'; ls = (tipo === 'cer' ? CERS : KS).slice().sort(function () { return Math.random() - 0.5; }).slice(0, n);
+                vs = ls.map(function (l) { return tipo === 'est' ? nEst(l) : tipo === 'con' ? nCon(l) : tipo === 'min' ? MIN[l] : tipo === 'km' ? KM[l] : nCer(l); }); mx = Math.max.apply(0, vs);
+            } while ((vs.filter(function (v) { return v === mx; }).length > 1 || (tipo === 'min' || tipo === 'km') && vs.some(function (v) { return v < mx && v > mx / (tipo === 'min' ? 1.1 : 1.05); })) && ++t < 200);
             par = ls; fq = { tipo: tipo, v: {}, n: n }; ls.forEach(function (l, i) { fq.v[l] = vs[i]; });
             enunciado(); mapa(null);
             msgM.textContent = es() ? 'Toca la línea que creas.' : 'Tap the line you think.';
@@ -165,11 +170,14 @@
             par.forEach(function (n) { var bt = document.createElement('button'); bt.type = 'button'; bt.className = 'mt-opb'; bt.innerHTML = opc(n); bt.onclick = function () { responderFriki(n); }; opciones.appendChild(bt); });
         }
         function textoFriki() {
-            var u = fq.tipo === 'est' ? (es() ? ' estaciones' : ' stations') : fq.tipo === 'cer' ? (es() ? ' líneas de Cercanías' : ' Cercanías lines') : (es() ? ' líneas' : ' lines');
+            var u = fq.tipo === 'est' ? (es() ? ' estaciones' : ' stations') : fq.tipo === 'min' ? ' min' : fq.tipo === 'km' ? ' km' : fq.tipo === 'cer' ? (es() ? ' líneas de Cercanías' : ' Cercanías lines') : (es() ? ' líneas' : ' lines');
             msgM.textContent = (fq.bien ? (es() ? '¡Eso es! ' : 'Right! ') : (es() ? 'Nop. ' : 'Nope. ')) + par.map(function (l, i) { var v = fq.v[l];
                     if (fq.tipo === 'cer') return l + ': ' + v + (v === 1 ? (es() ? ' línea de Cercanías' : ' Cercanías line') : u) + ' (' + CER[l].split(' ').join(', ') + ')';
+                    if (fq.tipo === 'min' || fq.tipo === 'km') return (es() ? (i ? 'la ' : 'La ') : (i ? 'line ' : 'Line ')) + l + ': ' + (fq.tipo === 'min' ? (es() ? 'unos ' : 'about ') : '') + (es() ? String(v).replace('.', ',') : v) + u;
                     return (es() ? (i ? 'la ' : 'La ') : (i ? 'line ' : 'Line ')) + l + ': ' + v + (v === 1 ? u.replace(/s$/, '') : u); }).join('; ') + '.' +
                 (fq.tipo === 'con' ? ' ' + (es() ? '(Cuenta con cuántas otras líneas comparte estación o pasillo.)' : '(Counts how many other lines it shares a station or passage with.)') : '') +
+                (fq.tipo === 'min' ? ' ' + (es() ? '(Calculado con la longitud y la velocidad comercial de cada línea del Consorcio de Transportes de Madrid, mayo de 2026; la 6 y la 12, una vuelta; sin contar transbordos.)' : '(Worked out from each line\'s length and commercial speed, Madrid Transport Consortium, May 2026; lines 6 and 12, one full loop; transfers not counted.)') : '') +
+                (fq.tipo === 'km' ? ' ' + (es() ? '(De la primera a la última estación, según el Consorcio de Transportes de Madrid, mayo de 2026; la 6 y la 12, una vuelta.)' : '(First to last station, according to the Madrid Transport Consortium, May 2026; lines 6 and 12, one full loop.)') : '') +
                 (fq.tipo === 'cer' ? ' ' + (es() ? '(Según el Consorcio de Transportes de Madrid, diciembre de 2026; la C-4 y la C-8 cuentan como una línea cada una.)' : '(According to the Madrid Transport Consortium, December 2026; C-4 and C-8 count as one line each.)') : '') + ' +' + fq.pts + (es() ? ' puntos.' : ' points.') +
                 (fq.sube ? ' ' + (es() ? '🤓 Subes de nivel friki: ahora salen ' + (fq.n + 1) + ' líneas.' : '🤓 Geek level up: now ' + (fq.n + 1) + ' lines.') : '');
         }
@@ -214,7 +222,7 @@
         function enunciado() {
             if (modo === 'friki') { var ch = par.map(opc), lista = ch.slice(0, -1).join(', ') + (es() ? ' o ' : ' or ') + ch[ch.length - 1];
                 if (fq.tipo === 'cer') { pregunta.innerHTML = '🤓 ' + (es() ? 'Modo friki · ' + fq.n + ' estaciones: ¿cuál conecta con <b>más líneas de Cercanías</b>: ' : 'Geek mode · ' + fq.n + ' stations: which connects with <b>the most Cercanías lines</b>: ') + lista + '?'; return; }
-                pregunta.innerHTML = '🤓 ' + (es() ? 'Modo friki · ' + fq.n + ' líneas: ' : 'Geek mode · ' + fq.n + ' lines: ') + (fq.tipo === 'est' ? (es() ? '¿cuál tiene <b>más estaciones</b>: ' : 'which has <b>the most stations</b>: ') : (es() ? '¿cuál conecta con <b>más líneas de metro</b>: ' : 'which connects with <b>the most metro lines</b>: ')) + lista + '?'; return; }
+                pregunta.innerHTML = '🤓 ' + (es() ? 'Modo friki · ' + fq.n + ' líneas: ' : 'Geek mode · ' + fq.n + ' lines: ') + (fq.tipo === 'est' ? (es() ? '¿cuál tiene <b>más estaciones</b>: ' : 'which has <b>the most stations</b>: ') : fq.tipo === 'min' ? (es() ? '¿en cuál se tarda <b>más de punta a punta</b>: ' : 'which takes <b>longest end to end</b>: ') : fq.tipo === 'km' ? (es() ? '¿cuál es <b>más larga en kilómetros</b>: ' : 'which is <b>longest in kilometres</b>: ') : (es() ? '¿cuál conecta con <b>más líneas de metro</b>: ' : 'which connects with <b>the most metro lines</b>: ')) + lista + '?'; return; }
             var vis = leer('mt-vistas', []).length;
             pregunta.innerHTML = '<small class="mt-prog">' + (es() ? 'Parejas descubiertas: ' : 'Pairs discovered: ') + vis + '/' + TODAS.length + '</small><br>' + (es() ? 'Pregunta ' : 'Question ') + (ronda + (hecho ? 0 : 1) || PREG) + '/' + PREG + ': ' + (es() ? '¿en qué estaciones se cruzan las líneas ' : 'at which stations do lines ') + chip(par[0]) + (es() ? ' y ' : ' and ') + chip(par[1]) + (es() ? '?' : ' cross?'); }
         document.querySelectorAll('[data-set-lang]').forEach(function (bt) { bt.addEventListener('click', function () { rotuloFriki(); enunciado(); if (modo === 'friki') { if (hecho) textoFriki(); else msgM.textContent = es() ? 'Toca la línea que creas.' : 'Tap the line you think.'; return; } if (par.join('-') === '1-7' && hecho) curiosidad17(); if (hecho) textoRes(); else msgM.textContent = es() ? 'Escribe y elige las estaciones. Si crees que no se cruzan, dale directamente a «Ya está».' : 'Type and pick the stations. If you think they never cross, just press «Done».'; }); });
