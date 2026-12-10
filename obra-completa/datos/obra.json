@@ -8031,9 +8031,8 @@
     "e": "asonante í-a · pedirla, diga, positiva, escondidas",
     "f": "asonante é-o · luego, fuego, hielo, bueno, riendo, entiendo",
     "g": "asonante ú-a · luna, puntas, segunda, tumba",
-    "h": "aguda en á · aparcar, vital, Superman, gas, tal, factorial, más, soltar, capital, encontrar",
-    "i": "asonante ó-a · sombra, comba",
-    "j": "asonante en -i · keli, frisbee, ready"
+    "h": "aguda en á · aparcar, vital, boomerang, Superman, gas, tal, factorial, más, soltar, capital, encontrar",
+    "i": "asonante ó-a · sombra, comba"
    },
    "versos": {
     "1": {
@@ -8108,7 +8107,7 @@
     },
     "15": {
      "silabas": 15,
-     "rima": "j",
+     "rima": "-",
      "nota": ""
     },
     "16": {
@@ -8222,17 +8221,17 @@
      "nota": ""
     },
     "38": {
-     "silabas": 8,
-     "rima": "j",
+     "silabas": 17,
+     "rima": "h",
      "nota": ""
     },
     "39": {
-     "silabas": 15,
-     "rima": "j",
+     "silabas": 16,
+     "rima": "h",
      "nota": ""
     },
     "40": {
-     "silabas": 9,
+     "silabas": 16,
      "rima": "h",
      "nota": ""
     },
@@ -8244,17 +8243,17 @@
     "42": {
      "silabas": 16,
      "rima": "h",
-     "nota": ""
+     "nota": "«factos real» y «factorial» tienen las mismas sílabas y casi los mismos sonidos"
     },
     "43": {
      "silabas": 16,
      "rima": "h",
-     "nota": "«factos real» y «factorial» tienen las mismas sílabas y casi los mismos sonidos"
+     "nota": "«24» se dice «veinticuatro»"
     },
     "44": {
-     "silabas": 16,
-     "rima": "h",
-     "nota": "«24» se dice «veinticuatro»"
+     "silabas": 15,
+     "rima": "-",
+     "nota": ""
     },
     "45": {
      "silabas": 15,
@@ -8262,46 +8261,41 @@
      "nota": ""
     },
     "46": {
-     "silabas": 15,
-     "rima": "-",
-     "nota": ""
-    },
-    "47": {
      "silabas": 14,
      "rima": "f",
      "nota": ""
     },
-    "48": {
+    "47": {
      "silabas": 17,
      "rima": "h",
      "nota": ""
     },
-    "49": {
+    "48": {
      "silabas": 15,
      "rima": "f",
      "nota": ""
     },
-    "50": {
+    "49": {
      "silabas": 15,
      "rima": "h",
+     "nota": ""
+    },
+    "50": {
+     "silabas": 15,
+     "rima": "e",
      "nota": ""
     },
     "51": {
      "silabas": 15,
-     "rima": "e",
-     "nota": ""
-    },
-    "52": {
-     "silabas": 15,
      "rima": "h",
      "nota": ""
     },
-    "53": {
+    "52": {
      "silabas": 16,
      "rima": "e",
      "nota": ""
     },
-    "54": {
+    "53": {
      "silabas": 15,
      "rima": "h",
      "nota": ""
@@ -8320,7 +8314,7 @@
   "etiquetas": [],
   "dedicatoria_pista": "",
   "subtitulo": "",
-  "texto": "Déjame que te cuente\nEl agua sale más caliente que de costumbre\nSi es verdad eso que dicen de que funciona la fuente\nMis fuentes se contradicen y mi oasis no aparece\nPero así, qué pereza, mi cuarto como refugio\nLas persianas bajadas y la cama sin hacer\nSin cami, pero sudando, voy a tomarme algo\nUn vasito mezclando la del grifo y la del frigo\n\nFijo que rentaría irme con mis compas al campo\nMientras tanto, disfrutando de un verano por Madrid\nNo me estanco si me chapan el estanco en 15 mins\nY si alguien quiere una cerve, no tiene ni que pedirla\nA mamarla, va a estudiar quien yo te diga\nA la mama, amarla, que me deja casa libre\nPonte el bikini, que esta noche se prende en mi keli\nQue limpiaré luego, luego\nSi es que hace tanto calor porque estoy pidiendo fuego\nQuemo, hielo\n\nTodo en verano es bueno\nTinto de verano, cine de verano\nTormentas de verano, eclipse de verano\nYo veraneo en mi barrio, jolgorio diario\nA un E3 del centro y a una charla de la luna\nNinguna carta de amor, no me meto en un marrón\nMe siento superlibre con todo lo que acarrea\nNo estoy en mi peak, pero me la suda el sol en horas puntas\nPreguntas por estrellas, aquí tienes la segunda\nCampeones del mundo como en 2010\nSomos niños otra vez, pero más cerca de la tumba\n\nUniversitarios en el vecindario\nYo converso con mis versos, como con Rubén Darío\nMe siento necio y vacío por mis vicios y mis líos\nY con apóstoles fieles a los que yo llamo amigos\nA mí no me conoces, pero ayúdame a aparcar\nPorque la peña se ha ido al pueblo, pero no hay hueco a la sombra\nLos niños en el parque, su único examen vital\nEs adivinar el penalti o saltar más a la comba\n\nTardes de altavoz y frisbee\nOjalá hubiera un boomerang con mi mochila ready\n¿Quién pudiera ser Superman?\nNo me hables de gaslighting, aquí decimos luz de gas\nTampoco me hagas ghosting, me vale con un «tú qué tal»\nTiro cuatro factos real, tú oyes «cuatro factorial»\nY te piras pa'l 24 a por par de cerves más\n\nPisas fuerte casi siempre, en este mes 20 viernes\nApuntadme, que voy tarde, y no llego al plan del finde\nSin querer o queriendo, me da un síncope riendo\nEstoy viviendo este momento como si no hubiese más\nValoro más las bromas que de primeras no entiendo\nPorque cuando las pillo no las dejo de soltar\nVuelvo a reconectar con la energía positiva\nFuck, vacas en Gandía, me quedo en la capital\nCon resacas cada día, me echo un freestyle a escondidas\nE iba buscando esta vida y la acabo de encontrar",
+  "texto": "Déjame que te cuente\nEl agua sale más caliente que de costumbre\nSi es verdad eso que dicen de que funciona la fuente\nMis fuentes se contradicen y mi oasis no aparece\nPero así, qué pereza, mi cuarto como refugio\nLas persianas bajadas y la cama sin hacer\nSin cami, pero sudando, voy a tomarme algo\nUn vasito mezclando la del grifo y la del frigo\n\nFijo que rentaría irme con mis compas al campo\nMientras tanto, disfrutando de un verano por Madrid\nNo me estanco si me chapan el estanco en 15 mins\nY si alguien quiere una cerve, no tiene ni que pedirla\nA mamarla, va a estudiar quien yo te diga\nA la mama, amarla, que me deja casa libre\nPonte el bikini, que esta noche se prende en mi keli\nQue limpiaré luego, luego\nSi es que hace tanto calor porque estoy pidiendo fuego\nQuemo, hielo\n\nTodo en verano es bueno\nTinto de verano, cine de verano\nTormentas de verano, eclipse de verano\nYo veraneo en mi barrio, jolgorio diario\nA un E3 del centro y a una charla de la luna\nNinguna carta de amor, no me meto en un marrón\nMe siento superlibre con todo lo que acarrea\nNo estoy en mi peak, pero me la suda el sol en horas puntas\nPreguntas por estrellas, aquí tienes la segunda\nCampeones del mundo como en 2010\nSomos niños otra vez, pero más cerca de la tumba\n\nUniversitarios en el vecindario\nYo converso con mis versos, como con Rubén Darío\nMe siento necio y vacío por mis vicios y mis líos\nY con apóstoles fieles a los que yo llamo amigos\nA mí no me conoces, pero ayúdame a aparcar\nPorque la peña se ha ido al pueblo, pero no hay hueco a la sombra\nLos niños en el parque, su único examen vital\nEs adivinar el penalti o saltar más a la comba\n\nTardes de altavoz y frisbee, ojalá hubiera un boomerang\nCon mi mochila ready, ¿quién pudiera ser Superman?\nNo me hables de gaslighting, aquí decimos luz de gas\nTampoco me hagas ghosting, me vale con un «tú qué tal»\nTiro cuatro factos real, tú oyes «cuatro factorial»\nY te piras pa'l 24 a por par de cerves más\n\nPisas fuerte casi siempre, en este mes 20 viernes\nApuntadme, que voy tarde, y no llego al plan del finde\nSin querer o queriendo, me da un síncope riendo\nEstoy viviendo este momento como si no hubiese más\nValoro más las bromas que de primeras no entiendo\nPorque cuando las pillo no las dejo de soltar\nVuelvo a reconectar con la energía positiva\nFuck, vacas en Gandía, me quedo en la capital\nCon resacas cada día, me echo un freestyle a escondidas\nE iba buscando esta vida y la acabo de encontrar",
   "audio_video": "",
   "escritura_antes": false,
   "escritura_aprox": false,
@@ -8356,7 +8350,7 @@
   ],
   "enlaces": [],
   "historia": "",
-  "comentario_forma": "Rap en seis bloques, sin estribillo, con versos largos (casi todos entre 14 y 17 sílabas) que de vez en cuando se rompen en uno muy corto: «Que limpiaré luego, luego» (8) y «Quemo, hielo» (4) cierran el segundo bloque casi sin aire, y «Todo en verano es bueno» (7) abre el tercero. Las rimas finales son asonantes y van por tandas: cada bloque coge un sonido y lo exprime antes de pasar al siguiente (e-o en «luego, fuego, hielo, bueno»; u-a en «luna, puntas, segunda, tumba»; í-o en «Darío, líos, amigos»).\n\nLa tanda más larga es la aguda en á del quinto bloque: «Superman, gas, tal, factorial, más», cinco versos seguidos. Vuelve en el sexto alternando con e-o e i-a («riendo / más / entiendo / soltar»; «positiva / capital / escondidas / encontrar»), de modo que el final suena cerrado, verso a verso.\n\nDentro de los versos hay tanta rima como al final: «caliente / costumbre / fuente», «grifo / frigo», «estanco / estanco», «mamarla / amarla», «bikini / keli», «barrio / diario», «amor / marrón», «peak / puntas», «converso / versos», «necio / vicios», «ghosting / gaslighting», «factos real / factorial».",
+  "comentario_forma": "Rap en seis bloques, sin estribillo, con versos largos (casi todos entre 14 y 17 sílabas) que de vez en cuando se rompen en uno muy corto: «Que limpiaré luego, luego» (8) y «Quemo, hielo» (4) cierran el segundo bloque casi sin aire, y «Todo en verano es bueno» (7) abre el tercero. Las rimas finales son asonantes y van por tandas: cada bloque coge un sonido y lo exprime antes de pasar al siguiente (e-o en «luego, fuego, hielo, bueno»; u-a en «luna, puntas, segunda, tumba»; í-o en «Darío, líos, amigos»).\n\nLa tanda más larga es la aguda en á del quinto bloque: «boomerang, Superman, gas, tal, factorial, más», seis versos seguidos, el bloque entero. Vuelve en el sexto alternando con e-o e i-a («riendo / más / entiendo / soltar»; «positiva / capital / escondidas / encontrar»), de modo que el final suena cerrado, verso a verso.\n\nDentro de los versos hay tanta rima como al final: «caliente / costumbre / fuente», «grifo / frigo», «estanco / estanco», «mamarla / amarla», «bikini / keli», «barrio / diario», «amor / marrón», «peak / puntas», «converso / versos», «necio / vicios», «frisbee / ready», «ghosting / gaslighting», «factos real / factorial».",
   "explicacion": "«Verano por Madrid» pinta imágenes de un verano en la ciudad. Empieza dentro, en el cuarto, con el calor, la pereza y un oasis que no aparece, y va saliendo: la casa libre, el barrio, el parque, la calle por la noche, la capital entera. Lo que para otros sería el verano que no fue, el campo con los compas o Gandía, aquí es el plan.\n\nEstá hecha de cosas pequeñas y compartidas, enumeradas casi como una lista del verano madrileño: el agua que sale caliente, las persianas bajadas y la cama sin hacer, el vasito mezclando la del grifo y la del frigo, el estanco a punto de chapar, la cerve que no hace falta pedir, el bikini, el tinto y el cine de verano, las tormentas y el eclipse, el E3 hasta el centro, el sol en horas punta, el coche sin hueco a la sombra, los niños con el penalti y la comba, el altavoz y el frisbee, el bazar 24. Y casi todo acaba igual: en la calle hasta las tantas entre charlas, risas, freestyle y cerves, y todo vuelve a Madrid.\n\nPero no es solo fiesta. En el centro de la canción el tono cambia y aparecen los vicios, los líos, la pregunta de quién pudiera ser Superman. «Siempre estamos volando, viviendo nuestra mejor vida, pero siempre hay dudas, siempre hay monstruitos» (\"we are flying, we are living our best life, but there are always doubts, there are always like little monsters\"). La canción no los esconde: los nombra y sigue, con los amigos al lado.\n\nEl final cierra el principio. Quien empezaba buscando su oasis sin encontrarlo («mi oasis no aparece») acaba diciendo que lo ha encontrado: no en otro sitio ni en otro verano, sino en este.",
   "explicacion_estado": "borrador, sin revisar",
   "temas": null,
@@ -8464,21 +8458,21 @@
     "autor": "victor",
     "texto": "La mochila a la espalda, como la capa de Superman. «Y aquí el poeta pide al mundo, pero también a sí mismo, pero también a Dios».",
     "desde": 39,
-    "hasta": 40
+    "hasta": 39
    },
    {
     "capa": "forma",
     "autor": "victor",
     "texto": "Palabras en inglés a propósito: frisbee, boomerang, Superman, gaslighting y ahora ghosting. «Aquí decimos luz de gas, pero la gente suele usar la palabra en inglés» (\"here, in Spanish, we say luz de gas, but people usually use the word in English\").",
-    "desde": 41,
-    "hasta": 42
+    "desde": 40,
+    "hasta": 41
    },
    {
     "capa": "forma",
     "autor": "victor",
     "texto": "Cuatro factos real suena a «cuatro factorial»; cuatro factorial es 24; y el 24 es la tienda abierta 24 horas, «el sitio que siempre está abierto en las noches de verano» (\"the place that is always open in summer nights\").",
-    "desde": 43,
-    "hasta": 44
+    "desde": 42,
+    "hasta": 43
    },
    {
     "capa": "sentido",
@@ -8490,8 +8484,8 @@
     "capa": "sentido",
     "autor": "victor",
     "texto": "Casi todos los días parecen viernes, pero no todos: «casi siempre». «Si tengo 20 viernes, ¿cuántos findes tendré?» (\"if I have 20 viernes, how many weekends shall I have?\").",
-    "desde": 45,
-    "hasta": 46
+    "desde": 44,
+    "hasta": 45
    },
    {
     "capa": "sentido",
@@ -8509,22 +8503,22 @@
     "capa": "sentido",
     "autor": "victor",
     "texto": "«Cuando la canto, la estoy viviendo» (\"when I sing this I am like living it\").",
-    "desde": 48,
-    "hasta": 48
+    "desde": 47,
+    "hasta": 47
    },
    {
     "capa": "forma",
     "autor": "victor",
     "texto": "Pillar una broma es entenderla, pero también agarrarla; y lo que pillo, no lo dejo de soltar.",
-    "desde": 49,
-    "hasta": 50
+    "desde": 48,
+    "hasta": 49
    },
    {
     "capa": "sentido",
     "autor": "victor",
     "texto": "«Y luego, cuatro barras absolutas».",
-    "desde": 51,
-    "hasta": 54
+    "desde": 50,
+    "hasta": 53
    },
    {
     "capa": "sentido",
@@ -8575,16 +8569,16 @@
    {
     "capa": "forma",
     "autor": "claude",
-    "desde": 43,
-    "hasta": 43,
+    "desde": 42,
+    "hasta": 42,
     "texto": "«factos real» y «factorial» tienen las mismas sílabas y casi los mismos sonidos",
     "metro": true
    },
    {
     "capa": "forma",
     "autor": "claude",
-    "desde": 44,
-    "hasta": 44,
+    "desde": 43,
+    "hasta": 43,
     "texto": "«24» se dice «veinticuatro»",
     "metro": true
    }
@@ -8635,7 +8629,7 @@
     ]
    ],
    "historia": "",
-   "comentario_forma": "A rap in six blocks, with no chorus, made of long lines (almost all between 14 and 17 syllables in Spanish) that now and then break into a very short one: «Que limpiaré luego, luego» (8) and «Quemo, hielo» (4) close the second block almost out of breath, and «Todo en verano es bueno» (7) opens the third. The end rhymes are assonant and come in runs: each block takes a sound and squeezes it before moving on (e-o in «luego, fuego, hielo, bueno»; u-a in «luna, puntas, segunda, tumba»; í-o in «Darío, líos, amigos»).\n\nThe longest run is the stressed á of the fifth block: «Superman, gas, tal, factorial, más», five lines in a row. It comes back in the sixth, alternating with e-o and i-a («riendo / más / entiendo / soltar»; «positiva / capital / escondidas / encontrar»), so the ending sounds closed, line by line.\n\nThere is as much rhyme inside the lines as at the end: «caliente / costumbre / fuente», «grifo / frigo», «estanco / estanco», «mamarla / amarla», «bikini / keli», «barrio / diario», «amor / marrón», «peak / puntas», «converso / versos», «necio / vicios», «ghosting / gaslighting», «factos real / factorial».",
+   "comentario_forma": "A rap in six blocks, with no chorus, made of long lines (almost all between 14 and 17 syllables in Spanish) that now and then break into a very short one: «Que limpiaré luego, luego» (8) and «Quemo, hielo» (4) close the second block almost out of breath, and «Todo en verano es bueno» (7) opens the third. The end rhymes are assonant and come in runs: each block takes a sound and squeezes it before moving on (e-o in «luego, fuego, hielo, bueno»; u-a in «luna, puntas, segunda, tumba»; í-o in «Darío, líos, amigos»).\n\nThe longest run is the stressed á of the fifth block: «boomerang, Superman, gas, tal, factorial, más», six lines in a row, the whole block. It comes back in the sixth, alternating with e-o and i-a («riendo / más / entiendo / soltar»; «positiva / capital / escondidas / encontrar»), so the ending sounds closed, line by line.\n\nThere is as much rhyme inside the lines as at the end: «caliente / costumbre / fuente», «grifo / frigo», «estanco / estanco», «mamarla / amarla», «bikini / keli», «barrio / diario», «amor / marrón», «peak / puntas», «converso / versos», «necio / vicios», «frisbee / ready», «ghosting / gaslighting», «factos real / factorial».",
    "explicacion": "«Verano por Madrid» paints pictures of a summer in the city. It starts indoors, in my room, with the heat, the laziness and an oasis that doesn't appear, and it slowly goes out: the free house, the neighbourhood, the park, the street at night, the whole capital. What for others would be the summer that didn't happen, the countryside with friends or Gandía, here is the plan.\n\nIt is made of small, shared things, listed almost like an inventory of a Madrid summer: water coming out hot, blinds down and the bed unmade, a glass mixing tap and fridge water, the tobacco shop about to close, the beer nobody needs to ask for, the bikini, tinto de verano and summer cinema, storms and the eclipse, the E3 bus to the centre, the sun at peak hours, the car with no spot in the shade, kids with the penalty and the jump rope, the speaker and the frisbee, the 24-hour corner shop. And almost everything ends the same way: out on the street until all hours, among talks, laughs, freestyle and beers, and everything comes back to Madrid.\n\nBut it's not only a party. In the middle of the song the tone changes, and the vices, the messes and the question of who could be Superman show up. \"We are flying, we are living our best life, but there are always doubts, there are always like little monsters.\" The song doesn't hide them: it names them and keeps going, with friends by its side.\n\nThe ending closes the beginning. Whoever started looking for an oasis that didn't appear ends up saying they've found it: not somewhere else or in another summer, but in this one.",
    "anotaciones": [
     {
@@ -8741,21 +8735,21 @@
      "autor": "victor",
      "texto": "The backpack on my back, like Superman's cape. \"And here the poet asks the world, but also himself, but also God.\"",
      "desde": 39,
-     "hasta": 40
+     "hasta": 39
     },
     {
      "capa": "forma",
      "autor": "victor",
      "texto": "English words on purpose: \"I keep speaking words in English\", frisbee, boomerang, Superman, gaslighting and now ghosting. \"Here, in Spanish, we say luz de gas, but people usually use the word in English.\"",
-     "desde": 41,
-     "hasta": 42
+     "desde": 40,
+     "hasta": 41
     },
     {
      "capa": "forma",
      "autor": "victor",
      "texto": "Four real facts sounds like \"four factorial\"; four factorial is 24; and the 24 is the shop open 24 hours, \"the place that is always open in summer nights\".",
-     "desde": 43,
-     "hasta": 44
+     "desde": 42,
+     "hasta": 43
     },
     {
      "capa": "sentido",
@@ -8767,8 +8761,8 @@
      "capa": "sentido",
      "autor": "victor",
      "texto": "\"It feels like almost every day is a Friday, but it's like not every day, it's casi siempre.\" \"If I have 20 viernes, how many weekends shall I have?\"",
-     "desde": 45,
-     "hasta": 46
+     "desde": 44,
+     "hasta": 45
     },
     {
      "capa": "sentido",
@@ -8786,22 +8780,22 @@
      "capa": "sentido",
      "autor": "victor",
      "texto": "\"When I sing this I am like living it.\"",
-     "desde": 48,
-     "hasta": 48
+     "desde": 47,
+     "hasta": 47
     },
     {
      "capa": "forma",
      "autor": "victor",
      "texto": "«Pillar» a joke is to understand it, but also to grab it; and once I've got it, I don't stop letting it go.",
-     "desde": 49,
-     "hasta": 50
+     "desde": 48,
+     "hasta": 49
     },
     {
      "capa": "sentido",
      "autor": "victor",
      "texto": "\"And then, four absolute bars.\"",
-     "desde": 51,
-     "hasta": 54
+     "desde": 50,
+     "hasta": 53
     },
     {
      "capa": "sentido",
@@ -8853,22 +8847,22 @@
      "capa": "sentido",
      "autor": "claude",
      "texto": "«factos real» and «factorial» have the same syllables and almost the same sounds",
-     "desde": 43,
-     "hasta": 43,
+     "desde": 42,
+     "hasta": 42,
      "metro": true
     },
     {
      "capa": "sentido",
      "autor": "claude",
      "texto": "«24» is said «veinticuatro»",
-     "desde": 44,
-     "hasta": 44,
+     "desde": 43,
+     "hasta": 43,
      "metro": true
     }
    ]
   },
   "titulo_en": "Summer in Madrid",
-  "texto_en": "Let me tell you\nWater comes out hotter than usual\nIf it's true what they say, that the fountain is working\nMy sources contradict each other and my oasis doesn't appear\nBut, ugh, so lazy, my room as my refuge\nBlinds down and the bed unmade\nNo shirt, but sweating, I'm gonna drink something\nA glass mixing tap and fridge water\n\nI'm sure I'd love to go with my friends to the countryside\nIn the meantime, enjoying a summer in Madrid\nI don't get stuck if they close the tobacco shop in 15 minutes\nAnd if someone wants a beer, they don't even have to ask for it\nFuck it, let whoever I say go and study\nA shout-out to my mummy that she leaves me home alone\nPut the bikini on, tonight it's gonna be hot at mine\nI'll clean later, later\nIf it is so hot, it's because I keep asking for fire\nI burn, I freeze\n\nEverything in summer is good\nTinto de verano, summer cinema\nSummer storms, summer eclipses\nI spend my summer in my neighbourhood, every day a party\nOne bus away from the city centre and one conversation away from the moon\nNo love letters, I don't get into that shit\nI feel incredibly free, with everything that it implies\nI'm not at my peak, but I don't give a fuck about the sun at peak hours\nYou ask for stars? Here you have the second one\nWorld champions, like in 2010\nWe are kids again, but closer to the graveyard\n\nUniversity students in the neighbourhood\nI hold conversations with my own verses, I eat with Rubén Darío\nI feel foolish and empty because of my vices and my messes\nAnd with loyal apostles that I call friends\nYou don't know me, but help me park\nWhy did everyone go to their villages, but there's no parking spot in the shade\nThe kids in the park, their only life test\nIs to guess the penalty right or to jump rope the longest\n\nEvenings of speaker and frisbee\nI wish there was a boomerang, with my backpack always ready\nWho could be Superman?\nDon't talk to me about gaslighting, here we say “luz de gas”\nDon't ghost me either, a “how are you” is enough for me\nI spit four real facts, you hear “four factorial”\nAnd you head to the 24 for two more beers\n\nYou step hard almost always, this month twenty Fridays\nTake notes for me, I'm late and won't make it to the weekend plan\nWithout meaning it, or meaning it, I'm dying of laughter\nI'm living this moment as if there were no more\nI appreciate more the jokes I don't get at first\nBecause when I get them, I don't stop spitting them\nI reconnect again with positive energy\nFuck holidays in Gandía, I stay in the capital\nWith hangovers every day, I rap a freestyle in secret\nAnd I was looking for this life and I have just found it",
+  "texto_en": "Let me tell you\nWater comes out hotter than usual\nIf it's true what they say, that the fountain is working\nMy sources contradict each other and my oasis doesn't appear\nBut, ugh, so lazy, my room as my refuge\nBlinds down and the bed unmade\nNo shirt, but sweating, I'm gonna drink something\nA glass mixing tap and fridge water\n\nI'm sure I'd love to go with my friends to the countryside\nIn the meantime, enjoying a summer in Madrid\nI don't get stuck if they close the tobacco shop in 15 minutes\nAnd if someone wants a beer, they don't even have to ask for it\nFuck it, let whoever I say go and study\nA shout-out to my mummy that she leaves me home alone\nPut the bikini on, tonight it's gonna be hot at mine\nI'll clean later, later\nIf it is so hot, it's because I keep asking for fire\nI burn, I freeze\n\nEverything in summer is good\nTinto de verano, summer cinema\nSummer storms, summer eclipses\nI spend my summer in my neighbourhood, every day a party\nOne bus away from the city centre and one conversation away from the moon\nNo love letters, I don't get into that shit\nI feel incredibly free, with everything that it implies\nI'm not at my peak, but I don't give a fuck about the sun at peak hours\nYou ask for stars? Here you have the second one\nWorld champions, like in 2010\nWe are kids again, but closer to the graveyard\n\nUniversity students in the neighbourhood\nI hold conversations with my own verses, I eat with Rubén Darío\nI feel foolish and empty because of my vices and my messes\nAnd with loyal apostles that I call friends\nYou don't know me, but help me park\nWhy did everyone go to their villages, but there's no parking spot in the shade\nThe kids in the park, their only life test\nIs to guess the penalty right or to jump rope the longest\n\nEvenings of speaker and frisbee, I wish there was a boomerang\nWith my backpack always ready, who could be Superman?\nDon't talk to me about gaslighting, here we say “luz de gas”\nDon't ghost me either, a “how are you” is enough for me\nI spit four real facts, you hear “four factorial”\nAnd you head to the 24 for two more beers\n\nYou step hard almost always, this month twenty Fridays\nTake notes for me, I'm late and won't make it to the weekend plan\nWithout meaning it, or meaning it, I'm dying of laughter\nI'm living this moment as if there were no more\nI appreciate more the jokes I don't get at first\nBecause when I get them, I don't stop spitting them\nI reconnect again with positive energy\nFuck holidays in Gandía, I stay in the capital\nWith hangovers every day, I rap a freestyle in secret\nAnd I was looking for this life and I have just found it",
   "reel": null,
   "recuerdo": "",
   "primero": false
