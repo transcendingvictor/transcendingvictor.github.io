@@ -437,3 +437,21 @@ body.con-visor { overflow: hidden; }
 /* Filtro Reels (las cancioncillas subidas como reel): mismos colores que Instagram */
 .chip.c-reel:not(.on) { background: #f8dbe6; }
 .chip.on.c-reel { background: #8a4fa8; border-color: #8a4fa8; }
+
+/* Canción publicada: portada y ficha arriba, videoclip (o su hueco) antes de la letra; siempre a la vista */
+.tipo.t-single { background: #e5d8f7; }
+.cancion { margin: 0.4rem 0 1.6rem; }
+.cancion-cab { display: flex; gap: 1rem; align-items: flex-start; }
+.cancion .portada img { display: block; width: 130px; height: 130px; object-fit: cover; border: 0.15rem solid var(--tinta); border-radius: 8px; }
+.cancion-datos { flex: 1; min-width: 0; }
+.ficha { display: grid; grid-template-columns: auto 1fr; gap: 0.15rem 0.8rem; margin: 0; font-size: 0.88rem; }
+.ficha dt { color: var(--suave); }
+.ficha dd { margin: 0; }
+.cancion .enlaces { margin: 0.6rem 0 0; font-size: 0.9rem; }
+.cancion .enlaces a { color: #1f5c34; font-weight: 700; }
+.cancion .enlaces a + a { margin-left: 1rem; }
+.videoclip { position: relative; margin-top: 1rem; aspect-ratio: 16 / 9; border: 0.15rem solid var(--tinta); border-radius: 10px; overflow: hidden; background: #111; }
+.videoclip iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.videoclip.pendiente { aspect-ratio: auto; min-height: 7rem; display: flex; align-items: center; justify-content: center; background: repeating-linear-gradient(-45deg, #fdf3e3 0 14px, #f6ecc9 14px 28px); color: var(--tinta); font-size: 0.95rem; }
+.videoclip.pendiente span { background: #fff; border: 1px solid var(--tinta); border-radius: 999px; padding: 0.35rem 0.9rem; }
+@media (max-width: 520px) { .cancion .portada img { width: 96px; height: 96px; } .ficha { font-size: 0.8rem; } }

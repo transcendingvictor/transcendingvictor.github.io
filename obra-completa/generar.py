@@ -134,6 +134,16 @@ def leer_lectura(texto):
                 texto="\n\n".join(parrafos), anotaciones=notas_por_verso(texto, "provisional" if c.get("estado") else "autor"))
 
 
+def leer_ficha(texto):
+    """Ficha de una canción publicada: líneas «Clave: valor», en orden."""
+    return [[k.strip(), v.strip()] for k, v in re.findall(r"^([^:\n-][^:\n]*): *(.+)$", texto, flags=re.M)]
+
+
+def leer_enlaces(texto):
+    """Enlaces de una canción: «- Spotify: https://…», en orden."""
+    return [[k.strip(), u] for k, u in re.findall(r"^- *([^:\n]+): *(https://\S+)$", texto, flags=re.M)]
+
+
 def leer_anotaciones(ruta):
     s = secciones(open(ruta, encoding="utf-8").read())
     notas = notas_por_verso(s.get("anotaciones por verso", ""), "victor")
@@ -163,7 +173,7 @@ def leer_anotaciones(ruta):
         notas += [dict(capa="forma", autor="claude", desde=int(v), hasta=int(v), texto=d["nota"], metro=True)
                   for v, d in forma["versos"].items() if d["nota"]]
     lectura = leer_lectura(s.get("mi análisis") or s.get("análisis del autor", ""))
-    return dict(historia=s.get("historia", ""), comentario_forma=s.get("comentario de la forma", ""), explicacion=explicacion, explicacion_estado=explicacion_estado,
+    return dict(ficha=leer_ficha(s.get("ficha", "")), enlaces=leer_enlaces(s.get("enlaces", "")), historia=s.get("historia", ""), comentario_forma=s.get("comentario de la forma", ""), explicacion=explicacion, explicacion_estado=explicacion_estado,
                 temas=dict(estado=re.sub(r" *\(ver [^)]*\)", "", m[1]).strip() if m else "", lista=temas) if temas else None,
                 anotaciones=notas, valoraciones=valoraciones, forma=forma, lectura=lectura)
 
@@ -184,7 +194,7 @@ for r in csv.DictReader(open(os.path.join(HERE, "datos", "catalogo.csv"), encodi
     p["fecha_escritura"] = p["fecha_escritura"].rstrip("~")
     p["etiquetas"] = [e for e in p["etiquetas"].split(";") if e]
     ruta = os.path.join(HERE, "anotaciones", r["codigo"] + ".md")
-    p.update(leer_anotaciones(ruta) if os.path.exists(ruta) else dict(historia="", comentario_forma="", explicacion="", explicacion_estado="", temas=None, anotaciones=[], valoraciones=[], forma=None, lectura=None))
+    p.update(leer_anotaciones(ruta) if os.path.exists(ruta) else dict(ficha=[], enlaces=[], historia="", comentario_forma="", explicacion="", explicacion_estado="", temas=None, anotaciones=[], valoraciones=[], forma=None, lectura=None))
     # «revisado: AAAA-MM-DD» en la cabecera de la ficha = Víctor lo ha revisado
     p["revisado"] = ""
     p["simbolo"] = ""
@@ -207,8 +217,13 @@ for r in csv.DictReader(open(os.path.join(HERE, "datos", "catalogo.csv"), encodi
         # «aviso: …» = nota visible encima del texto (p. ej., transcripción provisional)
         m = re.search(r"^aviso:\s*(.+)$", cab, flags=re.M)
         p["aviso"] = m.group(1).strip() if m else ""
+        # Canciones publicadas: «portada: originales/x.jpg» y «videoclip: https://…» (vacío = hueco para el vídeo)
+        m = re.search(r"^portada:[^\S\n]*(\S+)", cab, flags=re.M)
+        p["portada"] = m.group(1) if m else ""
+        m = re.search(r"^videoclip:[^\S\n]*(.*)$", cab, flags=re.M)
+        p["videoclip"] = (m.group(1).strip() or "pendiente") if m else ""
     else:
-        p["aviso"] = ""
+        p["aviso"], p["portada"], p["videoclip"] = "", "", ""
     # Imagen del poema, si la hay: imagenes/CODIGO.svg (o .png / .jpg)
     p["imagen"] = next((f"imagenes/{r['codigo']}.{ext}" for ext in ("svg", "png", "jpg")
                         if os.path.exists(os.path.join(HERE, "imagenes", f"{r['codigo']}.{ext}"))), "")
@@ -219,7 +234,7 @@ for r in csv.DictReader(open(os.path.join(HERE, "datos", "catalogo.csv"), encodi
         notas_en = notas_por_verso(s_en.get("anotaciones por verso", ""), "victor")
         # «## Forma» en inglés solo trae las notas de verso de forma: van al margen, como las españolas
         notas_en += [dict(n, metro=True) if "desde" in n else n for n in notas_por_verso(s_en.get("forma", ""), "claude")]
-        p["en"] = dict(historia=s_en.get("historia", ""), comentario_forma=s_en.get("comentario de la forma", ""),
+        p["en"] = dict(ficha=leer_ficha(s_en.get("ficha", "")) or p["ficha"], historia=s_en.get("historia", ""), comentario_forma=s_en.get("comentario de la forma", ""),
                        explicacion=s_en.get("explicación", ""), anotaciones=notas_en)
     trad = os.path.join(HERE, "traducciones", r["codigo"] + ".txt")
     if os.path.exists(trad):
