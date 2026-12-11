@@ -1,35 +1,54 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-
-    <title>Música | Víctor Trascendental</title>
-
-    <!-- Fonts -->
-    <link href="resources/fonts/Computer Modern/Sans/cmun-sans.css" rel="stylesheet">
-    <link href="resources/fonts/Computer Modern/Serif/cmun-serif.css" rel="stylesheet">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Aleo:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Vollkorn+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
-
-    <!-- Icons -->
-    <script src="https://kit.fontawesome.com/a39fa44c6b.js" crossorigin="anonymous"></script>
-
-    <!-- Stylesheet-->
-    <link href="./resources/css/style.css" type="text/css" rel="stylesheet">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+        <title>Música | Víctor Trascendental</title>
+    
+        <!-- Fonts -->
+        <link href="resources/fonts/Computer Modern/Sans/cmun-sans.css" rel="stylesheet">
+        <link href="resources/fonts/Computer Modern/Serif/cmun-serif.css" rel="stylesheet">
+    
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Aleo:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Vollkorn+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
+    
+        <!-- Icons -->
+        <script src="https://kit.fontawesome.com/a39fa44c6b.js" crossorigin="anonymous"></script>
+    
+        <!-- Stylesheet-->
+        <link href="./resources/css/style.css?v=20261203a" type="text/css" rel="stylesheet">
+            <style>
+        /* Música: en el móvil, la cabecera se queda pequeñita arriba para que la canción salga lo primero */
+        .musica-volver{display:none}
+        @media only screen and (max-width:1100px){
+            header.compacta{padding:.7rem 1rem;display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+            header.compacta > *:not(.me):not(.musica-volver){display:none}
+            header.compacta .me{width:auto;margin:0;padding:0;text-align:left}
+            header.compacta .me img{width:44px;height:44px;margin:0}
+            header.compacta .me p{display:inline;margin:0 0 0 .5rem;white-space:nowrap}
+            header.compacta .me p{font-size:0}
+            header.compacta .me p strong{font-size:1rem}
+            header.compacta .me > a{display:flex;align-items:center}
+            header.compacta .musica-volver{display:inline;margin-left:auto;font-size:.9rem}
+            .mainbody.musica{padding:1.4rem 1.2rem 3rem}
+        }
+        .musica h2{margin-top:1.2rem}
+        .musica iframe{width:100%;max-width:560px;border:0;border-radius:12px;display:block;margin:.8rem 0}
+        </style>
 </head>
-
 <body>
-    <header>
+    <header class="compacta">
         <div class="me">
-            <a aria-current="page" href="./self.html" >
+            <a href="index.html">
                 <img class="circularimage borderimage" alt="me!" src="./resources/img/victor_abrigo_graduacion.jpg" width="100" height="100">
-                <p> <strong> Víctor Abia Alonso </strong> </p>
+                <p> <strong> Víctor Abia Alonso </strong>  <span> (<a href="documentos/cv.html" target="_blank" rel="noopener">CV</a>)</p>
             </a>
         </div>
+        </p> <u> victor.abia-alonso@citystgeorges.ac.uk</u> </p>
+        <p> 🎤 Música como <a href="musica.html"><strong>Víctor Trascendental</strong></a>: «Verano por Madrid» (2026), <a target="_blank" rel="noopener" href="https://open.spotify.com/artist/4WgkIza2yEvl0ywG1cvkVS">en Spotify</a>. </p>
         <p> 3rd year PhD Student in AI Value Alignment interested in social choice, multiagent systems and moral value systems.
         <div class="links">
             <span> <a target="_blank" rel="nofollow noopener noreferrer"
@@ -42,36 +61,52 @@
                       href="https://orcid.org/0009-0004-1775-8405">ORCID</a> </span>
             <span class="tab"></span>
             <span> <a target="_blank" rel="nofollow noopener noreferrer"
-                      href="https://www.youtube.com/@transcendingvictor">Youtube</a> </span>
+                      href="https://scholar.google.com/citations?hl=en&user=IKNJ-4AAAAAJ">Scholar</a> </span>
         </div>
     <!-- Academic Box -->
     <div class="nav-box nav-box-academic">
         <ul>
             <li><a href="index.html">About</a></li>
-            <li><a href="projects.html">Projects</a></li>
             <li><a href="publications.html">Publications</a></li>
+            <li><a href="projects.html">Projects</a></li>
             <li><a href="talks.html">Talks & Public</a></li>
-            <li><a href="teaching.html">Teaching</a></li>
         </ul>
     </div>
-    <!-- Personal Box -->
-    <div class="nav-box nav-box-personal">
-        <ul>
-            <li><a href="self.html">Self</a></li>
-            <li><a href="poems.html">Poems</a></li>
-            <li><a href="reflective.html">Reflective Writing</a></li>
-            <li><a href="youtube.html">YouTube</a></li>
-        </ul>
-    </div>
+
+        <!-- Balance: what I receive (Espectador) and what I give (Obra completa), with Twitter in the middle -->
+        <div class="balanza">
+            <svg viewBox="0 0 272 140" aria-hidden="true">
+                <line class="bz-beam" x1="58" y1="55.4" x2="214" y2="44.6"/>
+                <line x1="58" y1="55.4" x2="58" y2="70"/>
+                <line x1="214" y1="44.6" x2="214" y2="60"/>
+                <path class="bz-pivot" d="M136 50 L121 80 L151 80 Z"/>
+                <line class="bz-base" x1="117" y1="82" x2="155" y2="82"/>
+                <circle class="bz-dot" cx="136" cy="50" r="3.5"/>
+            </svg>
+            <a class="bz-espectador" href="spectator.html">Espectador</a>
+            <a class="bz-obra" href="obra-completa/">Obra completa</a>
+            <a class="bz-twitter" target="_blank" rel="nofollow noopener noreferrer" href="https://x.com/victorcending">Twitter</a>
+            <a class="bz-recursos" href="recursos.html">Recursos</a>
+            <a class="bz-youtube" target="_blank" rel="nofollow noopener noreferrer" href="https://www.youtube.com/@transcendingvictor">Youtube</a>
+        </div>
+
+        <div class="sc mright" style="margin-top: 1.5rem;">
+        <strong>last modified: Dec, <span class="dsc">2026</span></strong>
+        </div>
+
+    <!-- Personal Box (removed) --> 
+        <a class="musica-volver" href="index.html">← Inicio</a>
     </header>
+    <div id="sidebar-container"></div>
 
     <!-- Main Content -->
-    <div class="mainbody">
+    <div class="mainbody musica">
         <h1>Música</h1>
         <p>Hago música como <strong>Víctor Trascendental</strong>.</p>
-        <h2>«Verano por Madrid» <span style="font-weight:normal">(11 de diciembre de 2026)</span></h2>
-        <iframe style="border-radius:12px;max-width:100%" src="https://open.spotify.com/embed/artist/4WgkIza2yEvl0ywG1cvkVS?utm_source=generator" width="560" height="352" frameborder="0" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Víctor Trascendental en Spotify"></iframe>
-        <p><a target="_blank" rel="noopener" href="https://open.spotify.com/artist/4WgkIza2yEvl0ywG1cvkVS">Escúchala en Spotify</a></p>
+        <h2>«Verano por Madrid» <span style="font-weight:normal;font-size:.8em">· 11 de diciembre de 2026</span></h2>
+        <iframe src="https://open.spotify.com/embed/track/7sLXlQrXMfyq741uDouQu2?utm_source=generator" height="352" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Verano por Madrid en Spotify"></iframe>
+        <p><a target="_blank" rel="noopener" href="https://open.spotify.com/track/7sLXlQrXMfyq741uDouQu2">Escúchala en Spotify</a> · <a target="_blank" rel="noopener" href="https://open.spotify.com/artist/4WgkIza2yEvl0ywG1cvkVS">Víctor Trascendental en Spotify</a></p>
+        <!-- VIDEOCLIP: aquí va el vídeo de YouTube incrustado cuando esté subido -->
     </div>
 
 <script src="resources/js/pestanas.js"></script>
