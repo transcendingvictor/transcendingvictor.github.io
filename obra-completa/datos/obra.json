@@ -8554,7 +8554,16 @@
     "Jimena"
    ]
   ],
-  "enlaces": [],
+  "enlaces": [
+   [
+    "YouTube",
+    "https://youtu.be/6I_jUZEOy8g"
+   ],
+   [
+    "Deezer",
+    "https://www.deezer.com/track/4449098381"
+   ]
+  ],
   "historia": "",
   "comentario_forma": "Rap en seis bloques, sin estribillo, con versos largos (casi todos entre 14 y 17 sílabas) que de vez en cuando se rompen en uno muy corto: «Que limpiaré luego, luego» (8) y «Quemo, hielo» (4) cierran el segundo bloque casi sin aire, y «Todo en verano es bueno» (7) abre el tercero. Las rimas finales son asonantes y van por tandas: cada bloque coge un sonido y lo exprime antes de pasar al siguiente (e-o en «luego, fuego, hielo, bueno»; u-a en «luna, puntas, segunda, tumba»; í-o en «Darío, líos, amigos»).\n\nLa tanda más larga es la aguda en á del quinto bloque: «boomerang, Superman, gas, tal, factorial, más», seis versos seguidos, el bloque entero. Vuelve en el sexto alternando con e-o e i-a («riendo / más / entiendo / soltar»; «positiva / capital / escondidas / encontrar»), de modo que el final suena cerrado, verso a verso.\n\nDentro de los versos hay tanta rima como al final: «caliente / costumbre / fuente», «grifo / frigo», «estanco / estanco», «mamarla / amarla», «bikini / keli», «barrio / diario», «amor / marrón», «peak / puntas», «converso / versos», «necio / vicios», «frisbee / ready», «ghosting / gaslighting», «factos real / factorial».",
   "explicacion": "«Verano por Madrid» pinta imágenes de un verano en la ciudad. Empieza dentro, en el cuarto, con el calor, la pereza y un oasis que no aparece, y va saliendo: la casa libre, el barrio, el parque, la calle por la noche, la capital entera. Lo que para otros sería el verano que no fue, el campo con los compas o Gandía, aquí es el plan.\n\nEstá hecha de cosas pequeñas y compartidas, enumeradas casi como una lista del verano madrileño: el agua que sale caliente, las persianas bajadas y la cama sin hacer, el vasito mezclando la del grifo y la del frigo, el estanco a punto de chapar, la cerve que no hace falta pedir, el bikini, el tinto y el cine de verano, las tormentas y el eclipse, el E3 hasta el centro, el sol en horas punta, el coche sin hueco a la sombra, los niños con el penalti y la comba, el altavoz y el frisbee, el bazar 24. Y casi todo acaba igual: en la calle hasta las tantas entre charlas, risas, freestyle y cerves, y todo vuelve a Madrid.\n\nPero no es solo fiesta. En el centro de la canción el tono cambia y aparecen los vicios, los líos, la pregunta de quién pudiera ser Superman. «Siempre estamos volando, viviendo nuestra mejor vida, pero siempre hay dudas, siempre hay monstruitos» (\"we are flying, we are living our best life, but there are always doubts, there are always like little monsters\"). La canción no los esconde: los nombra y sigue, con los amigos al lado.\n\nEl final cierra el principio. Quien empezaba buscando su oasis sin encontrarlo («mi oasis no aparece») acaba diciendo que lo ha encontrado: no en otro sitio ni en otro verano, sino en este.",
@@ -8596,6 +8605,12 @@
     ],
     "desde": 3,
     "hasta": 4
+   },
+   {
+    "capa": "forma",
+    "autor": "victor",
+    "texto": "Grifo y frigo son las mismas letras mezcladas, un anagrama. La frase habla de sí misma: mezclar la del grifo y la del frigo es algo que se mezcla solo, le toca mezclarse.",
+    "fragmento": "la del grifo y la del frigo"
    },
    {
     "capa": "forma",
@@ -8814,7 +8829,7 @@
   "original": "",
   "aviso": "",
   "portada": "originales/TEM-005-portada.jpg",
-  "videoclip": "pendiente",
+  "videoclip": "https://youtu.be/6I_jUZEOy8g",
   "imagen": "",
   "en": {
    "ficha": [
@@ -8890,6 +8905,12 @@
      ],
      "desde": 3,
      "hasta": 4
+    },
+    {
+     "capa": "forma",
+     "autor": "victor",
+     "texto": "«Grifo» (tap) and «frigo» (fridge) are the same letters mixed up, an anagram. The line talks about itself: mixing the tap water and the fridge water is something that mixes itself, it is its turn to be mixed.",
+     "fragmento": "la del grifo y la del frigo"
     },
     {
      "capa": "forma",
