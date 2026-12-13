@@ -9,7 +9,7 @@
     if (!box) return;
     var MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sept', 'oct', 'nov', 'dic'];
     var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sept', 'Oct', 'Nov', 'Dec'];
-    var ICO = { pelicula: '🎬', serie: '📺', libro: '📖', video: '▶️', cancion: '🎵', musica: '🎵', post: '📝', podcast: '🎧', lugar: '🥾', plan: '✨' };
+    var ICO = { pelicula: '🎬', serie: '📺', libro: '📖', video: '▶️', cancion: '🎵', musica: '🎵', post: '📝', podcast: '🎧', lugar: '🥾', plan: '✨', teatro: '🎭' };
     function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
     function bi(es, en, cls) {
         if (!es && !en) return '';
