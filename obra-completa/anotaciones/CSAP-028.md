@@ -2,6 +2,8 @@
 codigo: CSAP-028
 titulo: "Víctor: ¡Nero!"
 dedicatoria_pista: wichinegro
+fotos: originales/CSAP-028-nero-borrador.jpg, originales/CSAP-028-nero-ideas-dinero.jpg
+original: Borrador a mano en mi libreta de Spider-Man, con una estrofa tachada que no pasó al soneto, y la lluvia de ideas «Dinero» de unas páginas después.
 ---
 
 ## Explicación
