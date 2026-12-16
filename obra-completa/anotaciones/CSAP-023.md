@@ -3,6 +3,8 @@ codigo: CSAP-023
 titulo: Mi vacío
 dedicatoria_pista: algalex
 revisado: 2026-11-09
+fotos: originales/CSAP-023-mi-vacio-borrador.jpg
+original: Borrador a mano en mi libreta de Spider-Man, hacia mayo de 2018.
 ---
 
 ## Historia
