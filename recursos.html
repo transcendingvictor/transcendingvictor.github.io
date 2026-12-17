@@ -20,7 +20,7 @@
     
         <!-- Stylesheet-->
         <link href="./resources/css/style.css?v=20261203a" type="text/css" rel="stylesheet">
-        <link href="./resources/css/recursos.css?v=20261207a" type="text/css" rel="stylesheet">
+        <link href="./resources/css/recursos.css?v=20261217a" type="text/css" rel="stylesheet">
         <link href="./resources/css/spectator.css?v=20261109f" type="text/css" rel="stylesheet">
         <link href="./resources/css/veganismo.css?v=20261210r" type="text/css" rel="stylesheet">
     </head>
@@ -1065,8 +1065,7 @@
             <button type="button" role="tab" data-tab="fondo" aria-selected="true"><span data-l="es">Música de fondo</span><span data-l="en">Background music</span></button>
             <button type="button" role="tab" data-tab="bases" aria-selected="false"><span data-l="es">Bases de rap</span><span data-l="en">Rap beats</span></button>
             <button type="button" role="tab" data-tab="purple" aria-selected="false"><span data-l="es">Playlist lisérgica</span><span data-l="en">Psychedelic playlist</span></button>
-            <button type="button" role="tab" data-tab="ruta" aria-selected="false"><span data-l="es">Canciones de ruta</span><span data-l="en">Trail songs</span></button>
-            <button type="button" role="tab" data-tab="velada" aria-selected="false"><span data-l="es">Canciones de velada</span><span data-l="en">Campfire songs</span></button>
+            <button type="button" role="tab" data-tab="ruta" aria-selected="false"><span data-l="es">Canciones de grupo</span><span data-l="en">Group songs</span></button>
         </div>
         <section id="fondo" role="tabpanel">
             <div class="rm-groups" data-c="fondo"></div>
@@ -1080,14 +1079,10 @@
             <iframe class="pp-embed" src="https://open.spotify.com/embed/playlist/4b8TP9Owjw4xrlLBxbtsfj?utm_source=generator&amp;theme=0" width="100%" height="452" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Purple Playlist"></iframe>
             <p class="pp-links"><a href="https://open.spotify.com/playlist/4b8TP9Owjw4xrlLBxbtsfj" target="_blank" rel="noopener"><span data-l="es">Abrir en Spotify →</span><span data-l="en">Open in Spotify →</span></a></p>
         </section>
-        <!-- Canciones de campamento (7-dic-2026): se pintan desde resources/data/canciones-campamento.json con resources/js/campamento.js -->
+        <!-- Canciones de grupo (7-dic-2026; juntas ruta y velada el 17-dic): se pintan desde resources/data/canciones-campamento.json con resources/js/campamento.js -->
         <section id="ruta" role="tabpanel" hidden>
-            <p class="cc-intro"><span data-l="es">Las que se cantan andando, de campamento.</span><span data-l="en">The ones we sing while hiking at camp.</span></p>
-            <div class="cc-songs" data-c="ruta"></div>
-        </section>
-        <section id="velada" role="tabpanel" hidden>
-            <p class="cc-intro"><span data-l="es">Las de las veladas scouts, alrededor del fuego.</span><span data-l="en">The ones from scout campfire nights.</span></p>
-            <div class="cc-songs" data-c="velada"></div>
+            <p class="cc-intro"><span data-l="es">Canciones para cantar en grupo: andando de ruta, alrededor del fuego, antes de comer, en Navidad o en cualquier rato con gente. Están aquí para leerlas y cantarlas juntos, sin saber cantar y sin que importe qué versión es la buena. Toca una para abrirla.</span><span data-l="en">Songs to sing together: on the trail, around the fire, before a meal, at Christmas or any time with people. They're here to be read and sung together, no singing skills needed and no matter which version is the "right" one. Tap one to open it.</span></p>
+            <div class="cc-songs"></div>
         </section>
         </section>
         <section class="rs-panel-tc" id="entreno" role="tabpanel" hidden>
@@ -1323,7 +1318,7 @@
     </script>
     <script src="resources/js/recomendado.js?v=20261210"></script>
     <script src="resources/js/freestyle.js"></script>
-    <script src="resources/js/campamento.js?v=20261207"></script>
+    <script src="resources/js/campamento.js?v=20261217"></script>
     <script src="resources/js/veganismo.js?v=20261210a"></script>
 <script src="resources/js/pestanas.js"></script>
 <script>
